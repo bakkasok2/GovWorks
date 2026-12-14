@@ -1,0 +1,2754 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전북특별자치도교육청 교육공무직원·기간제 인건비 및 연차수당 계산기 (2026)</title>
+  <style>
+    :root {
+      --primary: #1a4f8b;
+      --primary-light: #2b6cb0;
+      --primary-bg: #eef5fc;
+      --accent: #0f766e;
+      --accent-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #123b6b 0%, #1d5ca3 100%);
+      color: #fff;
+      padding: 20px 24px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-title h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-year {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .header-title p {
+      font-size: 12.5px;
+      color: #dbeafe;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      padding: 0 16px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1220px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .card-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Preset Chips */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .preset-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .chip {
+      background: var(--primary-bg);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 14px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px 14px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid, .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hint {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
+    }
+
+    input[readonly] {
+      background: #f8fafc;
+      color: #475569;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    @media (max-width: 520px) {
+      .check-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .section-divider {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 16px 0 10px;
+      padding-left: 8px;
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #143f70;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-bg);
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    /* Summary KPI Boxes */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-box {
+      background: var(--primary-bg);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .kpi-box.accent {
+      background: var(--accent-bg);
+      border-color: #a7f3d0;
+    }
+
+    .kpi-box.warn {
+      background: var(--warn-bg);
+      border-color: #fde68a;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+      letter-spacing: -0.4px;
+    }
+
+    .kpi-box.accent .kpi-value {
+      color: var(--accent);
+    }
+
+    .kpi-box.warn .kpi-value {
+      color: var(--warn);
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Result Tables */
+    table.result-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    table.result-table th,
+    table.result-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    table.result-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    table.result-table td.num,
+    table.result-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    table.result-table tr.total-row td {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: var(--primary);
+      border-top: 2px solid #cbd5e1;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    table.result-table tr.sub-row td {
+      background: #f8fafc;
+      font-weight: 700;
+    }
+
+    /* Alerts & Info Boxes */
+    .alert {
+      padding: 10px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+    }
+
+    .alert-info {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+
+    .alert-success {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .alert-warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .alert-danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #334155;
+      margin-top: 10px;
+    }
+
+    .formula-box strong {
+      color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    textarea.batch-input {
+      width: 100%;
+      min-height: 150px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: "Consolas", "D2Coding", "Malgun Gothic", monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text);
+      background: #fff;
+      resize: vertical;
+    }
+
+    textarea.batch-input:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .table-scroll table.result-table {
+      margin-bottom: 0;
+      min-width: 820px;
+    }
+
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .badge-ok {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 7px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-warn {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 2px 7px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .drop-zone {
+      border: 2px dashed #93c5fd;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 12px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .drop-zone.dragover {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 18px 16px 32px;
+      border-top: 1px solid #e2e8f0;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #fff;
+        font-size: 12px;
+      }
+      header {
+        background: #fff !important;
+        color: #000 !important;
+        border-bottom: 2px solid #000;
+        box-shadow: none;
+        padding: 10px 0;
+      }
+      .header-title p {
+        color: #333 !important;
+      }
+      .badge-year {
+        border: 1px solid #000;
+        color: #000;
+      }
+      .nav-bar, .header-actions, .preset-bar, .no-print, footer {
+        display: none !important;
+      }
+      .grid-2 {
+        display: block;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      <h1>전북교육청 교육공무직원·기간제 인건비 및 연차수당 계산기 <span class="badge-year">2026 기준</span></h1>
+      <p>초·중·고 행정실 및 지역교육지원청 실무 지원용 · 100% 로컬 처리(외부 서버 전송 없음 / 업무망 사용 가능)</p>
+    </div>
+    <div class="header-actions no-print">
+      <button class="btn btn-light" onclick="copyCurrentReport()">📋 산출내역 복사</button>
+      <button class="btn btn-light" onclick="window.print()">🖨️ 산출내역서 인쇄</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar no-print">
+  <div class="nav-inner">
+    <button class="tab-btn active" data-tab="tab-ew">1. 교육공무직원 인건비</button>
+    <button class="tab-btn" data-tab="tab-leave">2. 연차일수·연차수당</button>
+    <button class="tab-btn" data-tab="tab-teacher">3. 기간제교원 인건비</button>
+    <button class="tab-btn" data-tab="tab-retire">4. 퇴직금·4대보험</button>
+    <button class="tab-btn" data-tab="tab-batch">5. 다수 인원 엑셀 일괄계산</button>
+    <button class="tab-btn" data-tab="tab-settings">6. 단가·요율 설정 및 가이드</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ==================== TAB 1: 교육공무직원 인건비 ==================== -->
+  <section id="tab-ew" class="tab-panel active">
+    <div class="preset-bar no-print">
+      <span class="preset-label">⚡ 직종별 전용 프리셋:</span>
+      <button class="chip" onclick="applyEwPreset('cook')">조리실무사 (2유형·방학비근무)</button>
+      <button class="chip" onclick="applyEwPreset('chef')">조리사 (2유형·면허+위험)</button>
+      <button class="chip" onclick="applyEwPreset('office')">교무실무사 (2유형·상시)</button>
+      <button class="chip" onclick="applyEwPreset('nutri')">영양사 (1유형·상시)</button>
+      <button class="chip" onclick="applyEwPreset('care')">초등돌봄·늘봄실무사 (주30h)</button>
+      <button class="chip" onclick="applyEwPreset('coach')">학교운동부지도자 (1유형·상시)</button>
+      <button class="chip" onclick="applyEwPreset('facility')">시설관리원 (특수운영·상시)</button>
+      <button class="chip" onclick="applyEwPreset('special')">특수교육실무사 (2유형·방학비근무)</button>
+      <button class="chip" onclick="applyEwPreset('counselor')">전문상담사·복지사 (1유형·상시)</button>
+    </div>
+
+    <div class="grid-2">
+      <!-- 입력 카드 -->
+      <div class="card">
+        <div class="card-header">
+          <h2>교육공무직원 급여·예산 조건 입력</h2>
+          <span class="hint">2026 임금교섭 단가 기준</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>임금 유형 선택</label>
+            <select id="ew-type" onchange="onEwTypeChange()">
+              <option value="type2">2유형 (교무·조리·특수·돌봄 등)</option>
+              <option value="type1">1유형 (영양사·사서·전문상담사 등)</option>
+              <option value="custom">직접 입력</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>기본급 (주40h 기준, 원)</label>
+            <input type="number" id="ew-base" value="2144500" step="100" oninput="calcEw()" />
+          </div>
+
+          <div class="form-group">
+            <label>근무 형태</label>
+            <select id="ew-worktype" onchange="onEwWorktypeChange()">
+              <option value="always">상시근무자 (연 12개월)</option>
+              <option value="vacation">방학 중 비근무자 (연 근무월수 적용)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>연간 급여지급 환산월수 <span class="hint">방학비근무 약 9.5~10개월</span></label>
+            <input type="number" id="ew-months" value="12" min="1" max="12" step="0.1" oninput="calcEw()" />
+          </div>
+
+          <div class="form-group">
+            <label>주 소정근로시간 <span class="hint">통상 40시간</span></label>
+            <select id="ew-hours" onchange="calcEw()">
+              <option value="40">주 40시간 (전일제, 100%)</option>
+              <option value="35">주 35시간 (1일 7시간, 87.5%)</option>
+              <option value="30">주 30시간 (1일 6시간, 75%)</option>
+              <option value="25">주 25시간 (1일 5시간, 62.5%)</option>
+              <option value="20">주 20시간 (1일 4시간, 50%)</option>
+              <option value="15">주 15시간 (1일 3시간, 37.5%)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>근속연수 (년) <span class="hint">상한 24년</span></label>
+            <input type="number" id="ew-years" value="5" min="0" max="40" oninput="calcEw()" />
+          </div>
+        </div>
+
+        <div class="section-divider">처우개선 및 직무 수당</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>정액급식비 (원/월)</label>
+            <input type="number" id="ew-meal" value="160000" step="1000" oninput="calcEw()" />
+          </div>
+          <div class="form-group">
+            <label>위험·특수·직무수당 합계 (원/월)</label>
+            <input type="number" id="ew-duty" value="50000" step="1000" oninput="calcEw()" />
+          </div>
+          <div class="form-group">
+            <label>자격가산·면허수당 등 (원/월)</label>
+            <input type="number" id="ew-license" value="0" step="1000" oninput="calcEw()" />
+          </div>
+          <div class="form-group">
+            <label>교통보조비·기타고정수당 (원/월)</label>
+            <input type="number" id="ew-other" value="0" step="1000" oninput="calcEw()" />
+          </div>
+        </div>
+
+        <div class="section-divider">가족수당 (해당 시 입력)</div>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label>배우자 (4만)</label>
+            <select id="ew-spouse" onchange="calcEw()">
+              <option value="0">없음</option>
+              <option value="1">있음 (40,000원)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>기타 부양가족 (인당 2만)</label>
+            <input type="number" id="ew-dep" value="0" min="0" max="10" oninput="calcEw()" />
+          </div>
+          <div class="form-group">
+            <label>자녀 수 (5/8/12만)</label>
+            <input type="number" id="ew-child" value="0" min="0" max="10" oninput="calcEw()" />
+          </div>
+        </div>
+
+        <div class="section-divider">연간 지급 수당 및 옵션</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>정기상여금 (연액, 원)</label>
+            <input type="number" id="ew-bonus" value="1000000" step="10000" oninput="calcEw()" />
+          </div>
+          <div class="form-group">
+            <label>명절휴가비 (연액, 2026 정률 100%)</label>
+            <input type="number" id="ew-holiday" value="2144500" step="1000" oninput="calcEw()" />
+          </div>
+          <div class="form-group">
+            <label>맞춤형 복지비 (연액 참고, 원)</label>
+            <input type="number" id="ew-welfare" value="800000" step="10000" oninput="calcEw()" />
+          </div>
+          <div class="form-group">
+            <label>단시간 비례 적용 옵션</label>
+            <select id="ew-prorate-opt" onchange="calcEw()">
+              <option value="base_only">기본급·근속·상여 비례 (명절·급식 전액)</option>
+              <option value="all">기본급·근속·급식·상여 비례 (명절 전액)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 결과 카드 -->
+      <div class="card">
+        <div class="card-header">
+          <h2>산출 결과 (월 급여 및 연간 예산 소요액)</h2>
+          <button class="btn btn-outline btn-sm no-print" onclick="sendEwToLeave()">연차수당 탭으로 보내기 →</button>
+        </div>
+
+        <div id="ew-minwage-alert" class="alert alert-success"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">월 정기지급액 (세전)</div>
+            <div class="kpi-value" id="ew-res-monthly">0원</div>
+            <div class="kpi-sub" id="ew-res-net">4대보험 공제 후 약 0원</div>
+          </div>
+          <div class="kpi-box accent">
+            <div class="kpi-label">연간 총 인건비 소요예산</div>
+            <div class="kpi-value" id="ew-res-annual-budget">0원</div>
+            <div class="kpi-sub">기관부담금·퇴직적립금 포함</div>
+          </div>
+        </div>
+
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>급여 항목</th>
+              <th>산출 근거</th>
+              <th class="num">금액 (원)</th>
+            </tr>
+          </thead>
+          <tbody id="ew-table-body"></tbody>
+        </table>
+
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>4대보험 및 예산 부대비</th>
+              <th class="num">근로자 부담(월)</th>
+              <th class="num">기관 부담(월)</th>
+            </tr>
+          </thead>
+          <tbody id="ew-ins-body"></tbody>
+        </table>
+
+        <div class="formula-box">
+          <strong>💡 실무 참고:</strong> 2026년 집단임금교섭 기준 명절휴가비는 기본급 100%(설·추석 각 50%) 정률제이며 단시간 근로자에게도 전액 지급됩니다. 방학 중 비근무자의 경우 실제 근무일수에 따라 방학이 낀 월은 일할 계산되므로 연간 예산 편성 시 환산월수(보통 9.5~10개월)를 조정해 추정하세요.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: 연차일수 및 연차미사용수당 ==================== -->
+  <section id="tab-leave" class="tab-panel">
+    <div class="preset-bar no-print">
+      <span class="preset-label">⚡ 직종별 연차 예시 불러오기:</span>
+      <button class="chip" onclick="applyLeavePreset('vac5')">조리실무사 (방학비근무·5년차)</button>
+      <button class="chip" onclick="applyLeavePreset('alw10')">교무실무사 (상시·10년차)</button>
+      <button class="chip" onclick="applyLeavePreset('part30')">늘봄·돌봄실무사 (단시간 주30h·4년차)</button>
+      <button class="chip" onclick="applyLeavePreset('coach6')">학교운동부지도자 (상시·6년차)</button>
+      <button class="chip" onclick="applyLeavePreset('facility5')">시설관리원 (상시·5년차)</button>
+      <button class="chip" onclick="applyLeavePreset('newbie')">1년 미만 신규 입사자 (8개월 개근)</button>
+    </div>
+
+    <div class="grid-2">
+      <!-- 입력 카드 -->
+      <div class="card">
+        <div class="card-header">
+          <h2>연차유급휴가 및 통상임금 조건 입력</h2>
+          <span class="hint">근로기준법 + 전북교육청 지침</span>
+        </div>
+
+        <div class="section-divider" style="margin-top:0;">1단계: 연차발생 일수 & 출근율(80%) 판정</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>근무 형태 구분</label>
+            <select id="lv-type" onchange="onLvTypeChange()">
+              <option value="vacation">방학 중 비근무자 (기본 12일 + 가산, 최대 22일)</option>
+              <option value="always">상시근무자 (기본 15일 + 가산, 최대 25일)</option>
+              <option value="under1">1년 미만 신규 근로자 (월 1일, 최대 11일)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label id="lv-years-label">만 근속연수 (년) <span class="hint">3년차부터 2년마다 +1일</span></label>
+            <input type="number" id="lv-years" value="5" min="0" max="40" oninput="calcLeave()" />
+          </div>
+
+          <div class="form-group">
+            <label>전년도 소정근로일수 (일) <span class="hint">방학기간 제외</span></label>
+            <input type="number" id="lv-sched-days" value="190" min="1" max="365" oninput="calcLeave()" />
+          </div>
+          <div class="form-group">
+            <label>결근·무급병가 등 미출근일수 (일)</label>
+            <input type="number" id="lv-absent-days" value="0" min="0" max="365" oninput="calcLeave()" />
+          </div>
+
+          <div class="form-group">
+            <label>주 소정근로시간 <span class="hint">단시간 비례 환산</span></label>
+            <select id="lv-hours" onchange="calcLeave()">
+              <option value="40">주 40시간 (1일 8시간 · 월 209시간)</option>
+              <option value="35">주 35시간 (1일 7시간 · 월 183시간)</option>
+              <option value="30">주 30시간 (1일 6시간 · 월 157시간)</option>
+              <option value="25">주 25시간 (1일 5시간 · 월 131시간)</option>
+              <option value="20">주 20시간 (1일 4시간 · 월 105시간)</option>
+              <option value="15">주 15시간 (1일 3시간 · 월 79시간)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>기사용 연차 (일 또는 시간) <span class="hint" id="lv-used-unit">단위: 일</span></label>
+            <input type="number" id="lv-used" value="6" min="0" step="0.5" oninput="calcLeave()" />
+          </div>
+        </div>
+
+        <div class="section-divider">2단계: 월 통상임금 산입 항목 입력 (원)</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>기본급 (월)</label>
+            <input type="number" id="lv-base" value="2144500" step="100" oninput="calcLeave()" />
+          </div>
+          <div class="form-group">
+            <label>근속수당 (월)</label>
+            <input type="number" id="lv-long" value="205000" step="1000" oninput="calcLeave()" />
+          </div>
+          <div class="form-group">
+            <label>정액급식비 (월)</label>
+            <input type="number" id="lv-meal" value="160000" step="1000" oninput="calcLeave()" />
+          </div>
+          <div class="form-group">
+            <label>직무·위험·면허·교통수당 (월)</label>
+            <input type="number" id="lv-duty" value="50000" step="1000" oninput="calcLeave()" />
+          </div>
+          <div class="form-group">
+            <label>정기상여금 (연액 ÷ 12 자동산입)</label>
+            <input type="number" id="lv-bonus-year" value="1000000" step="10000" oninput="calcLeave()" />
+          </div>
+          <div class="form-group">
+            <label>명절휴가비 통상임금 산입 여부</label>
+            <select id="lv-inc-holiday" onchange="calcLeave()">
+              <option value="no">미산입 (기본 지침)</option>
+              <option value="yes">산입 (연액 ÷ 12 포함)</option>
+            </select>
+          </div>
+          <div class="form-group" id="lv-holiday-wrap" style="display:none;">
+            <label>명절휴가비 (연액, 원)</label>
+            <input type="number" id="lv-holiday-year" value="2144500" step="1000" oninput="calcLeave()" />
+          </div>
+          <div class="form-group">
+            <label>원단위 처리 방식</label>
+            <select id="lv-round" onchange="calcLeave()">
+              <option value="floor10">10원 미만 절사 (국고금관리법 준용)</option>
+              <option value="round1">원단위 반올림</option>
+              <option value="floor1">원단위 절사</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 결과 카드 -->
+      <div class="card">
+        <div class="card-header">
+          <h2>연차일수 및 연차미사용수당 산출 내역</h2>
+        </div>
+
+        <div id="lv-rate-alert" class="alert alert-success"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">발생 연차 / 잔여(미사용)</div>
+            <div class="kpi-value" id="lv-res-days">0일 / 0일</div>
+            <div class="kpi-sub" id="lv-res-hours-info">시간 환산: 0시간</div>
+          </div>
+          <div class="kpi-box accent">
+            <div class="kpi-label">최종 연차미사용수당 (세전)</div>
+            <div class="kpi-value" id="lv-res-pay">0원</div>
+            <div class="kpi-sub" id="lv-res-daily">1일 통상임금: 0원</div>
+          </div>
+        </div>
+
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>산정 단계</th>
+              <th>계산식 / 근거</th>
+              <th class="num">산출 값</th>
+            </tr>
+          </thead>
+          <tbody id="lv-table-body"></tbody>
+        </table>
+
+        <div class="formula-box">
+          <strong>📌 방학 중 비근무자 연차 산정 핵심:</strong><br/>
+          • <strong>출근율(%)</strong> = (실제 출근일수 ÷ 연간 소정근로일수) × 100 → 방학 기간은 분모(소정근로일수)에서 제외되므로, 학기 중 결근이 없으면 출근율 100%입니다.<br/>
+          • <strong>가산연차</strong> = 최초 1년 초과 매 2년마다 1일 가산 (상시 최대 25일 / 방학중 비근무 최대 22일).<br/>
+          • <strong>단시간 근로자</strong>는 통상근로자(주40h) 연차에 비례하여 <strong>시간 단위</strong>로 부여·정산합니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: 기간제교원 인건비 ==================== -->
+  <section id="tab-teacher" class="tab-panel">
+    <div class="preset-bar no-print">
+      <span class="preset-label">⚡ 현장 예시 바로 불러오기:</span>
+      <button class="chip" onclick="applyTeacherPreset('new9')">신규 사대졸 9호봉·담임 (1년 계약)</button>
+      <button class="chip" onclick="applyTeacherPreset('mid15')">경력 15호봉·보직교사 (1학기 6개월)</button>
+      <button class="chip" onclick="applyTeacherPreset('retired14')">퇴직교원 14호봉 상한 (단기 3개월)</button>
+    </div>
+
+    <div class="grid-2">
+      <!-- 입력 카드 -->
+      <div class="card">
+        <div class="card-header">
+          <h2>기간제교원 호봉 및 계약 조건 입력</h2>
+          <span class="hint">2026 교원 봉급표(1~40호봉) 내장</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>호봉 선택 (2026 교원 봉급표)</label>
+            <select id="tc-step" onchange="onTcStepChange()"></select>
+          </div>
+          <div class="form-group">
+            <label>월 봉급액 (고정급, 원)</label>
+            <input type="number" id="tc-base" value="2495600" readonly />
+          </div>
+
+          <div class="form-group">
+            <label>계약 시작일</label>
+            <input type="date" id="tc-start" value="2026-03-01" onchange="calcTeacher()" />
+          </div>
+          <div class="form-group">
+            <label>계약 종료일</label>
+            <input type="date" id="tc-end" value="2027-02-28" onchange="calcTeacher()" />
+          </div>
+
+          <div class="form-group">
+            <label>근무 비율 (시간제 기간제 시 조정)</label>
+            <select id="tc-ratio" onchange="calcTeacher()">
+              <option value="1">전일제 (주 40시간 · 100%)</option>
+              <option value="0.75">시간제 75% (주 30시간)</option>
+              <option value="0.5">시간제 50% (주 20시간)</option>
+              <option value="0.375">시간제 37.5% (주 15시간)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>근무연수 (정근수당·가산금 산정용)</label>
+            <select id="tc-career" onchange="calcTeacher()">
+              <option value="0">1년 미만 (정근 0% / 가산금 0원)</option>
+              <option value="1">1년 이상 ~ 2년 미만 (정근 5% / 가산 5만)</option>
+              <option value="2">2년 이상 ~ 3년 미만 (정근 10% / 가산 5만)</option>
+              <option value="3">3년 이상 ~ 4년 미만 (정근 15% / 가산 5만)</option>
+              <option value="5">5년 이상 ~ 6년 미만 (정근 25% / 가산 5만)</option>
+              <option value="7">7년 이상 ~ 8년 미만 (정근 35% / 가산 6만)</option>
+              <option value="10">10년 이상 (정근 50% / 가산 6~10만)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-divider">교직수당 및 가산금 선택</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" id="tc-opt-teach" checked onchange="calcTeacher()" /> 교직수당 (250,000원)</label>
+          <label class="check-item"><input type="checkbox" id="tc-opt-meal" checked onchange="calcTeacher()" /> 정액급식비 (160,000원)</label>
+          <label class="check-item"><input type="checkbox" id="tc-opt-homeroom" checked onchange="calcTeacher()" /> 담임수당 (200,000원)</label>
+          <label class="check-item"><input type="checkbox" id="tc-opt-head" onchange="calcTeacher()" /> 보직(부장)수당 (150,000원)</label>
+          <label class="check-item"><input type="checkbox" id="tc-opt-special" onchange="calcTeacher()" /> 특수교사 수당 (120,000원)</label>
+          <label class="check-item"><input type="checkbox" id="tc-opt-health" onchange="calcTeacher()" /> 보건·영양·사서 수당 (30,000원)</label>
+        </div>
+
+        <div class="section-divider">가족수당 & 명절·정근수당 횟수 (계약기간 내)</div>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label>명절휴가비 횟수 <span class="hint">회당 봉급 60%</span></label>
+            <select id="tc-holiday-cnt" onchange="calcTeacher()">
+              <option value="0">0회</option>
+              <option value="1">1회 (설 또는 추석)</option>
+              <option value="2" selected>2회 (설 + 추석)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>정근수당 횟수 <span class="hint">1월/7월</span></label>
+            <select id="tc-jung-cnt" onchange="calcTeacher()">
+              <option value="0" selected>0회 (1년미만/미해당)</option>
+              <option value="1">1회</option>
+              <option value="2">2회</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>가족수당 합계 (원/월)</label>
+            <input type="number" id="tc-family" value="0" step="10000" oninput="calcTeacher()" />
+          </div>
+        </div>
+
+        <div class="section-divider">중도 임용·퇴직 일할계산기 (선택)</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>해당 월 총 일수 (28/30/31일)</label>
+            <input type="number" id="tc-prorate-total" value="31" min="28" max="31" oninput="calcTeacher()" />
+          </div>
+          <div class="form-group">
+            <label>해당 월 실제 근무일수 (일)</label>
+            <input type="number" id="tc-prorate-work" value="31" min="1" max="31" oninput="calcTeacher()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 결과 카드 -->
+      <div class="card">
+        <div class="card-header">
+          <h2>기간제교원 급여 및 계약기간 소요예산</h2>
+        </div>
+
+        <div id="tc-period-alert" class="alert alert-info"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">월 정기급여 (세전)</div>
+            <div class="kpi-value" id="tc-res-monthly">0원</div>
+            <div class="kpi-sub" id="tc-res-prorate">일할계산 시: 0원</div>
+          </div>
+          <div class="kpi-box accent">
+            <div class="kpi-label">계약기간 총 소요예산</div>
+            <div class="kpi-value" id="tc-res-total-budget">0원</div>
+            <div class="kpi-sub" id="tc-res-retire-note">기관부담 4대보험 포함</div>
+          </div>
+        </div>
+
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>급여 및 예산 항목</th>
+              <th>산출 근거</th>
+              <th class="num">금액 (원)</th>
+            </tr>
+          </thead>
+          <tbody id="tc-table-body"></tbody>
+        </table>
+
+        <div class="formula-box">
+          <strong>📌 기간제교원 실무 체크포인트:</strong><br/>
+          • 2026년 교원 봉급표는 전년 대비 3.5% 인상(9~12호봉은 최대 5.5% 추가 인상)이 반영되었습니다.<br/>
+          • 퇴직교원(연금수급자) 재임용 시 교육청 지침에 따라 <strong>14호봉 상한</strong>이 적용됩니다.<br/>
+          • 계약기간이 <strong>계속근로 1년(365일) 이상</strong>인 경우 퇴직금 적립(예산)이 필수입니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: 퇴직금 & 4대보험 ==================== -->
+  <section id="tab-retire" class="tab-panel">
+    <div class="grid-2">
+      <!-- 퇴직금 계산기 -->
+      <div class="card">
+        <div class="card-header">
+          <h2>퇴직금 계산기 (평균임금 vs 통상임금 비교)</h2>
+          <span class="hint">근로자퇴직급여보장법</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>입사일 (최초 임용일)</label>
+            <input type="date" id="rt-start" value="2023-03-01" onchange="calcRetire()" />
+          </div>
+          <div class="form-group">
+            <label>퇴직일 (마지막 근무 다음날)</label>
+            <input type="date" id="rt-end" value="2026-03-01" onchange="calcRetire()" />
+          </div>
+          <div class="form-group">
+            <label>퇴직 전 3개월 급여 총액 (원)</label>
+            <input type="number" id="rt-3m-pay" value="7678500" step="1000" oninput="calcRetire()" />
+          </div>
+          <div class="form-group">
+            <label>퇴직 전 3개월 총 일수 (보통 89~92일)</label>
+            <input type="number" id="rt-3m-days" value="90" min="88" max="92" oninput="calcRetire()" />
+          </div>
+          <div class="form-group">
+            <label>연간 상여금·명절휴가비 합계 (원)</label>
+            <input type="number" id="rt-bonus" value="3144500" step="1000" oninput="calcRetire()" />
+          </div>
+          <div class="form-group">
+            <label>전년도 연차미사용수당 지급액 (원)</label>
+            <input type="number" id="rt-leave" value="580000" step="1000" oninput="calcRetire()" />
+          </div>
+          <div class="form-group full">
+            <label>1일 통상임금 (원) <span class="hint">평균임금이 통상임금보다 낮으면 통상임금 자동 적용</span></label>
+            <input type="number" id="rt-ord-daily" value="101000" step="100" oninput="calcRetire()" />
+          </div>
+        </div>
+
+        <div id="rt-alert" class="alert alert-success" style="margin-top:14px;"></div>
+
+        <table class="result-table">
+          <tbody id="rt-table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- 4대보험 단독 계산기 -->
+      <div class="card">
+        <div class="card-header">
+          <h2>2026년 4대보험료 간편 계산기 (학교/기관용)</h2>
+          <span class="hint">국민연금 9.5% · 건보 7.19% 반영</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>기준소득월액 / 보수월액 (비과세 식대 등 제외, 원)</label>
+            <input type="number" id="ins-base" value="2500000" step="10000" oninput="calcInsOnly()" />
+          </div>
+          <div class="form-group">
+            <label>국민연금 가입 여부 <span class="hint">만 60세 이상 제외</span></label>
+            <select id="ins-use-np" onchange="calcInsOnly()">
+              <option value="yes">가입 대상 (근로자 4.75% / 기관 4.75%)</option>
+              <option value="no">미가입 (만 60세 이상 / 연금수급자 등)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>고용보험 가입 여부 <span class="hint">만 65세 이후 신규 제외</span></label>
+            <select id="ins-use-ei" onchange="calcInsOnly()">
+              <option value="yes">가입 대상</option>
+              <option value="no">실업급여 미가입 (고용안정만 부과)</option>
+            </select>
+          </div>
+        </div>
+
+        <table class="result-table" style="margin-top:14px;">
+          <thead>
+            <tr>
+              <th>보험 종류</th>
+              <th class="num">근로자 부담</th>
+              <th class="num">기관(학교) 부담</th>
+              <th class="num">합계</th>
+            </tr>
+          </thead>
+          <tbody id="ins-only-body"></tbody>
+        </table>
+
+        <div class="formula-box">
+          <strong>📌 2026년 4대보험 요율 기준 (교육서비스업/교육청):</strong><br/>
+          • 국민연금: 9.5% (근로자 4.75% + 기관 4.75%) — 2026년 인상 반영<br/>
+          • 건강보험: 7.19% (근로자 3.595% + 기관 3.595%)<br/>
+          • 장기요양보험: 건강보험료의 13.14% (노사 반반)<br/>
+          • 고용보험: 실업급여 1.8% (노사 각 0.9%) + 고용안정·직능개발(기관 0.85%, 교육청 1,000인 이상 기준)<br/>
+          • 산재보험: 교육서비스업 0.66% (업종 0.60% + 출퇴근 0.06%, 기관 전액 부담)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: 다수 인원 엑셀 일괄 계산 ==================== -->
+  <section id="tab-batch" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>다수 인원 엑셀(CSV / 복사·붙여넣기) 일괄 계산기</h2>
+        <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="loadBatchSample()">⚡ 샘플 명단(7명) 불러오기</button>
+          <button class="btn btn-outline btn-sm" onclick="downloadBatchTemplate()">📥 입력 양식(CSV) 다운로드</button>
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-bottom:12px;">
+        <div class="form-group">
+          <label>일괄 계산 모드 선택</label>
+          <select id="batch-mode" onchange="onBatchModeChange()">
+            <option value="payroll">모드 A: 교육공무직원 월 급여 & 연간 예산 소요액 일괄 계산</option>
+            <option value="leave">모드 B: 교육공무직원 연차일수 & 연차미사용수당 일괄 계산</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>엑셀(CSV) 파일 업로드 <span class="hint">UTF-8 / EUC-KR 자동 인식</span></label>
+          <input type="file" id="batch-file" accept=".csv,.txt" onchange="handleBatchFile(event)" />
+        </div>
+      </div>
+
+      <div id="batch-format-guide" class="alert alert-info"></div>
+
+      <div class="drop-zone no-print" id="batch-drop-zone">
+        <div style="font-weight:700; color:var(--primary); margin-bottom:6px;">
+          📋 엑셀에서 데이터 영역을 복사(Ctrl+C)하여 아래 칸에 바로 붙여넣기(Ctrl+V) 하거나 CSV 파일을 끌어다 놓으세요
+        </div>
+        <textarea id="batch-textarea" class="batch-input" placeholder="엑셀에서 복사한 표(탭 구분) 또는 CSV 데이터를 붙여넣으세요..."></textarea>
+        <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="runBatchCalc()">🚀 일괄 계산 실행</button>
+          <button class="btn btn-outline" onclick="clearBatch()">🗑️ 입력 초기화</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="batch-result-card" style="display:none;">
+      <div class="card-header">
+        <h2 id="batch-result-title">일괄 계산 결과</h2>
+        <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="downloadBatchExcel()">📊 엑셀(.xls) 다운로드</button>
+          <button class="btn btn-outline btn-sm" onclick="downloadBatchCsv()">📄 CSV 다운로드</button>
+          <button class="btn btn-outline btn-sm" onclick="copyCurrentReport()">📋 결과표 복사</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid-4" id="batch-kpi-grid"></div>
+
+      <div class="table-scroll">
+        <table class="result-table" id="batch-result-table">
+          <thead id="batch-thead"></thead>
+          <tbody id="batch-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="formula-box">
+        <strong>💡 일괄 계산 활용 팁:</strong><br/>
+        • 개인정보 보호를 위해 성명 대신 <strong>「조리실무사1, 늘봄실무사2」</strong>처럼 직종·연번으로 입력하시면 더욱 안전합니다.<br/>
+        • 다운로드한 <strong>엑셀(.xls) 파일</strong>은 K-에듀파인 학교회계 예산편성 기초자료나 연차수당 지급 조서 검산용으로 바로 활용할 수 있습니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: 단가·요율 설정 및 가이드 ==================== -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h2>기준 단가 및 4대보험 요율 설정</h2>
+          <div class="no-print" style="display:flex; gap:6px;">
+            <button class="btn btn-primary btn-sm" onclick="saveSettings()">💾 저장 및 적용</button>
+            <button class="btn btn-outline btn-sm" onclick="resetSettings()">↺ 2026 기본값 복원</button>
+          </div>
+        </div>
+        <p class="hint" style="margin-bottom:12px;">임금교섭 타결이나 연도 변경 시 아래 단가를 수정해 저장하면 브라우저에 자동 보관됩니다.</p>
+
+        <div class="section-divider" style="margin-top:0;">교육공무직원 및 최저임금 기준 (원)</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>1유형 기본급 (월)</label>
+            <input type="number" id="cfg-type1" />
+          </div>
+          <div class="form-group">
+            <label>2유형 기본급 (월)</label>
+            <input type="number" id="cfg-type2" />
+          </div>
+          <div class="form-group">
+            <label>근속수당 1년당 단가 (월)</label>
+            <input type="number" id="cfg-long-unit" />
+          </div>
+          <div class="form-group">
+            <label>근속수당 상한 연수 (년)</label>
+            <input type="number" id="cfg-long-max" />
+          </div>
+          <div class="form-group">
+            <label>정액급식비 (월)</label>
+            <input type="number" id="cfg-meal" />
+          </div>
+          <div class="form-group">
+            <label>최저시급 (2026년 10,320원)</label>
+            <input type="number" id="cfg-minwage" />
+          </div>
+        </div>
+
+        <div class="section-divider">4대보험 요율 (%)</div>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label>국민연금 (각각 %)</label>
+            <input type="number" id="cfg-np" step="0.005" />
+          </div>
+          <div class="form-group">
+            <label>건강보험 (각각 %)</label>
+            <input type="number" id="cfg-hi" step="0.005" />
+          </div>
+          <div class="form-group">
+            <label>장기요양 (건보의 %)</label>
+            <input type="number" id="cfg-ltc" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>고용·실업 (각각 %)</label>
+            <input type="number" id="cfg-ei-emp" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>고용·안정 (기관 %)</label>
+            <input type="number" id="cfg-ei-biz" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>산재보험 (기관 %)</label>
+            <input type="number" id="cfg-ia" step="0.01" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>전북교육청 행정실 실무 가이드 & 주의사항</h2>
+        </div>
+        <div class="alert alert-info">
+          <strong>1. 이 프로그램의 활용 목적</strong><br/>
+          학교 행정실 및 교육지원청에서 <strong>예산 편성(K-에듀파인 소요액 추계)</strong>, <strong>신규·전입 직원 급여 검산</strong>, <strong>연차수당·퇴직금 민원 상담</strong> 시 빠르게 기준 금액을 산출하기 위한 보조 도구입니다.
+        </div>
+        <div class="alert alert-warn">
+          <strong>2. NEIS(나이스) 최종 지급 전 필수 확인사항</strong><br/>
+          • 최종 급여 지출 시에는 반드시 <strong>전북특별자치도교육청 해당 연도 「교육공무직원 임금지침」</strong> 및 <strong>「계약제교원 운영지침」</strong>의 세부 조항과 NEIS 급여 산출 내역을 대조하시기 바랍니다.<br/>
+          • 소득세·지방소득세는 부양가족 수 및 간이세액표 선택 비율(80%/100%/120%)에 따라 달라지므로, 본 계산기는 <strong>세전 지급액 + 4대보험 공제 + 기관부담 예산</strong> 중심으로 정확히 산출합니다.
+        </div>
+        <div class="alert alert-success">
+          <strong>3. 보안 및 업무망 사용 안내</strong><br/>
+          본 HTML 파일은 인터넷 연결이나 외부 서버 전송 없이 <strong>사용자 PC 브라우저 내부에서만 계산</strong>됩니다. 개인정보(성명·주민번호 등)를 입력받지 않으므로 업무망 PC에서도 안전하게 활용할 수 있습니다.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  전북특별자치도교육청 행정실·지역교육지원청 업무 지원 도구 · 2026년 집단임금교섭 및 공무원보수규정 [별표 11] 기준 반영 (참고·검산용)
+</footer>
+
+<div id="toast" class="toast">클립보드에 복사되었습니다.</div>
+
+<script>
+  // ==================== 1. 기본 설정 및 2026 교원 봉급표 ====================
+  const DEFAULT_CONFIG = {
+    type1: 2344500,
+    type2: 2144500,
+    longUnit: 41000,
+    longMax: 24,
+    meal: 160000,
+    minWage: 10320,
+    npRate: 4.75,     // 근로자/기관 각 4.75% (총 9.5%)
+    hiRate: 3.595,    // 근로자/기관 각 3.595% (총 7.19%)
+    ltcRate: 13.14,   // 건보료의 13.14%
+    eiEmpRate: 0.9,   // 실업급여 각 0.9%
+    eiBizRate: 0.85,  // 고용안정·직능개발 (1,000인 이상 교육청 기준)
+    iaRate: 0.66      // 산재보험 교육서비스업 (0.60% + 출퇴근 0.06%)
+  };
+
+  // 2026년 유·초·중·고 교원 봉급표 (1호봉 ~ 40호봉)
+  const TEACHER_PAY_2026 = {
+    1: 2041500, 2: 2103300, 3: 2166000, 4: 2228500, 5: 2291500,
+    6: 2354400, 7: 2416600, 8: 2478600, 9: 2495600, 10: 2516700,
+    11: 2538300, 12: 2585900, 13: 2657500, 14: 2773700, 15: 2889700,
+    16: 3006200, 17: 3121000, 18: 3241500, 19: 3361200, 20: 3481000,
+    21: 3600700, 22: 3733600, 23: 3865300, 24: 3997500, 25: 4129400,
+    26: 4261900, 27: 4400100, 28: 4538000, 29: 4682100, 30: 4826800,
+    31: 4971100, 32: 5115200, 33: 5261600, 34: 5407500, 35: 5553600,
+    36: 5699100, 37: 5825700, 38: 5952500, 39: 6079500, 40: 6205700
+  };
+
+  let CONFIG = loadConfig();
+
+  function loadConfig() {
+    try {
+      const saved = localStorage.getItem('jb_edu_payroll_cfg_2026');
+      if (saved) return { ...DEFAULT_CONFIG, ...JSON.parse(saved) };
+    } catch (e) {}
+    return { ...DEFAULT_CONFIG };
+  }
+
+  function fmt(num) {
+    return Math.round(num || 0).toLocaleString('ko-KR');
+  }
+
+  function floor10(num) {
+    return Math.floor((num || 0) / 10) * 10;
+  }
+
+  function calcFamilyAllowance(spouse, dep, child) {
+    let total = 0;
+    if (spouse > 0) total += 40000;
+    total += Math.max(0, dep) * 20000;
+    const c = Math.max(0, child);
+    if (c >= 1) total += 50000;
+    if (c >= 2) total += 80000;
+    if (c >= 3) total += (c - 2) * 120000;
+    return total;
+  }
+
+  function calcMonthlyHours(weeklyHours) {
+    // 주휴시간 = weeklyHours >= 15 ? weeklyHours / 5 : 0
+    const juhu = weeklyHours >= 15 ? weeklyHours / 5 : 0;
+    return Math.round((weeklyHours + juhu) * (365 / 12 / 7));
+  }
+
+  function calcInsurance(taxableMonthly, useNp = true, useEi = true) {
+    const base = Math.max(0, taxableMonthly);
+    const npEmp = useNp ? floor10(base * (CONFIG.npRate / 100)) : 0;
+    const npBiz = npEmp;
+    const hiEmp = floor10(base * (CONFIG.hiRate / 100));
+    const hiBiz = hiEmp;
+    const ltcEmp = floor10(hiEmp * (CONFIG.ltcRate / 100));
+    const ltcBiz = ltcEmp;
+    const eiEmp = useEi ? floor10(base * (CONFIG.eiEmpRate / 100)) : 0;
+    const eiBiz = (useEi ? floor10(base * (CONFIG.eiEmpRate / 100)) : 0) + floor10(base * (CONFIG.eiBizRate / 100));
+    const iaBiz = floor10(base * (CONFIG.iaRate / 100));
+
+    return {
+      npEmp, npBiz, hiEmp, hiBiz, ltcEmp, ltcBiz, eiEmp, eiBiz, iaBiz,
+      empTotal: npEmp + hiEmp + ltcEmp + eiEmp,
+      bizTotal: npBiz + hiBiz + ltcBiz + eiBiz + iaBiz
+    };
+  }
+
+  // ==================== 2. 탭 전환 ====================
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ==================== 3. TAB 1: 교육공무직원 인건비 ====================
+  function onEwTypeChange() {
+    const t = document.getElementById('ew-type').value;
+    if (t === 'type1') {
+      document.getElementById('ew-base').value = CONFIG.type1;
+      document.getElementById('ew-holiday').value = CONFIG.type1;
+    } else if (t === 'type2') {
+      document.getElementById('ew-base').value = CONFIG.type2;
+      document.getElementById('ew-holiday').value = CONFIG.type2;
+    }
+    calcEw();
+  }
+
+  function onEwWorktypeChange() {
+    const wt = document.getElementById('ew-worktype').value;
+    document.getElementById('ew-months').value = wt === 'vacation' ? 9.8 : 12;
+    calcEw();
+  }
+
+  function applyEwPreset(key) {
+    if (key === 'cook') {
+      document.getElementById('ew-type').value = 'type2';
+      document.getElementById('ew-base').value = CONFIG.type2;
+      document.getElementById('ew-worktype').value = 'vacation';
+      document.getElementById('ew-months').value = 9.8;
+      document.getElementById('ew-hours').value = 40;
+      document.getElementById('ew-years').value = 5;
+      document.getElementById('ew-meal').value = CONFIG.meal;
+      document.getElementById('ew-duty').value = 50000;
+      document.getElementById('ew-license').value = 0;
+      document.getElementById('ew-other').value = 0;
+      document.getElementById('ew-spouse').value = 0;
+      document.getElementById('ew-dep').value = 0;
+      document.getElementById('ew-child').value = 0;
+      document.getElementById('ew-bonus').value = 1000000;
+      document.getElementById('ew-holiday').value = CONFIG.type2;
+    } else if (key === 'chef') {
+      document.getElementById('ew-type').value = 'type2';
+      document.getElementById('ew-base').value = CONFIG.type2;
+      document.getElementById('ew-worktype').value = 'vacation';
+      document.getElementById('ew-months').value = 9.8;
+      document.getElementById('ew-hours').value = 40;
+      document.getElementById('ew-years').value = 8;
+      document.getElementById('ew-meal').value = CONFIG.meal;
+      document.getElementById('ew-duty').value = 50000;
+      document.getElementById('ew-license').value = floor10(CONFIG.type2 * 0.05);
+      document.getElementById('ew-other').value = 0;
+      document.getElementById('ew-spouse').value = 0;
+      document.getElementById('ew-dep').value = 0;
+      document.getElementById('ew-child').value = 0;
+      document.getElementById('ew-bonus').value = 1000000;
+      document.getElementById('ew-holiday').value = CONFIG.type2;
+    } else if (key === 'office') {
+      document.getElementById('ew-type').value = 'type2';
+      document.getElementById('ew-base').value = CONFIG.type2;
+      document.getElementById('ew-worktype').value = 'always';
+      document.getElementById('ew-months').value = 12;
+      document.getElementById('ew-hours').value = 40;
+      document.getElementById('ew-years').value = 10;
+      document.getElementById('ew-meal').value = CONFIG.meal;
+      document.getElementById('ew-duty').value = 0;
+      document.getElementById('ew-license').value = 0;
+      document.getElementById('ew-other').value = 0;
+      document.getElementById('ew-spouse').value = 1;
+      document.getElementById('ew-dep').value = 0;
+      document.getElementById('ew-child').value = 1;
+      document.getElementById('ew-bonus').value = 1000000;
+      document.getElementById('ew-holiday').value = CONFIG.type2;
+    } else if (key === 'nutri') {
+      document.getElementById('ew-type').value = 'type1';
+      document.getElementById('ew-base').value = CONFIG.type1;
+      document.getElementById('ew-worktype').value = 'always';
+      document.getElementById('ew-months').value = 12;
+      document.getElementById('ew-hours').value = 40;
+      document.getElementById('ew-years').value = 7;
+      document.getElementById('ew-meal').value = CONFIG.meal;
+      document.getElementById('ew-duty').value = 0;
+      document.getElementById('ew-license').value = 83500;
+      document.getElementById('ew-other').value = 0;
+      document.getElementById('ew-spouse').value = 0;
+      document.getElementById('ew-dep').value = 0;
+      document.getElementById('ew-child').value = 0;
+      document.getElementById('ew-bonus').value = 1000000;
+      document.getElementById('ew-holiday').value = CONFIG.type1;
+    } else if (key === 'care') {
+      document.getElementById('ew-type').value = 'type2';
+      document.getElementById('ew-base').value = CONFIG.type2;
+      document.getElementById('ew-worktype').value = 'always';
+      document.getElementById('ew-months').value = 12;
+      document.getElementById('ew-hours').value = 30;
+      document.getElementById('ew-years').value = 4;
+      document.getElementById('ew-meal').value = CONFIG.meal;
+      document.getElementById('ew-duty').value = 0;
+      document.getElementById('ew-license').value = 0;
+      document.getElementById('ew-other').value = 0;
+      document.getElementById('ew-spouse').value = 0;
+      document.getElementById('ew-dep').value = 0;
+      document.getElementById('ew-child').value = 0;
+      document.getElementById('ew-bonus').value = 1000000;
+      document.getElementById('ew-holiday').value = CONFIG.type2;
+    } else if (key === 'coach') {
+      document.getElementById('ew-type').value = 'type1';
+      document.getElementById('ew-base').value = CONFIG.type1;
+      document.getElementById('ew-worktype').value = 'always';
+      document.getElementById('ew-months').value = 12;
+      document.getElementById('ew-hours').value = 40;
+      document.getElementById('ew-years').value = 6;
+      document.getElementById('ew-meal').value = CONFIG.meal;
+      document.getElementById('ew-duty').value = 100000;
+      document.getElementById('ew-license').value = 0;
+      document.getElementById('ew-other').value = 0;
+      document.getElementById('ew-spouse').value = 0;
+      document.getElementById('ew-dep').value = 0;
+      document.getElementById('ew-child').value = 0;
+      document.getElementById('ew-bonus').value = 1000000;
+      document.getElementById('ew-holiday').value = CONFIG.type1;
+    } else if (key === 'facility') {
+      document.getElementById('ew-type').value = 'type2';
+      document.getElementById('ew-base').value = CONFIG.type2;
+      document.getElementById('ew-worktype').value = 'always';
+      document.getElementById('ew-months').value = 12;
+      document.getElementById('ew-hours').value = 40;
+      document.getElementById('ew-years').value = 5;
+      document.getElementById('ew-meal').value = CONFIG.meal;
+      document.getElementById('ew-duty').value = 50000;
+      document.getElementById('ew-license').value = 0;
+      document.getElementById('ew-other').value = 0;
+      document.getElementById('ew-spouse').value = 0;
+      document.getElementById('ew-dep').value = 0;
+      document.getElementById('ew-child').value = 0;
+      document.getElementById('ew-bonus').value = 1000000;
+      document.getElementById('ew-holiday').value = CONFIG.type2;
+    } else if (key === 'special') {
+      document.getElementById('ew-type').value = 'type2';
+      document.getElementById('ew-base').value = CONFIG.type2;
+      document.getElementById('ew-worktype').value = 'vacation';
+      document.getElementById('ew-months').value = 9.8;
+      document.getElementById('ew-hours').value = 40;
+      document.getElementById('ew-years').value = 4;
+      document.getElementById('ew-meal').value = CONFIG.meal;
+      document.getElementById('ew-duty').value = 50000;
+      document.getElementById('ew-license').value = 0;
+      document.getElementById('ew-other').value = 0;
+      document.getElementById('ew-spouse').value = 0;
+      document.getElementById('ew-dep').value = 0;
+      document.getElementById('ew-child').value = 0;
+      document.getElementById('ew-bonus').value = 1000000;
+      document.getElementById('ew-holiday').value = CONFIG.type2;
+    } else if (key === 'counselor') {
+      document.getElementById('ew-type').value = 'type1';
+      document.getElementById('ew-base').value = CONFIG.type1;
+      document.getElementById('ew-worktype').value = 'always';
+      document.getElementById('ew-months').value = 12;
+      document.getElementById('ew-hours').value = 40;
+      document.getElementById('ew-years').value = 5;
+      document.getElementById('ew-meal').value = CONFIG.meal;
+      document.getElementById('ew-duty').value = 0;
+      document.getElementById('ew-license').value = 0;
+      document.getElementById('ew-other').value = 0;
+      document.getElementById('ew-spouse').value = 0;
+      document.getElementById('ew-dep').value = 0;
+      document.getElementById('ew-child').value = 0;
+      document.getElementById('ew-bonus').value = 1000000;
+      document.getElementById('ew-holiday').value = CONFIG.type1;
+    }
+    calcEw();
+    showToast('예시 조건이 적용되었습니다.');
+  }
+
+  let lastEwResult = {};
+
+  function calcEw() {
+    const baseFull = Number(document.getElementById('ew-base').value) || 0;
+    const months = Math.max(1, Number(document.getElementById('ew-months').value) || 12);
+    const hours = Number(document.getElementById('ew-hours').value) || 40;
+    const ratio = hours / 40;
+    const yearsRaw = Math.max(0, Number(document.getElementById('ew-years').value) || 0);
+    const yearsApplied = Math.min(yearsRaw, CONFIG.longMax);
+
+    const mealFull = Number(document.getElementById('ew-meal').value) || 0;
+    const duty = Number(document.getElementById('ew-duty').value) || 0;
+    const license = Number(document.getElementById('ew-license').value) || 0;
+    const other = Number(document.getElementById('ew-other').value) || 0;
+    const spouse = Number(document.getElementById('ew-spouse').value) || 0;
+    const dep = Number(document.getElementById('ew-dep').value) || 0;
+    const child = Number(document.getElementById('ew-child').value) || 0;
+    const bonusFull = Number(document.getElementById('ew-bonus').value) || 0;
+    const holidayFull = Number(document.getElementById('ew-holiday').value) || 0;
+    const welfare = Number(document.getElementById('ew-welfare').value) || 0;
+    const prorateOpt = document.getElementById('ew-prorate-opt').value;
+
+    const basePay = floor10(baseFull * ratio);
+    const longPay = floor10(yearsApplied * CONFIG.longUnit * ratio);
+    const mealPay = prorateOpt === 'all' ? floor10(mealFull * ratio) : mealFull;
+    const familyPay = calcFamilyAllowance(spouse, dep, child);
+    const bonusYear = floor10(bonusFull * ratio);
+    const holidayYear = holidayFull; // 2026 기준 단시간 전액 지급
+
+    const monthlyTotal = basePay + longPay + mealPay + duty + license + other + familyPay;
+    const annualPayOnly = Math.round(monthlyTotal * months) + bonusYear + holidayYear;
+
+    // 4대보험 보수월액 추정 (비과세 식대 월 20만원 한도 공제 후, 연간 상여·명절 월할 반영)
+    const nonTaxMeal = Math.min(mealPay, 200000);
+    const insBaseMonthly = Math.max(0, (annualPayOnly / 12) - nonTaxMeal);
+    const ins = calcInsurance(insBaseMonthly, true, true);
+
+    const retireReserveYear = Math.round(annualPayOnly / 12);
+    const annualInsBiz = ins.bizTotal * 12;
+    const annualBudgetTotal = annualPayOnly + annualInsBiz + retireReserveYear + welfare;
+
+    // 최저임금 점검 (기본급+근속수당+식대+정기상여 월할 기준)
+    const monthlyHours = calcMonthlyHours(hours);
+    const minWageMonthly = CONFIG.minWage * monthlyHours;
+    const minWageCompare = basePay + longPay + mealPay + Math.round(bonusYear / 12);
+    const minAlert = document.getElementById('ew-minwage-alert');
+    if (minWageCompare >= minWageMonthly) {
+      minAlert.className = 'alert alert-success';
+      minAlert.innerHTML = `✅ <strong>최저임금 충족</strong> (2026 최저시급 ${fmt(CONFIG.minWage)}원 × ${monthlyHours}h = ${fmt(minWageMonthly)}원 / 산입임금 ${fmt(minWageCompare)}원)`;
+    } else {
+      minAlert.className = 'alert alert-danger';
+      minAlert.innerHTML = `⚠️ <strong>최저임금 미달 주의</strong> (기준 ${fmt(minWageMonthly)}원 대비 ${fmt(minWageMonthly - minWageCompare)}원 부족 — 최저임금 보전수당 검토 필요)`;
+    }
+
+    document.getElementById('ew-res-monthly').textContent = fmt(monthlyTotal) + '원';
+    document.getElementById('ew-res-net').textContent = `4대보험 공제 후 약 ${fmt(monthlyTotal - ins.empTotal)}원 (소득세 별도)`;
+    document.getElementById('ew-res-annual-budget').textContent = fmt(annualBudgetTotal) + '원';
+
+    const tbody = document.getElementById('ew-table-body');
+    tbody.innerHTML = `
+      <tr><td>기본급</td><td>${fmt(baseFull)}원 × ${(ratio*100).toFixed(1)}%</td><td class="num">${fmt(basePay)}</td></tr>
+      <tr><td>근속수당</td><td>${yearsApplied}년 × ${fmt(CONFIG.longUnit)}원 × ${(ratio*100).toFixed(1)}%</td><td class="num">${fmt(longPay)}</td></tr>
+      <tr><td>정액급식비</td><td>${prorateOpt === 'all' ? '근무시간 비례' : '정액 지급'}</td><td class="num">${fmt(mealPay)}</td></tr>
+      <tr><td>직무·위험·면허·기타수당</td><td>고정 지급 수당 합계</td><td class="num">${fmt(duty + license + other)}</td></tr>
+      <tr><td>가족수당</td><td>배우자 ${spouse} / 부양 ${dep} / 자녀 ${child}</td><td class="num">${fmt(familyPay)}</td></tr>
+      <tr class="sub-row"><td>월 정기지급액 소계 (A)</td><td>매월 정기 지급</td><td class="num">${fmt(monthlyTotal)}</td></tr>
+      <tr><td>연간 정기급여 환산</td><td>${fmt(monthlyTotal)}원 × ${months}개월</td><td class="num">${fmt(monthlyTotal * months)}</td></tr>
+      <tr><td>정기상여금 (연액)</td><td>연 2회 분할 지급</td><td class="num">${fmt(bonusYear)}</td></tr>
+      <tr><td>명절휴가비 (연액)</td><td>설·추석 각 50% (정률 100%)</td><td class="num">${fmt(holidayYear)}</td></tr>
+      <tr class="sub-row"><td>연간 인건비 지급총액 (B)</td><td>세전 연간 보수총액</td><td class="num">${fmt(annualPayOnly)}</td></tr>
+      <tr><td>기관부담 4대보험 (연액)</td><td>월 ${fmt(ins.bizTotal)}원 × 12개월</td><td class="num">${fmt(annualInsBiz)}</td></tr>
+      <tr><td>퇴직급여 적립금 (연액)</td><td>연간 보수총액 × 1/12</td><td class="num">${fmt(retireReserveYear)}</td></tr>
+      <tr><td>맞춤형 복지비 (참고)</td><td>연간 복지포인트 배정액</td><td class="num">${fmt(welfare)}</td></tr>
+      <tr class="total-row"><td>연간 총 예산 소요액</td><td>학교회계 예산편성 기준</td><td class="num">${fmt(annualBudgetTotal)}</td></tr>
+    `;
+
+    document.getElementById('ew-ins-body').innerHTML = `
+      <tr><td>국민연금 (${CONFIG.npRate}% / ${CONFIG.npRate}%)</td><td class="num">${fmt(ins.npEmp)}</td><td class="num">${fmt(ins.npBiz)}</td></tr>
+      <tr><td>건강보험 (${CONFIG.hiRate}% / ${CONFIG.hiRate}%)</td><td class="num">${fmt(ins.hiEmp)}</td><td class="num">${fmt(ins.hiBiz)}</td></tr>
+      <tr><td>장기요양보험 (건보의 ${CONFIG.ltcRate}%)</td><td class="num">${fmt(ins.ltcEmp)}</td><td class="num">${fmt(ins.ltcBiz)}</td></tr>
+      <tr><td>고용보험 (근로 ${CONFIG.eiEmpRate}% / 기관 ${(CONFIG.eiEmpRate + CONFIG.eiBizRate).toFixed(2)}%)</td><td class="num">${fmt(ins.eiEmp)}</td><td class="num">${fmt(ins.eiBiz)}</td></tr>
+      <tr><td>산재보험 (기관 ${CONFIG.iaRate}% 전액)</td><td class="num">0</td><td class="num">${fmt(ins.iaBiz)}</td></tr>
+      <tr class="total-row"><td>월 4대보험 합계</td><td class="num">${fmt(ins.empTotal)}</td><td class="num">${fmt(ins.bizTotal)}</td></tr>
+    `;
+
+    lastEwResult = {
+      worktype: document.getElementById('ew-worktype').value,
+      hours, years: yearsRaw, basePay, longPay, mealPay,
+      duty: duty + license + other, bonusYear, holidayYear,
+      monthlyTotal, annualBudgetTotal
+    };
+  }
+
+  function sendEwToLeave() {
+    document.getElementById('lv-type').value = lastEwResult.worktype === 'vacation' ? 'vacation' : 'always';
+    document.getElementById('lv-years').value = lastEwResult.years || 1;
+    document.getElementById('lv-hours').value = lastEwResult.hours || 40;
+    document.getElementById('lv-base').value = lastEwResult.basePay || 0;
+    document.getElementById('lv-long').value = lastEwResult.longPay || 0;
+    document.getElementById('lv-meal').value = lastEwResult.mealPay || 0;
+    document.getElementById('lv-duty').value = lastEwResult.duty || 0;
+    document.getElementById('lv-bonus-year').value = lastEwResult.bonusYear || 0;
+    document.getElementById('lv-holiday-year').value = lastEwResult.holidayYear || 0;
+    onLvTypeChange();
+    document.querySelector('[data-tab="tab-leave"]').click();
+    showToast('교육공무직원 급여 정보를 연차수당 계산기로 불러왔습니다.');
+  }
+
+  // ==================== 4. TAB 2: 연차일수 및 연차수당 ====================
+  function onLvTypeChange() {
+    const t = document.getElementById('lv-type').value;
+    const lbl = document.getElementById('lv-years-label');
+    if (t === 'under1') {
+      lbl.innerHTML = '개근 월수 (개월) <span class="hint">최대 11개월</span>';
+      document.getElementById('lv-sched-days').value = 240;
+    } else if (t === 'vacation') {
+      lbl.innerHTML = '만 근속연수 (년) <span class="hint">3년차부터 2년마다 +1일</span>';
+      document.getElementById('lv-sched-days').value = 190;
+    } else {
+      lbl.innerHTML = '만 근속연수 (년) <span class="hint">3년차부터 2년마다 +1일</span>';
+      document.getElementById('lv-sched-days').value = 250;
+    }
+    calcLeave();
+  }
+
+  function applyLeavePreset(key) {
+    if (key === 'vac5') {
+      document.getElementById('lv-type').value = 'vacation';
+      document.getElementById('lv-years').value = 5;
+      document.getElementById('lv-sched-days').value = 190;
+      document.getElementById('lv-absent-days').value = 0;
+      document.getElementById('lv-hours').value = 40;
+      document.getElementById('lv-used').value = 6;
+      document.getElementById('lv-base').value = CONFIG.type2;
+      document.getElementById('lv-long').value = 5 * CONFIG.longUnit;
+      document.getElementById('lv-meal').value = CONFIG.meal;
+      document.getElementById('lv-duty').value = 50000;
+      document.getElementById('lv-bonus-year').value = 1000000;
+    } else if (key === 'alw10') {
+      document.getElementById('lv-type').value = 'always';
+      document.getElementById('lv-years').value = 10;
+      document.getElementById('lv-sched-days').value = 250;
+      document.getElementById('lv-absent-days').value = 0;
+      document.getElementById('lv-hours').value = 40;
+      document.getElementById('lv-used').value = 11;
+      document.getElementById('lv-base').value = CONFIG.type2;
+      document.getElementById('lv-long').value = 10 * CONFIG.longUnit;
+      document.getElementById('lv-meal').value = CONFIG.meal;
+      document.getElementById('lv-duty').value = 0;
+      document.getElementById('lv-bonus-year').value = 1000000;
+    } else if (key === 'part30') {
+      document.getElementById('lv-type').value = 'always';
+      document.getElementById('lv-years').value = 4;
+      document.getElementById('lv-sched-days').value = 250;
+      document.getElementById('lv-absent-days').value = 0;
+      document.getElementById('lv-hours').value = 30;
+      document.getElementById('lv-used').value = 72; // 시간 단위
+      document.getElementById('lv-base').value = floor10(CONFIG.type2 * 0.75);
+      document.getElementById('lv-long').value = floor10(4 * CONFIG.longUnit * 0.75);
+      document.getElementById('lv-meal').value = CONFIG.meal;
+      document.getElementById('lv-duty').value = 0;
+      document.getElementById('lv-bonus-year').value = 750000;
+    } else if (key === 'coach6') {
+      document.getElementById('lv-type').value = 'always';
+      document.getElementById('lv-years').value = 6;
+      document.getElementById('lv-sched-days').value = 250;
+      document.getElementById('lv-absent-days').value = 0;
+      document.getElementById('lv-hours').value = 40;
+      document.getElementById('lv-used').value = 7;
+      document.getElementById('lv-base').value = CONFIG.type1;
+      document.getElementById('lv-long').value = 6 * CONFIG.longUnit;
+      document.getElementById('lv-meal').value = CONFIG.meal;
+      document.getElementById('lv-duty').value = 100000;
+      document.getElementById('lv-bonus-year').value = 1000000;
+    } else if (key === 'facility5') {
+      document.getElementById('lv-type').value = 'always';
+      document.getElementById('lv-years').value = 5;
+      document.getElementById('lv-sched-days').value = 250;
+      document.getElementById('lv-absent-days').value = 0;
+      document.getElementById('lv-hours').value = 40;
+      document.getElementById('lv-used').value = 5;
+      document.getElementById('lv-base').value = CONFIG.type2;
+      document.getElementById('lv-long').value = 5 * CONFIG.longUnit;
+      document.getElementById('lv-meal').value = CONFIG.meal;
+      document.getElementById('lv-duty').value = 50000;
+      document.getElementById('lv-bonus-year').value = 1000000;
+    } else if (key === 'newbie') {
+      document.getElementById('lv-type').value = 'under1';
+      document.getElementById('lv-years').value = 8;
+      document.getElementById('lv-sched-days').value = 160;
+      document.getElementById('lv-absent-days').value = 0;
+      document.getElementById('lv-hours').value = 40;
+      document.getElementById('lv-used').value = 3;
+      document.getElementById('lv-base').value = CONFIG.type2;
+      document.getElementById('lv-long').value = 0;
+      document.getElementById('lv-meal').value = CONFIG.meal;
+      document.getElementById('lv-duty').value = 0;
+      document.getElementById('lv-bonus-year').value = 0;
+    }
+    const t = document.getElementById('lv-type').value;
+    document.getElementById('lv-years-label').innerHTML = t === 'under1'
+      ? '개근 월수 (개월) <span class="hint">최대 11개월</span>'
+      : '만 근속연수 (년) <span class="hint">3년차부터 2년마다 +1일</span>';
+    calcLeave();
+    showToast('연차수당 예시가 적용되었습니다.');
+  }
+
+  function calcLeave() {
+    const type = document.getElementById('lv-type').value;
+    const years = Math.max(0, Number(document.getElementById('lv-years').value) || 0);
+    const schedDays = Math.max(1, Number(document.getElementById('lv-sched-days').value) || 190);
+    const absentDays = Math.max(0, Number(document.getElementById('lv-absent-days').value) || 0);
+    const actualDays = Math.max(0, schedDays - absentDays);
+    const attendRate = (actualDays / schedDays) * 100;
+
+    const weeklyHours = Number(document.getElementById('lv-hours').value) || 40;
+    const dailyHours = weeklyHours / 5;
+    const monthlyHours = calcMonthlyHours(weeklyHours);
+    const isPartTime = weeklyHours < 40;
+
+    document.getElementById('lv-used-unit').textContent = isPartTime ? '단위: 시간 (단시간)' : '단위: 일 (전일제)';
+    const usedVal = Math.max(0, Number(document.getElementById('lv-used').value) || 0);
+
+    const incHoliday = document.getElementById('lv-inc-holiday').value === 'yes';
+    document.getElementById('lv-holiday-wrap').style.display = incHoliday ? 'flex' : 'none';
+
+    // 발생 연차(전일제 기준 일수)
+    let fullDays = 0;
+    let baseGrant = 0;
+    let addGrant = 0;
+    const rateAlert = document.getElementById('lv-rate-alert');
+
+    if (type === 'under1') {
+      fullDays = Math.min(11, Math.floor(years));
+      rateAlert.className = 'alert alert-info';
+      rateAlert.innerHTML = `ℹ️ <strong>1년 미만 신규 근로자</strong>: 1개월 개근 시 1일 발생 (최대 11일) → 현재 <strong>${fullDays}일</strong> 부여`;
+    } else {
+      const baseDefault = type === 'vacation' ? 12 : 15;
+      const maxDefault = type === 'vacation' ? 22 : 25;
+      if (attendRate >= 80) {
+        baseGrant = baseDefault;
+        addGrant = years >= 3 ? Math.floor((years - 1) / 2) : 0;
+        fullDays = Math.min(maxDefault, baseGrant + addGrant);
+        rateAlert.className = 'alert alert-success';
+        rateAlert.innerHTML = `✅ <strong>출근율 ${attendRate.toFixed(1)}% (80% 이상 충족)</strong> — 실제 출근 ${actualDays}일 / 소정근로 ${schedDays}일 → 기본 ${baseGrant}일 + 가산 ${addGrant}일 = <strong>${fullDays}일</strong>`;
+      } else {
+        fullDays = 0;
+        rateAlert.className = 'alert alert-warn';
+        rateAlert.innerHTML = `⚠️ <strong>출근율 ${attendRate.toFixed(1)}% (80% 미만)</strong> — 1년 80% 미달 시 정상 연차 대신 <strong>1개월 개근 시 1일</strong> 부여(별도 개근 월수 확인 필요)`;
+      }
+    }
+
+    // 단시간 시간 환산
+    const grantedHours = isPartTime
+      ? Math.round(fullDays * (weeklyHours / 40) * 8 * 10) / 10
+      : fullDays * dailyHours;
+
+    const remainVal = isPartTime
+      ? Math.max(0, grantedHours - usedVal)
+      : Math.max(0, fullDays - usedVal);
+
+    // 월 통상임금 산정
+    const base = Number(document.getElementById('lv-base').value) || 0;
+    const longPay = Number(document.getElementById('lv-long').value) || 0;
+    const meal = Number(document.getElementById('lv-meal').value) || 0;
+    const duty = Number(document.getElementById('lv-duty').value) || 0;
+    const bonusMonth = (Number(document.getElementById('lv-bonus-year').value) || 0) / 12;
+    const holidayMonth = incHoliday ? ((Number(document.getElementById('lv-holiday-year').value) || 0) / 12) : 0;
+
+    const monthlyOrdWage = base + longPay + meal + duty + bonusMonth + holidayMonth;
+    const hourlyWage = monthlyOrdWage / monthlyHours;
+    const dailyWage = hourlyWage * dailyHours;
+
+    let rawPay = isPartTime ? (hourlyWage * remainVal) : (dailyWage * remainVal);
+    const roundMode = document.getElementById('lv-round').value;
+    let finalPay = rawPay;
+    if (roundMode === 'floor10') finalPay = floor10(rawPay);
+    else if (roundMode === 'round1') finalPay = Math.round(rawPay);
+    else finalPay = Math.floor(rawPay);
+
+    if (isPartTime) {
+      document.getElementById('lv-res-days').textContent = `${grantedHours}h / 잔여 ${remainVal.toFixed(1)}h`;
+      document.getElementById('lv-res-hours-info').textContent = `전일제 ${fullDays}일 × (${weeklyHours}/40) × 8시간`;
+    } else {
+      document.getElementById('lv-res-days').textContent = `${fullDays}일 / 잔여 ${remainVal}일`;
+      document.getElementById('lv-res-hours-info').textContent = `시간 환산: ${remainVal * dailyHours}시간 (1일 ${dailyHours}시간)`;
+    }
+
+    document.getElementById('lv-res-pay').textContent = fmt(finalPay) + '원';
+    document.getElementById('lv-res-daily').textContent = `통상시급 ${fmt(hourlyWage)}원 · 1일 통상임금 ${fmt(dailyWage)}원`;
+
+    document.getElementById('lv-table-body').innerHTML = `
+      <tr><td>월 통상임금 합계</td><td>기본급+근속+급식+직무+상여(÷12)${incHoliday ? '+명절(÷12)' : ''}</td><td class="num">${fmt(monthlyOrdWage)}원</td></tr>
+      <tr><td>월 소정근로시간</td><td>주 ${weeklyHours}시간 + 주휴 ${(weeklyHours/5).toFixed(1)}시간 기준</td><td class="num">${monthlyHours}시간</td></tr>
+      <tr><td>1시간 통상임금 (시급)</td><td>${fmt(monthlyOrdWage)}원 ÷ ${monthlyHours}시간</td><td class="num">${Number(hourlyWage.toFixed(1)).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}원</td></tr>
+      <tr><td>1일 통상임금</td><td>시급 × ${dailyHours}시간</td><td class="num">${fmt(dailyWage)}원</td></tr>
+      <tr><td>미사용 연차 정산대상</td><td>${isPartTime ? `발생 ${grantedHours}h - 사용 ${usedVal}h` : `발생 ${fullDays}일 - 사용 ${usedVal}일`}</td><td class="num">${isPartTime ? remainVal.toFixed(1) + '시간' : remainVal + '일'}</td></tr>
+      <tr class="total-row"><td>최종 연차미사용수당</td><td>${roundMode === 'floor10' ? '10원 미만 절사 적용' : '원단위 정리'}</td><td class="num">${fmt(finalPay)}원</td></tr>
+    `;
+  }
+
+  // ==================== 5. TAB 3: 기간제교원 인건비 ====================
+  function initTeacherSteps() {
+    const sel = document.getElementById('tc-step');
+    sel.innerHTML = '';
+    for (let i = 1; i <= 40; i++) {
+      const opt = document.createElement('option');
+      opt.value = i;
+      let tag = '';
+      if (i === 8) tag = ' (일반대 초임)';
+      else if (i === 9) tag = ' (사대·교대 초임)';
+      else if (i === 10) tag = ' (특수교사 초임)';
+      else if (i === 14) tag = ' (퇴직교원 상한)';
+      opt.textContent = `${i}호봉${tag} — ${fmt(TEACHER_PAY_2026[i])}원`;
+      if (i === 9) opt.selected = true;
+      sel.appendChild(opt);
+    }
+    onTcStepChange();
+  }
+
+  function onTcStepChange() {
+    const step = Number(document.getElementById('tc-step').value) || 9;
+    document.getElementById('tc-base').value = TEACHER_PAY_2026[step];
+    calcTeacher();
+  }
+
+  function applyTeacherPreset(key) {
+    if (key === 'new9') {
+      document.getElementById('tc-step').value = 9;
+      document.getElementById('tc-start').value = '2026-03-01';
+      document.getElementById('tc-end').value = '2027-02-28';
+      document.getElementById('tc-ratio').value = '1';
+      document.getElementById('tc-career').value = '0';
+      document.getElementById('tc-opt-teach').checked = true;
+      document.getElementById('tc-opt-meal').checked = true;
+      document.getElementById('tc-opt-homeroom').checked = true;
+      document.getElementById('tc-opt-head').checked = false;
+      document.getElementById('tc-opt-special').checked = false;
+      document.getElementById('tc-opt-health').checked = false;
+      document.getElementById('tc-holiday-cnt').value = '2';
+      document.getElementById('tc-jung-cnt').value = '0';
+      document.getElementById('tc-family').value = 0;
+    } else if (key === 'mid15') {
+      document.getElementById('tc-step').value = 15;
+      document.getElementById('tc-start').value = '2026-03-01';
+      document.getElementById('tc-end').value = '2026-08-31';
+      document.getElementById('tc-ratio').value = '1';
+      document.getElementById('tc-career').value = '5';
+      document.getElementById('tc-opt-teach').checked = true;
+      document.getElementById('tc-opt-meal').checked = true;
+      document.getElementById('tc-opt-homeroom').checked = false;
+      document.getElementById('tc-opt-head').checked = true;
+      document.getElementById('tc-opt-special').checked = false;
+      document.getElementById('tc-opt-health').checked = false;
+      document.getElementById('tc-holiday-cnt').value = '0';
+      document.getElementById('tc-jung-cnt').value = '1';
+      document.getElementById('tc-family').value = 90000;
+    } else if (key === 'retired14') {
+      document.getElementById('tc-step').value = 14;
+      document.getElementById('tc-start').value = '2026-09-01';
+      document.getElementById('tc-end').value = '2026-11-30';
+      document.getElementById('tc-ratio').value = '1';
+      document.getElementById('tc-career').value = '0';
+      document.getElementById('tc-opt-teach').checked = true;
+      document.getElementById('tc-opt-meal').checked = true;
+      document.getElementById('tc-opt-homeroom').checked = false;
+      document.getElementById('tc-opt-head').checked = false;
+      document.getElementById('tc-opt-special').checked = false;
+      document.getElementById('tc-opt-health').checked = false;
+      document.getElementById('tc-holiday-cnt').value = '1';
+      document.getElementById('tc-jung-cnt').value = '0';
+      document.getElementById('tc-family').value = 0;
+    }
+    onTcStepChange();
+    showToast('기간제교원 예시가 적용되었습니다.');
+  }
+
+  function calcExactMonths(startStr, endStr) {
+    if (!startStr || !endStr) return { totalDays: 365, months: 12 };
+    const s = new Date(startStr + 'T00:00:00');
+    const e = new Date(endStr + 'T00:00:00');
+    if (e < s) return { totalDays: 0, months: 0 };
+    const totalDays = Math.floor((e - s) / 86400000) + 1;
+    // 매월 1일 시작 ~ 말일 종료이면 정확한 정수 개월수 산출
+    const isStartFirst = s.getDate() === 1;
+    const nextDayOfEnd = new Date(e.getFullYear(), e.getMonth(), e.getDate() + 1);
+    const isEndLast = nextDayOfEnd.getDate() === 1;
+    if (isStartFirst && isEndLast) {
+      const months = (e.getFullYear() - s.getFullYear()) * 12 + (e.getMonth() - s.getMonth()) + 1;
+      return { totalDays, months };
+    }
+    return { totalDays, months: totalDays / 30.4167 };
+  }
+
+  function calcTeacher() {
+    const step = Number(document.getElementById('tc-step').value) || 9;
+    const baseFull = TEACHER_PAY_2026[step];
+    const ratio = Number(document.getElementById('tc-ratio').value) || 1;
+    const basePay = floor10(baseFull * ratio);
+
+    const startStr = document.getElementById('tc-start').value;
+    const endStr = document.getElementById('tc-end').value;
+    const periodInfo = calcExactMonths(startStr, endStr);
+    const totalDays = periodInfo.totalDays;
+    const approxMonths = periodInfo.months;
+    const isRetireEligible = totalDays >= 365;
+
+    const career = Number(document.getElementById('tc-career').value) || 0;
+    let jungRate = 0;
+    let jungAdd = 0;
+    if (career >= 10) { jungRate = 0.50; jungAdd = 80000; }
+    else if (career >= 7) { jungRate = 0.35; jungAdd = 60000; }
+    else if (career >= 5) { jungRate = 0.25; jungAdd = 50000; }
+    else if (career >= 3) { jungRate = 0.15; jungAdd = 50000; }
+    else if (career >= 2) { jungRate = 0.10; jungAdd = 50000; }
+    else if (career >= 1) { jungRate = 0.05; jungAdd = 50000; }
+
+    const teachPay = document.getElementById('tc-opt-teach').checked ? floor10(250000 * ratio) : 0;
+    const mealPay = document.getElementById('tc-opt-meal').checked ? floor10(160000 * ratio) : 0;
+    const homeroomPay = document.getElementById('tc-opt-homeroom').checked ? 200000 : 0;
+    const headPay = document.getElementById('tc-opt-head').checked ? 150000 : 0;
+    const specialPay = document.getElementById('tc-opt-special').checked ? 120000 : 0;
+    const healthPay = document.getElementById('tc-opt-health').checked ? 30000 : 0;
+    const familyPay = Number(document.getElementById('tc-family').value) || 0;
+    const jungAddPay = floor10(jungAdd * ratio);
+
+    const monthlyTotal = basePay + teachPay + mealPay + homeroomPay + headPay + specialPay + healthPay + familyPay + jungAddPay;
+
+    const holidayCnt = Number(document.getElementById('tc-holiday-cnt').value) || 0;
+    const holidayTotal = floor10(basePay * 0.6) * holidayCnt;
+
+    const jungCnt = Number(document.getElementById('tc-jung-cnt').value) || 0;
+    const jungTotal = floor10(basePay * jungRate) * jungCnt;
+
+    // 기간 전체 보수 총액
+    const periodRegular = Math.round(monthlyTotal * approxMonths);
+    const periodPayTotal = periodRegular + holidayTotal + jungTotal;
+
+    const insBase = Math.max(0, (periodPayTotal / Math.max(1, approxMonths)) - Math.min(mealPay, 200000));
+    const ins = calcInsurance(insBase, true, true);
+    const periodInsBiz = Math.round(ins.bizTotal * approxMonths);
+    const retireReserve = isRetireEligible ? Math.round(periodPayTotal / 12) : 0;
+    const totalBudget = periodPayTotal + periodInsBiz + retireReserve;
+
+    // 일할 계산
+    const pTotal = Math.max(28, Number(document.getElementById('tc-prorate-total').value) || 31);
+    const pWork = Math.min(pTotal, Math.max(1, Number(document.getElementById('tc-prorate-work').value) || pTotal));
+    const proratePay = floor10(monthlyTotal * (pWork / pTotal));
+
+    document.getElementById('tc-period-alert').innerHTML =
+      `📅 <strong>계약기간:</strong> ${startStr} ~ ${endStr} (총 <strong>${totalDays}일</strong> / 약 ${approxMonths.toFixed(1)}개월) · ` +
+      (isRetireEligible ? '<strong>퇴직금 지급 대상(1년 이상)</strong>' : '퇴직금 미해당(1년 미만)');
+
+    document.getElementById('tc-res-monthly').textContent = fmt(monthlyTotal) + '원';
+    document.getElementById('tc-res-prorate').textContent = `일할계산(${pWork}/${pTotal}일): ${fmt(proratePay)}원`;
+    document.getElementById('tc-res-total-budget').textContent = fmt(totalBudget) + '원';
+    document.getElementById('tc-res-retire-note').textContent = isRetireEligible
+      ? '기관부담 4대보험 + 퇴직금 적립 포함'
+      : '기관부담 4대보험 포함 (퇴직금 제외)';
+
+    document.getElementById('tc-table-body').innerHTML = `
+      <tr><td>월 봉급액 (${step}호봉)</td><td>${fmt(baseFull)}원 × ${(ratio*100).toFixed(0)}%</td><td class="num">${fmt(basePay)}</td></tr>
+      <tr><td>교직수당 + 정액급식비</td><td>교직 ${fmt(teachPay)} + 급식 ${fmt(mealPay)}</td><td class="num">${fmt(teachPay + mealPay)}</td></tr>
+      <tr><td>교직수당 가산금</td><td>담임·보직·특수·보건 등 합계</td><td class="num">${fmt(homeroomPay + headPay + specialPay + healthPay)}</td></tr>
+      <tr><td>정근수당 가산금 + 가족수당</td><td>가산금 ${fmt(jungAddPay)} + 가족 ${fmt(familyPay)}</td><td class="num">${fmt(jungAddPay + familyPay)}</td></tr>
+      <tr class="sub-row"><td>월 정기급여 소계</td><td>근로자 4대보험 월 약 ${fmt(ins.empTotal)}원 공제</td><td class="num">${fmt(monthlyTotal)}</td></tr>
+      <tr><td>계약기간 정기급여 합계</td><td>약 ${approxMonths.toFixed(1)}개월 (${totalDays}일)</td><td class="num">${fmt(periodRegular)}</td></tr>
+      <tr><td>명절휴가비 (${holidayCnt}회)</td><td>회당 봉급액의 60% (${fmt(basePay * 0.6)}원)</td><td class="num">${fmt(holidayTotal)}</td></tr>
+      <tr><td>정근수당 (${jungCnt}회)</td><td>지급률 ${(jungRate*100).toFixed(0)}%</td><td class="num">${fmt(jungTotal)}</td></tr>
+      <tr><td>기관부담 4대보험 (기간 합계)</td><td>월 ${fmt(ins.bizTotal)}원 × ${approxMonths.toFixed(1)}개월</td><td class="num">${fmt(periodInsBiz)}</td></tr>
+      <tr><td>퇴직급여 적립금</td><td>${isRetireEligible ? '보수총액 × 1/12' : '1년 미만 미적립'}</td><td class="num">${fmt(retireReserve)}</td></tr>
+      <tr class="total-row"><td>계약기간 총 소요예산</td><td>학교회계 인건비 편성 기준</td><td class="num">${fmt(totalBudget)}</td></tr>
+    `;
+  }
+
+  // ==================== 6. TAB 4: 퇴직금 & 4대보험 ====================
+  function calcRetire() {
+    const startStr = document.getElementById('rt-start').value;
+    const endStr = document.getElementById('rt-end').value;
+    let workDays = 0;
+    if (startStr && endStr) {
+      const s = new Date(startStr);
+      const e = new Date(endStr);
+      if (e > s) workDays = Math.floor((e - s) / 86400000);
+    }
+
+    const pay3m = Number(document.getElementById('rt-3m-pay').value) || 0;
+    const days3m = Math.max(88, Number(document.getElementById('rt-3m-days').value) || 90);
+    const bonusYear = Number(document.getElementById('rt-bonus').value) || 0;
+    const leaveYear = Number(document.getElementById('rt-leave').value) || 0;
+    const ordDaily = Number(document.getElementById('rt-ord-daily').value) || 0;
+
+    const bonus3m = bonusYear * (3 / 12);
+    const leave3m = leaveYear * (3 / 12);
+    const total3m = pay3m + bonus3m + leave3m;
+    const avgDaily = total3m / days3m;
+
+    const appliedDaily = Math.max(avgDaily, ordDaily);
+    const usedOrd = ordDaily > avgDaily;
+    const retirePay = workDays >= 365 ? floor10(appliedDaily * 30 * (workDays / 365)) : 0;
+
+    const alertBox = document.getElementById('rt-alert');
+    if (workDays < 365) {
+      alertBox.className = 'alert alert-warn';
+      alertBox.innerHTML = `⚠️ <strong>계속근로기간 ${workDays}일 (1년 미만)</strong> — 법정 퇴직금 지급 대상이 아닙니다.`;
+    } else {
+      alertBox.className = 'alert alert-success';
+      alertBox.innerHTML = `✅ <strong>계속근로기간 ${workDays}일 (${(workDays/365).toFixed(2)}년)</strong> · ${usedOrd ? '<strong>1일 통상임금이 더 커서 통상임금 적용!</strong>' : '1일 평균임금 적용'}`;
+    }
+
+    document.getElementById('rt-table-body').innerHTML = `
+      <tr><td>퇴직 전 3개월 임금 총액</td><td class="num">${fmt(pay3m)}원</td></tr>
+      <tr><td>상여금·명절휴가비 가산 (× 3/12)</td><td class="num">${fmt(bonus3m)}원</td></tr>
+      <tr><td>연차미사용수당 가산 (× 3/12)</td><td class="num">${fmt(leave3m)}원</td></tr>
+      <tr><td>1일 평균임금 (합계 ÷ ${days3m}일)</td><td class="num">${fmt(avgDaily)}원</td></tr>
+      <tr><td>1일 통상임금 (비교 기준)</td><td class="num">${fmt(ordDaily)}원</td></tr>
+      <tr class="sub-row"><td>최종 적용 1일 임금 (큰 값)</td><td class="num">${fmt(appliedDaily)}원</td></tr>
+      <tr class="total-row"><td>예상 퇴직금 (세전, 10원 미만 절사)</td><td class="num">${fmt(retirePay)}원</td></tr>
+    `;
+  }
+
+  function calcInsOnly() {
+    const base = Number(document.getElementById('ins-base').value) || 0;
+    const useNp = document.getElementById('ins-use-np').value === 'yes';
+    const useEi = document.getElementById('ins-use-ei').value === 'yes';
+    const ins = calcInsurance(base, useNp, useEi);
+
+    document.getElementById('ins-only-body').innerHTML = `
+      <tr><td>국민연금</td><td class="num">${fmt(ins.npEmp)}</td><td class="num">${fmt(ins.npBiz)}</td><td class="num">${fmt(ins.npEmp + ins.npBiz)}</td></tr>
+      <tr><td>건강보험</td><td class="num">${fmt(ins.hiEmp)}</td><td class="num">${fmt(ins.hiBiz)}</td><td class="num">${fmt(ins.hiEmp + ins.hiBiz)}</td></tr>
+      <tr><td>장기요양보험</td><td class="num">${fmt(ins.ltcEmp)}</td><td class="num">${fmt(ins.ltcBiz)}</td><td class="num">${fmt(ins.ltcEmp + ins.ltcBiz)}</td></tr>
+      <tr><td>고용보험</td><td class="num">${fmt(ins.eiEmp)}</td><td class="num">${fmt(ins.eiBiz)}</td><td class="num">${fmt(ins.eiEmp + ins.eiBiz)}</td></tr>
+      <tr><td>산재보험</td><td class="num">0</td><td class="num">${fmt(ins.iaBiz)}</td><td class="num">${fmt(ins.iaBiz)}</td></tr>
+      <tr class="total-row"><td>월 합계</td><td class="num">${fmt(ins.empTotal)}</td><td class="num">${fmt(ins.bizTotal)}</td><td class="num">${fmt(ins.empTotal + ins.bizTotal)}</td></tr>
+    `;
+  }
+
+  // ==================== 7. TAB 5: 설정 저장/복원 ====================
+  function renderSettings() {
+    document.getElementById('cfg-type1').value = CONFIG.type1;
+    document.getElementById('cfg-type2').value = CONFIG.type2;
+    document.getElementById('cfg-long-unit').value = CONFIG.longUnit;
+    document.getElementById('cfg-long-max').value = CONFIG.longMax;
+    document.getElementById('cfg-meal').value = CONFIG.meal;
+    document.getElementById('cfg-minwage').value = CONFIG.minWage;
+    document.getElementById('cfg-np').value = CONFIG.npRate;
+    document.getElementById('cfg-hi').value = CONFIG.hiRate;
+    document.getElementById('cfg-ltc').value = CONFIG.ltcRate;
+    document.getElementById('cfg-ei-emp').value = CONFIG.eiEmpRate;
+    document.getElementById('cfg-ei-biz').value = CONFIG.eiBizRate;
+    document.getElementById('cfg-ia').value = CONFIG.iaRate;
+  }
+
+  function saveSettings() {
+    CONFIG = {
+      type1: Number(document.getElementById('cfg-type1').value) || DEFAULT_CONFIG.type1,
+      type2: Number(document.getElementById('cfg-type2').value) || DEFAULT_CONFIG.type2,
+      longUnit: Number(document.getElementById('cfg-long-unit').value) || DEFAULT_CONFIG.longUnit,
+      longMax: Number(document.getElementById('cfg-long-max').value) || DEFAULT_CONFIG.longMax,
+      meal: Number(document.getElementById('cfg-meal').value) || DEFAULT_CONFIG.meal,
+      minWage: Number(document.getElementById('cfg-minwage').value) || DEFAULT_CONFIG.minWage,
+      npRate: Number(document.getElementById('cfg-np').value) || DEFAULT_CONFIG.npRate,
+      hiRate: Number(document.getElementById('cfg-hi').value) || DEFAULT_CONFIG.hiRate,
+      ltcRate: Number(document.getElementById('cfg-ltc').value) || DEFAULT_CONFIG.ltcRate,
+      eiEmpRate: Number(document.getElementById('cfg-ei-emp').value) || DEFAULT_CONFIG.eiEmpRate,
+      eiBizRate: Number(document.getElementById('cfg-ei-biz').value) || DEFAULT_CONFIG.eiBizRate,
+      iaRate: Number(document.getElementById('cfg-ia').value) || DEFAULT_CONFIG.iaRate
+    };
+    try {
+      localStorage.setItem('jb_edu_payroll_cfg_2026', JSON.stringify(CONFIG));
+    } catch (e) {}
+    onEwTypeChange();
+    calcLeave();
+    calcTeacher();
+    calcRetire();
+    calcInsOnly();
+    showToast('설정이 저장되고 모든 계산기에 반영되었습니다.');
+  }
+
+  function resetSettings() {
+    CONFIG = { ...DEFAULT_CONFIG };
+    try {
+      localStorage.removeItem('jb_edu_payroll_cfg_2026');
+    } catch (e) {}
+    renderSettings();
+    onEwTypeChange();
+    calcLeave();
+    calcTeacher();
+    calcRetire();
+    calcInsOnly();
+    showToast('2026년 기본 단가·요율로 복원되었습니다.');
+  }
+
+  // ==================== 8. TAB 5: 다수 인원 엑셀 일괄 계산 ====================
+  const BATCH_SAMPLE_PAYROLL = [
+    '구분(성명/직종),임금유형(1유형/2유형),근무형태(상시/방학비근무),주근로시간,근속연수,직무위험면허수당(월),가족수당(월),연간환산월수',
+    '조리실무사1,2유형,방학비근무,40,5,50000,0,9.8',
+    '조리사1,2유형,방학비근무,40,8,157220,40000,9.8',
+    '교무실무사1,2유형,상시,40,10,0,90000,12',
+    '영양사1,1유형,상시,40,7,83500,0,12',
+    '초등돌봄·늘봄실무사1,2유형,상시,30,4,0,0,12',
+    '학교운동부지도자1,1유형,상시,40,6,100000,50000,12',
+    '시설관리원1,2유형,상시,40,5,50000,40000,12'
+  ].join('\n');
+
+  const BATCH_SAMPLE_LEAVE = [
+    '구분(성명/직종),임금유형(1유형/2유형),근무형태(상시/방학비근무/1년미만),주근로시간,근속연수(또는개근월),직무위험수당(월),소정근로일수,결근일수,기사용연차(일/단시간은시간)',
+    '조리실무사1,2유형,방학비근무,40,5,50000,190,0,6',
+    '조리사1,2유형,방학비근무,40,8,157220,190,2,5',
+    '교무실무사1,2유형,상시,40,10,0,250,0,11',
+    '영양사1,1유형,상시,40,7,83500,250,0,8',
+    '초등돌봄·늘봄실무사1,2유형,상시,30,4,0,250,0,48',
+    '학교운동부지도자1,1유형,상시,40,6,100000,250,0,7',
+    '시설관리원1,2유형,상시,40,5,50000,250,0,5'
+  ].join('\n');
+
+  let lastBatchHeaders = [];
+  let lastBatchRows = [];
+
+  function onBatchModeChange() {
+    const mode = document.getElementById('batch-mode').value;
+    const guide = document.getElementById('batch-format-guide');
+    if (mode === 'payroll') {
+      guide.innerHTML = `<strong>📌 모드 A 입력 열 순서 (8개 열):</strong> <code>구분(직종/성명)</code>, <code>임금유형(1유형/2유형)</code>, <code>근무형태(상시/방학비근무)</code>, <code>주근로시간</code>, <code>근속연수</code>, <code>직무·위험·면허수당(월)</code>, <code>가족수당(월)</code>, <code>연간환산월수(상시12 / 방학9.8)</code>`;
+    } else {
+      guide.innerHTML = `<strong>📌 모드 B 입력 열 순서 (9개 열):</strong> <code>구분(직종/성명)</code>, <code>임금유형(1유형/2유형)</code>, <code>근무형태(상시/방학비근무/1년미만)</code>, <code>주근로시간</code>, <code>근속연수(1년미만은 개근월수)</code>, <code>직무·위험수당(월)</code>, <code>소정근로일수</code>, <code>결근일수</code>, <code>기사용연차(전일제:일 / 단시간:시간)</code>`;
+    }
+    document.getElementById('batch-result-card').style.display = 'none';
+  }
+
+  function loadBatchSample() {
+    const mode = document.getElementById('batch-mode').value;
+    document.getElementById('batch-textarea').value = mode === 'payroll' ? BATCH_SAMPLE_PAYROLL : BATCH_SAMPLE_LEAVE;
+    runBatchCalc();
+    showToast('7개 대표 직종 샘플 명단이 불러와 계산되었습니다.');
+  }
+
+  function clearBatch() {
+    document.getElementById('batch-textarea').value = '';
+    document.getElementById('batch-file').value = '';
+    document.getElementById('batch-result-card').style.display = 'none';
+  }
+
+  function downloadBatchTemplate() {
+    const mode = document.getElementById('batch-mode').value;
+    const content = mode === 'payroll' ? BATCH_SAMPLE_PAYROLL : BATCH_SAMPLE_LEAVE;
+    const fname = mode === 'payroll' ? '전북교육청_인건비_일괄입력양식.csv' : '전북교육청_연차수당_일괄입력양식.csv';
+    triggerDownload('\uFEFF' + content, fname, 'text/csv;charset=utf-8;');
+    showToast('샘플 CSV 입력 양식이 다운로드되었습니다.');
+  }
+
+  function handleBatchFile(evt) {
+    const file = evt.target.files && evt.target.files[0];
+    if (!file) return;
+    readUploadedCsv(file);
+  }
+
+  function readUploadedCsv(file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const buf = e.target.result;
+      let text = new TextDecoder('utf-8').decode(buf);
+      const brokenCount = (text.match(/\uFFFD/g) || []).length;
+      if (brokenCount > 2) {
+        try {
+          text = new TextDecoder('euc-kr').decode(buf);
+        } catch (err) {}
+      }
+      document.getElementById('batch-textarea').value = text.replace(/^\uFEFF/, '').trim();
+      runBatchCalc();
+      showToast(`파일(${file.name})을 불러와 일괄 계산을 완료했습니다.`);
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function parseDelimitedText(raw) {
+    const lines = raw.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return [];
+    const delimiter = lines[0].includes('\t') ? '\t' : ',';
+    return lines.map(line => {
+      if (delimiter === '\t') return line.split('\t').map(c => c.trim().replace(/^"|"$/g, ''));
+      const cols = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          cols.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      cols.push(cur.trim());
+      return cols;
+    });
+  }
+
+  function parseNumSafe(val, fallback = 0) {
+    const cleaned = String(val || '').replace(/,/g, '').replace(/원|시간|일|년|개월/g, '').trim();
+    const n = Number(cleaned);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
+  function runBatchCalc() {
+    const raw = document.getElementById('batch-textarea').value.trim();
+    if (!raw) {
+      showToast('입력 데이터가 없습니다. 샘플 명단을 불러오거나 데이터를 붙여넣어 주세요.');
+      return;
+    }
+    const mode = document.getElementById('batch-mode').value;
+    const rows = parseDelimitedText(raw);
+    if (!rows.length) return;
+
+    let startIdx = 0;
+    if (rows[0].length >= 4 && isNaN(Number(String(rows[0][3]).replace(/,/g, '')))) {
+      startIdx = 1;
+    }
+    const dataRows = rows.slice(startIdx).filter(r => r.length >= 2);
+    if (!dataRows.length) {
+      showToast('계산할 데이터 행이 없습니다.');
+      return;
+    }
+
+    if (mode === 'payroll') {
+      renderBatchPayroll(dataRows);
+    } else {
+      renderBatchLeave(dataRows);
+    }
+    document.getElementById('batch-result-card').style.display = 'block';
+  }
+
+  function renderBatchPayroll(dataRows) {
+    lastBatchHeaders = [
+      '구분(직종/성명)', '유형', '근무형태', '주시간', '근속(년)',
+      '기본급', '근속수당', '급식·직무·가족', '월 정기지급액',
+      '연간 보수총액', '기관부담 4대보험(연)', '퇴직적립금(연)', '연간 총 소요예산', '최저임금 점검'
+    ];
+    lastBatchRows = [];
+
+    let sumMonthly = 0, sumAnnualPay = 0, sumInsBiz = 0, sumRetire = 0, sumBudget = 0, warnCount = 0;
+    let bodyHtml = '';
+
+    dataRows.forEach(r => {
+      const name = r[0] || '미입력';
+      const typeStr = (r[1] || '2유형').trim();
+      const isType1 = typeStr.includes('1');
+      const baseFull = isType1 ? CONFIG.type1 : CONFIG.type2;
+      const workStr = (r[2] || '상시').trim();
+      const isVac = workStr.includes('방학');
+      const hours = parseNumSafe(r[3], 40) || 40;
+      const ratio = hours / 40;
+      const yearsRaw = Math.max(0, parseNumSafe(r[4], 0));
+      const yearsApplied = Math.min(yearsRaw, CONFIG.longMax);
+      const duty = parseNumSafe(r[5], 0);
+      const family = parseNumSafe(r[6], 0);
+      const months = parseNumSafe(r[7], isVac ? 9.8 : 12) || (isVac ? 9.8 : 12);
+
+      const basePay = floor10(baseFull * ratio);
+      const longPay = floor10(yearsApplied * CONFIG.longUnit * ratio);
+      const mealPay = CONFIG.meal;
+      const bonusYear = floor10(1000000 * ratio);
+      const holidayYear = baseFull;
+
+      const monthly = basePay + longPay + mealPay + duty + family;
+      const annualPay = Math.round(monthly * months) + bonusYear + holidayYear;
+      const insBase = Math.max(0, (annualPay / 12) - Math.min(mealPay, 200000));
+      const ins = calcInsurance(insBase, true, true);
+      const insBizYear = ins.bizTotal * 12;
+      const retireYear = Math.round(annualPay / 12);
+      const totalBudget = annualPay + insBizYear + retireYear;
+
+      const monthlyHours = calcMonthlyHours(hours);
+      const minCheckOk = (basePay + longPay + mealPay + Math.round(bonusYear / 12)) >= (CONFIG.minWage * monthlyHours);
+      if (!minCheckOk) warnCount++;
+
+      sumMonthly += monthly;
+      sumAnnualPay += annualPay;
+      sumInsBiz += insBizYear;
+      sumRetire += retireYear;
+      sumBudget += totalBudget;
+
+      lastBatchRows.push([
+        name, isType1 ? '1유형' : '2유형', isVac ? '방학비근무' : '상시', hours + 'h', yearsRaw + '년',
+        basePay, longPay, mealPay + duty + family, monthly,
+        annualPay, insBizYear, retireYear, totalBudget, minCheckOk ? '충족' : '미달주의'
+      ]);
+
+      bodyHtml += `<tr>
+        <td><strong>${name}</strong></td>
+        <td>${isType1 ? '1유형' : '2유형'}</td>
+        <td>${isVac ? '방학비근무' : '상시'}</td>
+        <td class="num">${hours}h</td>
+        <td class="num">${yearsRaw}년</td>
+        <td class="num">${fmt(basePay)}</td>
+        <td class="num">${fmt(longPay)}</td>
+        <td class="num">${fmt(mealPay + duty + family)}</td>
+        <td class="num"><strong>${fmt(monthly)}</strong></td>
+        <td class="num">${fmt(annualPay)}</td>
+        <td class="num">${fmt(insBizYear)}</td>
+        <td class="num">${fmt(retireYear)}</td>
+        <td class="num"><strong>${fmt(totalBudget)}</strong></td>
+        <td>${minCheckOk ? '<span class="badge-ok">충족</span>' : '<span class="badge-warn">미달주의</span>'}</td>
+      </tr>`;
+    });
+
+    bodyHtml += `<tr class="total-row">
+      <td colspan="8">전체 합계 (${dataRows.length}명)</td>
+      <td class="num">${fmt(sumMonthly)}</td>
+      <td class="num">${fmt(sumAnnualPay)}</td>
+      <td class="num">${fmt(sumInsBiz)}</td>
+      <td class="num">${fmt(sumRetire)}</td>
+      <td class="num">${fmt(sumBudget)}</td>
+      <td>${warnCount > 0 ? `주의 ${warnCount}명` : '전원 충족'}</td>
+    </tr>`;
+
+    lastBatchRows.push([
+      `전체 합계 (${dataRows.length}명)`, '', '', '', '', '', '', '',
+      sumMonthly, sumAnnualPay, sumInsBiz, sumRetire, sumBudget, warnCount > 0 ? `주의 ${warnCount}명` : '전원 충족'
+    ]);
+
+    document.getElementById('batch-result-title').textContent = `모드 A: 교육공무직원 인건비·예산 일괄 계산 결과 (${dataRows.length}명)`;
+    document.getElementById('batch-kpi-grid').innerHTML = `
+      <div class="kpi-box"><div class="kpi-label">총 계산 인원</div><div class="kpi-value">${dataRows.length}명</div><div class="kpi-sub">2026 임금교섭 기준</div></div>
+      <div class="kpi-box"><div class="kpi-label">월 정기지급액 합계</div><div class="kpi-value">${fmt(sumMonthly)}원</div><div class="kpi-sub">매월 정기 보수 합산</div></div>
+      <div class="kpi-box accent"><div class="kpi-label">연간 총 소요예산 합계</div><div class="kpi-value">${fmt(sumBudget)}원</div><div class="kpi-sub">기관4대보험·퇴직적립 포함</div></div>
+      <div class="kpi-box ${warnCount > 0 ? 'warn' : 'accent'}"><div class="kpi-label">최저임금 점검</div><div class="kpi-value">${warnCount > 0 ? warnCount + '명 주의' : '전원 충족'}</div><div class="kpi-sub">2026 시급 ${fmt(CONFIG.minWage)}원 기준</div></div>
+    `;
+
+    document.getElementById('batch-thead').innerHTML = '<tr>' + lastBatchHeaders.map((h, i) => `<th class="${i >= 3 && i <= 12 ? 'num' : ''}">${h}</th>`).join('') + '</tr>';
+    document.getElementById('batch-tbody').innerHTML = bodyHtml;
+  }
+
+  function renderBatchLeave(dataRows) {
+    lastBatchHeaders = [
+      '구분(직종/성명)', '유형', '근무형태', '주시간', '근속(년/월)',
+      '출근율(%)', '발생연차', '기사용', '잔여(미사용)',
+      '월 통상임금', '통상시급', '1일 통상임금', '연차미사용수당(10원절사)', '비고'
+    ];
+    lastBatchRows = [];
+
+    let sumPay = 0, warnCount = 0;
+    let bodyHtml = '';
+
+    dataRows.forEach(r => {
+      const name = r[0] || '미입력';
+      const isType1 = (r[1] || '2유형').includes('1');
+      const baseFull = isType1 ? CONFIG.type1 : CONFIG.type2;
+      const workStr = (r[2] || '상시').trim();
+      const isUnder1 = workStr.includes('미만');
+      const isVac = workStr.includes('방학');
+      const hours = parseNumSafe(r[3], 40) || 40;
+      const ratio = hours / 40;
+      const dailyHours = hours / 5;
+      const monthlyHours = calcMonthlyHours(hours);
+      const isPart = hours < 40;
+
+      const years = Math.max(0, parseNumSafe(r[4], 1));
+      const duty = parseNumSafe(r[5], 0);
+      const schedDays = Math.max(1, parseNumSafe(r[6], isVac ? 190 : 250));
+      const absentDays = Math.max(0, parseNumSafe(r[7], 0));
+      const usedVal = Math.max(0, parseNumSafe(r[8], 0));
+
+      const attendRate = ((Math.max(0, schedDays - absentDays)) / schedDays) * 100;
+      let fullDays = 0;
+      let note = '정상';
+
+      if (isUnder1) {
+        fullDays = Math.min(11, Math.floor(years));
+        note = '1년미만';
+      } else if (attendRate >= 80) {
+        const baseGrant = isVac ? 12 : 15;
+        const maxGrant = isVac ? 22 : 25;
+        const addGrant = years >= 3 ? Math.floor((years - 1) / 2) : 0;
+        fullDays = Math.min(maxGrant, baseGrant + addGrant);
+      } else {
+        fullDays = 0;
+        note = '출근율80%미만';
+        warnCount++;
+      }
+
+      const grantedDisplay = isPart ? Math.round(fullDays * ratio * 8 * 10) / 10 : fullDays;
+      const remainVal = Math.max(0, grantedDisplay - usedVal);
+
+      const basePay = floor10(baseFull * ratio);
+      const longPay = isUnder1 ? 0 : floor10(Math.min(years, CONFIG.longMax) * CONFIG.longUnit * ratio);
+      const bonusMonth = isUnder1 ? 0 : floor10(1000000 * ratio) / 12;
+      const monthlyOrd = basePay + longPay + CONFIG.meal + duty + bonusMonth;
+      const hourlyWage = monthlyOrd / monthlyHours;
+      const dailyWage = hourlyWage * dailyHours;
+      const pay = floor10(isPart ? (hourlyWage * remainVal) : (dailyWage * remainVal));
+
+      sumPay += pay;
+
+      const unit = isPart ? 'h' : '일';
+      lastBatchRows.push([
+        name, isType1 ? '1유형' : '2유형', isUnder1 ? '1년미만' : (isVac ? '방학비근무' : '상시'), hours + 'h',
+        years + (isUnder1 ? '개월' : '년'), attendRate.toFixed(1) + '%',
+        grantedDisplay + unit, usedVal + unit, remainVal + unit,
+        Math.round(monthlyOrd), Math.round(hourlyWage), Math.round(dailyWage), pay, note
+      ]);
+
+      bodyHtml += `<tr>
+        <td><strong>${name}</strong></td>
+        <td>${isType1 ? '1유형' : '2유형'}</td>
+        <td>${isUnder1 ? '1년미만' : (isVac ? '방학비근무' : '상시')}</td>
+        <td class="num">${hours}h</td>
+        <td class="num">${years}${isUnder1 ? '개월' : '년'}</td>
+        <td class="num">${attendRate.toFixed(1)}%</td>
+        <td class="num">${grantedDisplay}${unit}</td>
+        <td class="num">${usedVal}${unit}</td>
+        <td class="num"><strong>${remainVal}${unit}</strong></td>
+        <td class="num">${fmt(monthlyOrd)}</td>
+        <td class="num">${fmt(hourlyWage)}</td>
+        <td class="num">${fmt(dailyWage)}</td>
+        <td class="num"><strong>${fmt(pay)}</strong></td>
+        <td>${note === '정상' || note === '1년미만' ? `<span class="badge-ok">${note}</span>` : `<span class="badge-warn">${note}</span>`}</td>
+      </tr>`;
+    });
+
+    bodyHtml += `<tr class="total-row">
+      <td colspan="12">연차미사용수당 전체 합계 (${dataRows.length}명)</td>
+      <td class="num">${fmt(sumPay)}원</td>
+      <td>${warnCount > 0 ? `확인필요 ${warnCount}명` : '전원 정상'}</td>
+    </tr>`;
+
+    lastBatchRows.push([
+      `전체 합계 (${dataRows.length}명)`, '', '', '', '', '', '', '', '', '', '', '', sumPay, warnCount > 0 ? `확인필요 ${warnCount}명` : '전원 정상'
+    ]);
+
+    document.getElementById('batch-result-title').textContent = `모드 B: 연차일수·연차미사용수당 일괄 계산 결과 (${dataRows.length}명)`;
+    document.getElementById('batch-kpi-grid').innerHTML = `
+      <div class="kpi-box"><div class="kpi-label">총 계산 인원</div><div class="kpi-value">${dataRows.length}명</div><div class="kpi-sub">전일제(일) / 단시간(시간)</div></div>
+      <div class="kpi-box accent"><div class="kpi-label">연차미사용수당 총합계</div><div class="kpi-value">${fmt(sumPay)}원</div><div class="kpi-sub">10원 미만 절사 기준</div></div>
+      <div class="kpi-box"><div class="kpi-label">1인당 평균 수당</div><div class="kpi-value">${fmt(sumPay / Math.max(1, dataRows.length))}원</div><div class="kpi-sub">세전 지급 기준</div></div>
+      <div class="kpi-box ${warnCount > 0 ? 'warn' : 'accent'}"><div class="kpi-label">출근율 80% 점검</div><div class="kpi-value">${warnCount > 0 ? warnCount + '명 미달' : '전원 충족'}</div><div class="kpi-sub">방학기간 제외 산정</div></div>
+    `;
+
+    document.getElementById('batch-thead').innerHTML = '<tr>' + lastBatchHeaders.map((h, i) => `<th class="${i >= 3 && i <= 12 ? 'num' : ''}">${h}</th>`).join('') + '</tr>';
+    document.getElementById('batch-tbody').innerHTML = bodyHtml;
+  }
+
+  function triggerDownload(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function downloadBatchCsv() {
+    if (!lastBatchRows.length) return;
+    const mode = document.getElementById('batch-mode').value;
+    const lines = [lastBatchHeaders.join(',')];
+    lastBatchRows.forEach(row => {
+      lines.push(row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+    });
+    const fname = mode === 'payroll' ? '전북교육청_인건비_일괄계산결과.csv' : '전북교육청_연차수당_일괄계산결과.csv';
+    triggerDownload('\uFEFF' + lines.join('\r\n'), fname, 'text/csv;charset=utf-8;');
+    showToast('CSV 파일이 다운로드되었습니다.');
+  }
+
+  function downloadBatchExcel() {
+    if (!lastBatchRows.length) return;
+    const mode = document.getElementById('batch-mode').value;
+    const title = mode === 'payroll' ? '전북교육청 교육공무직원 인건비 일괄 산출내역 (2026)' : '전북교육청 교육공무직원 연차수당 일괄 산출내역 (2026)';
+    let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+      <head><meta charset="UTF-8"><style>
+        table { border-collapse: collapse; font-family: "Malgun Gothic", sans-serif; font-size: 10pt; }
+        th { background: #1a4f8b; color: #ffffff; border: 1px solid #94a3b8; padding: 6px 8px; }
+        td { border: 1px solid #cbd5e1; padding: 5px 8px; }
+        tr.total td { background: #eef5fc; font-weight: bold; }
+        .num { mso-number-format: "#,##0"; text-align: right; }
+      </style></head><body>
+      <h3>${title}</h3>
+      <table><thead><tr>${lastBatchHeaders.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>`;
+    lastBatchRows.forEach((row, idx) => {
+      const isLast = idx === lastBatchRows.length - 1;
+      html += `<tr class="${isLast ? 'total' : ''}">` + row.map(v => {
+        const isNum = typeof v === 'number';
+        return `<td class="${isNum ? 'num' : ''}">${isNum ? v : v}</td>`;
+      }).join('') + '</tr>';
+    });
+    html += '</tbody></table></body></html>';
+    const fname = mode === 'payroll' ? '전북교육청_인건비_일괄계산결과.xls' : '전북교육청_연차수당_일괄계산결과.xls';
+    triggerDownload('\uFEFF' + html, fname, 'application/vnd.ms-excel;charset=utf-8;');
+    showToast('엑셀(.xls) 파일이 다운로드되었습니다.');
+  }
+
+  (function initDropZone() {
+    const dz = document.getElementById('batch-drop-zone');
+    if (!dz) return;
+    ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('dragover'); }));
+    ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('dragover'); }));
+    dz.addEventListener('drop', e => {
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) readUploadedCsv(file);
+    });
+  })();
+
+  // ==================== 9. 클립보드 복사 & 토스트 ====================
+  function copyCurrentReport() {
+    const activePanel = document.querySelector('.tab-panel.active');
+    const activeTabName = document.querySelector('.tab-btn.active').textContent.trim();
+    const tables = activePanel.querySelectorAll('table.result-table');
+    let lines = [`[${activeTabName} 산출내역 - 전북교육청 2026 기준]`];
+    tables.forEach(tb => {
+      tb.querySelectorAll('tr').forEach(tr => {
+        const cols = Array.from(tr.querySelectorAll('th, td')).map(c => c.textContent.trim());
+        if (cols.length) lines.push(cols.join('\t'));
+      });
+      lines.push('');
+    });
+    const text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('산출내역이 클립보드에 복사되었습니다. (엑셀/한글 붙여넣기 가능)'));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('산출내역이 복사되었습니다.');
+    }
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  // ==================== 10. 초기 실행 ====================
+  renderSettings();
+  initTeacherSteps();
+  calcEw();
+  calcLeave();
+  calcRetire();
+  calcInsOnly();
+  onBatchModeChange();
+</script>
+</body>
+</html>

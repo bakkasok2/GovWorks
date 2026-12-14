@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전북교육청 행정업무 지원 프로그램 모음 (GovWorks)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Malgun Gothic", "맑은 고딕", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #123b6b 0%, #1d5ca3 100%);
+      color: #fff;
+      padding: 36px 20px;
+      text-align: center;
+    }
+    header h1 { font-size: 24px; margin-bottom: 8px; }
+    header p { font-size: 14px; color: #dbeafe; }
+    main {
+      max-width: 900px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+    }
+    .badge {
+      display: inline-block;
+      background: #eef5fc;
+      color: #1a4f8b;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .card h2 { font-size: 17px; color: #0f172a; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: #475569; margin-bottom: 18px; }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      background: #1a4f8b;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .btn:hover { background: #143f70; }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      margin: 40px 0 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GovWorks · 전북교육청 행정업무 지원 도구</h1>
+    <p>초·중·고 행정실 및 지역교육지원청 실무자를 위한 웹 기반 행정 계산·자동화 도구 모음</p>
+  </header>
+  <main>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="badge">2026 기준 · 인건비/연차</span>
+          <h2>교육공무직원·기간제 인건비 및 연차수당 계산기</h2>
+          <p>교육공무직원 9개 직종 프리셋, 방학중 비근무자 출근율·연차수당, 기간제교원 1~40호봉 인건비, 퇴직금·4대보험, 다수 인원 엑셀 일괄계산을 지원합니다.</p>
+        </div>
+        <a class="btn" href="./WorkPayCalc/">프로그램 바로 열기 →</a>
+      </div>
+    </div>
+  </main>
+  <footer>100% 브라우저 로컬 처리 (외부 서버 데이터 전송 없음)</footer>
+</body>
+</html>
