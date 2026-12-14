@@ -6,3 +6,4 @@
 ## 배포된 프로그램
 - **포털 메인:** https://bakkasok2.github.io/GovWorks/
 - **교육공무직원·기간제 인건비 및 연차수당 계산기 (WorkPayCalc):** https://bakkasok2.github.io/GovWorks/WorkPayCalc/
+- **강사료·원천징수 및 출장여비 정산 도우미 (LectureTravelCalc):** https://bakkasok2.github.io/GovWorks/LectureTravelCalc/

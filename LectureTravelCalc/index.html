@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전북교육청 강사료·원천징수 및 출장여비 정산 도우미 (2026)</title>
+  <style>
+    :root {
+      --primary: #1a4f8b;
+      --primary-light: #2b6cb0;
+      --primary-bg: #eef5fc;
+      --accent: #0f766e;
+      --accent-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f4c5c 0%, #1a5f7a 100%);
+      color: #fff;
+      padding: 20px 24px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-title h1 {
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-year {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .header-title p {
+      font-size: 12.5px;
+      color: #cffafe;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      padding: 0 16px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover { color: var(--primary); background: #f8fafc; }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    main {
+      max-width: 1220px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-header h2 { font-size: 16px; font-weight: 700; color: var(--primary); }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .preset-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-right: 4px; }
+
+    .chip {
+      background: var(--primary-bg);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover { background: var(--primary); color: #fff; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 14px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px 14px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hint { font-size: 11.5px; font-weight: 400; color: var(--text-muted); }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="file"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
+    }
+
+    .section-divider {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 16px 0 10px;
+      padding-left: 8px;
+      border-left: 3px solid var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #143f70; }
+    .btn-outline { background: #fff; color: var(--primary); border-color: var(--primary); }
+    .btn-outline:hover { background: var(--primary-bg); }
+    .btn-light { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: rgba(255, 255, 255, 0.35); }
+    .btn-light:hover { background: rgba(255, 255, 255, 0.28); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-box {
+      background: var(--primary-bg);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .kpi-box.accent { background: var(--accent-bg); border-color: #a7f3d0; }
+    .kpi-box.warn { background: var(--warn-bg); border-color: #fde68a; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: #475569; }
+    .kpi-value { font-size: 20px; font-weight: 800; color: var(--primary); margin-top: 4px; }
+    .kpi-box.accent .kpi-value { color: var(--accent); }
+    .kpi-box.warn .kpi-value { color: var(--warn); }
+    .kpi-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+    table.result-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    table.result-table th, table.result-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    table.result-table th { background: #f8fafc; font-weight: 700; color: #334155; }
+    table.result-table td.num, table.result-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    table.result-table tr.total-row td {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: var(--primary);
+      border-top: 2px solid #cbd5e1;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    table.result-table tr.sub-row td { background: #f8fafc; font-weight: 700; }
+
+    .alert {
+      padding: 10px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+    }
+
+    .alert-info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+    .alert-success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .alert-warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .alert-danger { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #334155;
+      margin-top: 10px;
+    }
+
+    textarea.batch-input {
+      width: 100%;
+      min-height: 150px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: "Consolas", "D2Coding", "Malgun Gothic", monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      background: #fff;
+      resize: vertical;
+    }
+
+    .drop-zone {
+      border: 2px dashed #93c5fd;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .drop-zone.dragover { background: #eff6ff; border-color: var(--primary); }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .table-scroll table.result-table { margin-bottom: 0; min-width: 820px; }
+
+    .badge-ok {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 7px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-warn {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 2px 7px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s;
+      z-index: 999;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 18px 16px 32px;
+      border-top: 1px solid #e2e8f0;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      header { background: #fff !important; color: #000 !important; border-bottom: 2px solid #000; box-shadow: none; padding: 10px 0; }
+      .header-title p { color: #333 !important; }
+      .badge-year { border: 1px solid #000; color: #000; }
+      .nav-bar, .header-actions, .preset-bar, .no-print, footer { display: none !important; }
+      .grid-2 { display: block; }
+      .card { box-shadow: none; border: 1px solid #94a3b8; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      <h1>전북교육청 강사료·원천징수 및 출장여비 정산 도우미 <span class="badge-year">2026 기준</span></h1>
+      <p>초·중·고 행정실 및 지역교육지원청 지출·정산 검산용 · 100% 로컬 처리(업무망 사용 가능)</p>
+    </div>
+    <div class="header-actions no-print">
+      <a class="btn btn-light" href="../">🏠 GovWorks 홈</a>
+      <button class="btn btn-light" onclick="copyCurrentReport()">📋 산출내역 복사</button>
+      <button class="btn btn-light" onclick="window.print()">🖨️ 정산서 인쇄</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar no-print">
+  <div class="nav-inner">
+    <button class="tab-btn active" data-tab="tab-lecture">1. 강사료·원천징수 계산</button>
+    <button class="tab-btn" data-tab="tab-travel">2. 출장여비 정산 (관내·관외)</button>
+    <button class="tab-btn" data-tab="tab-batch">3. 다수 인원 엑셀 일괄정산</button>
+    <button class="tab-btn" data-tab="tab-settings">4. 기준 단가 설정 및 가이드</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ==================== TAB 1: 강사료·원천징수 ==================== -->
+  <section id="tab-lecture" class="tab-panel active">
+    <div class="preset-bar no-print">
+      <span class="preset-label">⚡ 현장 예시 프리셋:</span>
+      <button class="chip" onclick="applyLecPreset('teacher1')">전북 소속 교사 특강 (일반①·2시간·기타소득)</button>
+      <button class="chip" onclick="applyLecPreset('ext2')">외부 일반강사 (일반②·2시간·기타소득)</button>
+      <button class="chip" onclick="applyLecPreset('special')">저명인사 특강 (특별강사·2시간·기타소득)</button>
+      <button class="chip" onclick="applyLecPreset('after')">방과후학교 강사 (월 120만원·사업소득 3.3%)</button>
+      <button class="chip" onclick="applyLecPreset('under125')">소액 특강 (125,000원·과세최저한 면제)</button>
+      <button class="chip" onclick="applyLecPreset('assist')">실습 보조강사 (3시간·과세최저한)</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h2>강사료 및 원천징수 조건 입력</h2>
+          <span class="hint">기타소득 8.8% / 사업소득 3.3%</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>강사 등급 선택</label>
+            <select id="lc-grade" onchange="onLcGradeChange()">
+              <option value="gen1">일반강사 ① (전북 소속교사·교수·4급이상·박사)</option>
+              <option value="gen2">일반강사 ② (외부 일반전문가·5급이하)</option>
+              <option value="special">특별강사 (전·현직 장차관, 대학총장, 저명인사)</option>
+              <option value="assist">보조강사 (실습·진행 보조)</option>
+              <option value="direct">총 강사료 직접 입력 (방과후·자문료 등)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>소득 구분 (세법 기준)</label>
+            <select id="lc-tax-type" onchange="calcLecture()">
+              <option value="other">기타소득 (일시적 특강 · 필요경비 60% · 8.8%)</option>
+              <option value="biz">사업소득 (방과후·반복 강의 · 3.3%)</option>
+              <option value="none">비과세 / 원천징수 미대상 (내부 수당 등)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="lc-hours-wrap">
+            <label>강의 시간 (시간) <span class="hint">최초 1h + 초과시간</span></label>
+            <input type="number" id="lc-hours" value="2" min="1" max="20" step="0.5" oninput="calcLecture()" />
+          </div>
+          <div class="form-group" id="lc-direct-wrap" style="display:none;">
+            <label>지급 총 강사료 (원)</label>
+            <input type="number" id="lc-direct-amt" value="1200000" step="1000" oninput="calcLecture()" />
+          </div>
+
+          <div class="form-group">
+            <label>최초 1시간 단가 (원)</label>
+            <input type="number" id="lc-first-rate" value="230000" step="10000" oninput="calcLecture()" />
+          </div>
+          <div class="form-group">
+            <label>초과 매시간 단가 (원)</label>
+            <input type="number" id="lc-extra-rate" value="120000" step="10000" oninput="calcLecture()" />
+          </div>
+        </div>
+
+        <div class="section-divider">부대 수당 및 실비 변상 (선택)</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>원고료 (A4 매수) <span class="hint">매당 단가 적용</span></label>
+            <input type="number" id="lc-pages" value="0" min="0" max="100" oninput="calcLecture()" />
+          </div>
+          <div class="form-group">
+            <label>원고료 단가 (원/매)</label>
+            <input type="number" id="lc-page-rate" value="12000" step="1000" oninput="calcLecture()" />
+          </div>
+          <div class="form-group">
+            <label>강사 여비·교통비 실비 (원) <span class="hint">실비 변상</span></label>
+            <input type="number" id="lc-travel-fee" value="0" step="1000" oninput="calcLecture()" />
+          </div>
+          <div class="form-group">
+            <label>여비 과세 포함 여부</label>
+            <select id="lc-travel-tax" onchange="calcLecture()">
+              <option value="exempt">실비 변상 비과세 (영수증 정산)</option>
+              <option value="taxable">강사료에 합산 과세 (정액 지급)</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>공무원·교원(청탁금지법 대상) 강사 여부</label>
+            <select id="lc-public-official" onchange="calcLecture()">
+              <option value="yes">예 (시간당 40만원 상한 자동 점검)</option>
+              <option value="no">아니오 (민간·프리랜서 강사)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>강사료 원천징수 및 실지급액 산출</h2>
+        </div>
+
+        <div id="lc-alert" class="alert alert-success"></div>
+        <div id="lc-law-alert" class="alert alert-info" style="display:none;"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box accent">
+            <div class="kpi-label">강사 실지급액 (계좌이체액)</div>
+            <div class="kpi-value" id="lc-res-net">0원</div>
+            <div class="kpi-sub" id="lc-res-gross">총 지출액: 0원</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">원천징수 세액 합계</div>
+            <div class="kpi-value" id="lc-res-tax">0원</div>
+            <div class="kpi-sub" id="lc-res-tax-sub">소득세 0원 + 지방소득세 0원</div>
+          </div>
+        </div>
+
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>산출 항목</th>
+              <th>산출 근거 / 세율</th>
+              <th class="num">금액 (원)</th>
+            </tr>
+          </thead>
+          <tbody id="lc-table-body"></tbody>
+        </table>
+
+        <div class="formula-box">
+          <strong>📌 강사료 원천징수 핵심 실무:</strong><br/>
+          • <strong>기타소득(일시적 특강):</strong> 지급액의 60% 필요경비 공제 → 남은 40%에 소득세 20%(총액의 8%) + 지방소득세 2%(총액의 0.8%) = <strong>8.8%</strong>. 단, 건당 과세대상 지급액이 <strong>125,000원 이하</strong>(소득금액 5만 원 이하)이면 과세최저한으로 <strong>세금 0원</strong>입니다.<br/>
+          • <strong>사업소득(방과후·계속 반복):</strong> 소득세 3% + 지방소득세 0.3% = <strong>3.3%</strong>. 단, 소득세가 <strong>1,000원 미만</strong>(지급액 33,330원 이하)일 때만 소액부징수로 0원입니다.<br/>
+          • 세액은 국고금관리법에 따라 <strong>소득세·지방소득세 각각 10원 미만 절사</strong>하여 계산합니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: 출장여비 정산 ==================== -->
+  <section id="tab-travel" class="tab-panel">
+    <div class="preset-bar no-print">
+      <span class="preset-label">⚡ 출장 유형별 예시 프리셋:</span>
+      <button class="chip" onclick="applyTrPreset('in4')">관내출장 4시간 이상 (일반)</button>
+      <button class="chip" onclick="applyTrPreset('in4car')">관내출장 4시간 이상 (공용차량)</button>
+      <button class="chip" onclick="applyTrPreset('seoul')">관외 1박2일 서울 (KTX·숙박 10만)</button>
+      <button class="chip" onclick="applyTrPreset('metro')">관외 1박2일 광역시 (자가용·숙박 8만)</button>
+      <button class="chip" onclick="applyTrPreset('day')">관외 당일 도내 시·군 연수 (식사 1식 제공)</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h2>공무원 출장여비 정산 조건 입력</h2>
+          <span class="hint">2026 공무원 여비 규정</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>출장 구분 (관내 vs 관외)</label>
+            <select id="tr-scope" onchange="onTrScopeChange()">
+              <option value="outside">관외 출장 (타 시·군 또는 12km 이상)</option>
+              <option value="inside">관내 출장 (동일 시·군 내 또는 12km 미만)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 관내 출장 입력 -->
+        <div id="tr-inside-box" style="display:none; margin-top:12px;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>관내 출장 시간</label>
+              <select id="tr-in-time" onchange="calcTravel()">
+                <option value="4plus">4시간 이상 (정액 20,000원)</option>
+                <option value="under4">4시간 미만 (정액 10,000원)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>차량 이용 구분</label>
+              <select id="tr-in-car" onchange="calcTravel()">
+                <option value="none">대중교통 / 개인차량 (감액 없음)</option>
+                <option value="public">공용차량 이용 (10,000원 감액)</option>
+                <option value="dedicated">전용차량 배정자 (미지급 0원)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>왕복 2km 이내 근거리 출장 여부</label>
+              <select id="tr-in-near" onchange="calcTravel()">
+                <option value="no">아니오 (왕복 2km 초과 · 정액 지급)</option>
+                <option value="yes">예 (왕복 2km 이내 · 실비 영수증 정산)</option>
+              </select>
+            </div>
+            <div class="form-group full" id="tr-in-actual-wrap" style="display:none;">
+              <label>왕복 2km 이내 실비 영수증 합계 (원)</label>
+              <input type="number" id="tr-in-actual" value="3000" step="100" oninput="calcTravel()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 관외 출장 입력 -->
+        <div id="tr-outside-box" style="margin-top:12px;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>여행 일수 (일) <span class="hint">1박2일 = 2일</span></label>
+              <input type="number" id="tr-days" value="2" min="1" max="30" oninput="calcTravel()" />
+            </div>
+            <div class="form-group">
+              <label>숙박 일수 (박) <span class="hint">당일 = 0박</span></label>
+              <input type="number" id="tr-nights" value="1" min="0" max="29" oninput="calcTravel()" />
+            </div>
+            <div class="form-group">
+              <label>출장 지역 (숙박비 상한 기준)</label>
+              <select id="tr-region" onchange="calcTravel()">
+                <option value="seoul">서울특별시 (1박 상한 100,000원)</option>
+                <option value="metro">광역시 (1박 상한 80,000원)</option>
+                <option value="other">그 밖의 지역·시군 (1박 상한 70,000원)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>실제 숙박비 영수증 총액 (원)</label>
+              <input type="number" id="tr-hotel-actual" value="95000" step="1000" oninput="calcTravel()" />
+            </div>
+            <div class="form-group">
+              <label>공용차량 이용 여부 <span class="hint">이용 시 일비 1/2 감액</span></label>
+              <select id="tr-out-car" onchange="calcTravel()">
+                <option value="no">미이용 (일비 25,000원 전액)</option>
+                <option value="yes">공용차량 이용 (일비 12,500원)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>식사 제공 횟수 (식) <span class="hint">1식당 식비 1/3 감액</span></label>
+              <input type="number" id="tr-meals-provided" value="0" min="0" max="60" oninput="calcTravel()" />
+            </div>
+          </div>
+
+          <div class="section-divider">운임 (교통비) 산정</div>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>교통 수단 선택</label>
+              <select id="tr-transport" onchange="onTrTransportChange()">
+                <option value="public">대중교통 (KTX·SRT·철도·고속버스 실비)</option>
+                <option value="car">자가용 (유류비 자동 계산 + 통행료·주차료)</option>
+                <option value="none">공용차량 / 운임 없음 (0원)</option>
+              </select>
+            </div>
+            <div class="form-group full" id="tr-pub-wrap">
+              <label>대중교통 왕복 운임 합계 (원)</label>
+              <input type="number" id="tr-pub-fare" value="68400" step="100" oninput="calcTravel()" />
+            </div>
+            <div class="form-group" id="tr-car-dist-wrap" style="display:none;">
+              <label>총 주행거리 (왕복 km)</label>
+              <input type="number" id="tr-car-dist" value="180" step="1" oninput="calcTravel()" />
+            </div>
+            <div class="form-group" id="tr-car-eff-wrap" style="display:none;">
+              <label>적용 연비 (km/L) <span class="hint">휘발유 11.97 / 경유 12.52</span></label>
+              <input type="number" id="tr-car-eff" value="11.97" step="0.01" oninput="calcTravel()" />
+            </div>
+            <div class="form-group" id="tr-car-oil-wrap" style="display:none;">
+              <label>적용 유가 (원/L) <span class="hint">오피넷 기준</span></label>
+              <input type="number" id="tr-car-oil" value="1650" step="10" oninput="calcTravel()" />
+            </div>
+            <div class="form-group" id="tr-car-toll-wrap" style="display:none;">
+              <label>고속도로 통행료·주차료 합계 (원)</label>
+              <input type="number" id="tr-car-toll" value="12000" step="100" oninput="calcTravel()" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>출장여비 최종 정산 내역</h2>
+        </div>
+
+        <div id="tr-alert" class="alert alert-success"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box accent">
+            <div class="kpi-label">최종 지급 가능 여비</div>
+            <div class="kpi-value" id="tr-res-total">0원</div>
+            <div class="kpi-sub" id="tr-res-sub">규정 한도 내 정산</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">감액 / 상한 초과 조정액</div>
+            <div class="kpi-value" id="tr-res-cut">0원</div>
+            <div class="kpi-sub">공용차·식사제공·숙박상한 반영</div>
+          </div>
+        </div>
+
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>여비 항목</th>
+              <th>산출 근거</th>
+              <th class="num">지급액 (원)</th>
+            </tr>
+          </thead>
+          <tbody id="tr-table-body"></tbody>
+        </table>
+
+        <div class="formula-box">
+          <strong>📌 공무원 여비 정산 감사 체크포인트:</strong><br/>
+          • <strong>관내출장:</strong> 4시간 이상 2만 원 / 4시간 미만 1만 원 (공용차량 이용 시 1만 원 감액, 왕복 2km 이내는 실비 정산).<br/>
+          • <strong>관외출장:</strong> 일비 25,000원(공용차 1/2 감액), 식비 25,000원(식사 제공 시 1식당 1/3 감액), 숙박비 실비 상한(서울 10만 / 광역시 8만 / 그 밖 7만).<br/>
+          • <strong>자가용 운임:</strong> 연료비(`거리 ÷ 연비 × 유가`) + 통행료 + 주차료 (단, 동승자에게는 운임 미지급!).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: 다수 인원 엑셀 일괄 정산 ==================== -->
+  <section id="tab-batch" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>다수 인원 엑셀(CSV / 복사·붙여넣기) 일괄 정산</h2>
+        <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="loadBatchSample()">⚡ 샘플 명단 불러오기</button>
+          <button class="btn btn-outline btn-sm" onclick="downloadBatchTemplate()">📥 입력 양식(CSV) 다운로드</button>
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-bottom:12px;">
+        <div class="form-group">
+          <label>일괄 정산 모드 선택</label>
+          <select id="batch-mode" onchange="onBatchModeChange()">
+            <option value="lecture">모드 A: 강사료·원천징수 일괄 계산 (기타 8.8% / 사업 3.3%)</option>
+            <option value="travel">모드 B: 출장여비 일괄 검증·정산 (관내·관외 자동 판정)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>CSV 파일 업로드 <span class="hint">UTF-8 / EUC-KR 자동 인식</span></label>
+          <input type="file" id="batch-file" accept=".csv,.txt" onchange="handleBatchFile(event)" />
+        </div>
+      </div>
+
+      <div id="batch-guide" class="alert alert-info"></div>
+
+      <div class="drop-zone no-print" id="batch-drop-zone">
+        <div style="font-weight:700; color:var(--primary); margin-bottom:6px;">
+          📋 엑셀에서 데이터 영역을 복사(Ctrl+C) → 아래 칸에 붙여넣기(Ctrl+V) 또는 CSV 파일 드래그
+        </div>
+        <textarea id="batch-textarea" class="batch-input" placeholder="엑셀에서 복사한 표(탭 구분) 또는 CSV 데이터를 붙여넣으세요..."></textarea>
+        <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="runBatchCalc()">🚀 일괄 정산 실행</button>
+          <button class="btn btn-outline" onclick="clearBatch()">🗑️ 입력 초기화</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="batch-result-card" style="display:none;">
+      <div class="card-header">
+        <h2 id="batch-result-title">일괄 정산 결과</h2>
+        <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="downloadBatchExcel()">📊 엑셀(.xls) 다운로드</button>
+          <button class="btn btn-outline btn-sm" onclick="downloadBatchCsv()">📄 CSV 다운로드</button>
+          <button class="btn btn-outline btn-sm" onclick="copyCurrentReport()">📋 결과표 복사</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid-4" id="batch-kpi-grid"></div>
+
+      <div class="table-scroll">
+        <table class="result-table" id="batch-result-table">
+          <thead id="batch-thead"></thead>
+          <tbody id="batch-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: 설정 및 가이드 ==================== -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h2>강사료·여비 기준 단가 설정</h2>
+          <div class="no-print" style="display:flex; gap:6px;">
+            <button class="btn btn-primary btn-sm" onclick="saveSettings()">💾 저장 및 적용</button>
+            <button class="btn btn-outline btn-sm" onclick="resetSettings()">↺ 2026 기본값 복원</button>
+          </div>
+        </div>
+
+        <div class="section-divider" style="margin-top:0;">강사료 단가 기준 (원)</div>
+        <div class="form-grid">
+          <div class="form-group"><label>특별강사 최초 1h / 초과 1h</label><div style="display:flex;gap:6px;"><input type="number" id="cfg-sp1"/><input type="number" id="cfg-sp2"/></div></div>
+          <div class="form-group"><label>일반강사① 최초 1h / 초과 1h</label><div style="display:flex;gap:6px;"><input type="number" id="cfg-g11"/><input type="number" id="cfg-g12"/></div></div>
+          <div class="form-group"><label>일반강사② 최초 1h / 초과 1h</label><div style="display:flex;gap:6px;"><input type="number" id="cfg-g21"/><input type="number" id="cfg-g22"/></div></div>
+          <div class="form-group"><label>보조강사 시간당 / 원고료(매당)</label><div style="display:flex;gap:6px;"><input type="number" id="cfg-as"/><input type="number" id="cfg-pg"/></div></div>
+        </div>
+
+        <div class="section-divider">공무원 여비 규정 단가 (원)</div>
+        <div class="form-grid-3">
+          <div class="form-group"><label>관외 일비(일)</label><input type="number" id="cfg-daily"/></div>
+          <div class="form-group"><label>관외 식비(일)</label><input type="number" id="cfg-meal"/></div>
+          <div class="form-group"><label>관내 4h이상</label><input type="number" id="cfg-in4"/></div>
+          <div class="form-group"><label>숙박(서울)</label><input type="number" id="cfg-h-seoul"/></div>
+          <div class="form-group"><label>숙박(광역시)</label><input type="number" id="cfg-h-metro"/></div>
+          <div class="form-group"><label>숙박(그밖)</label><input type="number" id="cfg-h-other"/></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>행정실 지출·정산 실무 가이드</h2>
+        </div>
+        <div class="alert alert-info">
+          <strong>1. 기타소득 vs 사업소득 구분 기준</strong><br/>
+          • <strong>기타소득(8.8%):</strong> 연수 특강, 학부모 교육, 1회성 자문 등 일시적·우발적 강의.<br/>
+          • <strong>사업소득(3.3%):</strong> 방과후학교·늘봄 프로그램 강사 등 계약에 따라 계속·반복적으로 출강하는 경우.
+        </div>
+        <div class="alert alert-warn">
+          <strong>2. 원천징수세액 신고·납부 기한</strong><br/>
+          • 강사료를 지급한 달의 <strong>다음 달 10일</strong>까지 홈택스(국세 소득세) 및 위택스(지방소득세)에 신고·납부해야 가산세를 피할 수 있습니다.
+        </div>
+        <div class="alert alert-success">
+          <strong>3. 출장여비 감사 빈출 지적사항</strong><br/>
+          • 공용차량 이용 시 관내 1만 원 감액, 관외 일비 1/2 감액 누락 주의.<br/>
+          • 자가용 동승자에게 운임 중복 지급 금지 / 연수기관 식사·숙박 제공 시 감액 확인 필수.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  전북특별자치도교육청 행정실·지역교육지원청 지출·정산 지원 도구 · 2026년 공무원 여비 규정 및 소득세법 기준 반영
+</footer>
+
+<div id="toast" class="toast">복사되었습니다.</div>
+
+<script>
+  const DEFAULT_CFG = {
+    sp1: 400000, sp2: 200000,
+    g11: 230000, g12: 120000,
+    g21: 120000, g22: 80000,
+    as: 40000, pg: 12000,
+    daily: 25000, meal: 25000, in4: 20000, inUnder4: 10000,
+    hSeoul: 100000, hMetro: 80000, hOther: 70000
+  };
+
+  let CFG = loadCfg();
+
+  function loadCfg() {
+    try {
+      const s = localStorage.getItem('jb_edu_lectravel_cfg_2026');
+      if (s) return { ...DEFAULT_CFG, ...JSON.parse(s) };
+    } catch (e) {}
+    return { ...DEFAULT_CFG };
+  }
+
+  function fmt(n) { return Math.round(n || 0).toLocaleString('ko-KR'); }
+  function floor10(n) { return Math.floor((n || 0) / 10) * 10; }
+
+  // 탭 전환
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ==================== TAB 1: 강사료·원천징수 ====================
+  function calcWithholding(taxableAmount, taxType) {
+    let expense = 0, taxBase = taxableAmount, incomeTax = 0, localTax = 0, note = '';
+    if (taxType === 'other') {
+      expense = Math.round(taxableAmount * 0.6);
+      taxBase = taxableAmount - expense;
+      if (taxBase <= 50000) {
+        incomeTax = 0; localTax = 0;
+        note = '기타소득 과세최저한(소득금액 5만원 이하 · 지급액 125,000원 이하) 면제';
+      } else {
+        incomeTax = floor10(taxBase * 0.20);
+        localTax = floor10(incomeTax * 0.10);
+        note = '기타소득 8.8% (필요경비 60% 공제 후 소득세 20% + 지방소득세 2%)';
+      }
+    } else if (taxType === 'biz') {
+      const rawInc = floor10(taxableAmount * 0.03);
+      if (rawInc < 1000) {
+        incomeTax = 0; localTax = 0;
+        note = '사업소득 소액부징수(소득세 1,000원 미만) 면제';
+      } else {
+        incomeTax = rawInc;
+        localTax = floor10(incomeTax * 0.10);
+        note = '사업소득 3.3% (소득세 3% + 지방소득세 0.3%)';
+      }
+    } else {
+      note = '비과세 / 원천징수 미대상';
+    }
+    return { expense, taxBase, incomeTax, localTax, totalTax: incomeTax + localTax, note };
+  }
+
+  function onLcGradeChange() {
+    const g = document.getElementById('lc-grade').value;
+    const isDirect = g === 'direct';
+    document.getElementById('lc-hours-wrap').style.display = isDirect ? 'none' : 'flex';
+    document.getElementById('lc-direct-wrap').style.display = isDirect ? 'flex' : 'none';
+
+    if (g === 'special') {
+      document.getElementById('lc-first-rate').value = CFG.sp1;
+      document.getElementById('lc-extra-rate').value = CFG.sp2;
+    } else if (g === 'gen1') {
+      document.getElementById('lc-first-rate').value = CFG.g11;
+      document.getElementById('lc-extra-rate').value = CFG.g12;
+    } else if (g === 'gen2') {
+      document.getElementById('lc-first-rate').value = CFG.g21;
+      document.getElementById('lc-extra-rate').value = CFG.g22;
+    } else if (g === 'assist') {
+      document.getElementById('lc-first-rate').value = CFG.as;
+      document.getElementById('lc-extra-rate').value = CFG.as;
+    }
+    calcLecture();
+  }
+
+  function applyLecPreset(k) {
+    document.getElementById('lc-pages').value = 0;
+    document.getElementById('lc-page-rate').value = CFG.pg;
+    document.getElementById('lc-travel-fee').value = 0;
+    document.getElementById('lc-travel-tax').value = 'exempt';
+    if (k === 'teacher1') {
+      document.getElementById('lc-grade').value = 'gen1';
+      document.getElementById('lc-tax-type').value = 'other';
+      document.getElementById('lc-hours').value = 2;
+      document.getElementById('lc-public-official').value = 'yes';
+    } else if (k === 'ext2') {
+      document.getElementById('lc-grade').value = 'gen2';
+      document.getElementById('lc-tax-type').value = 'other';
+      document.getElementById('lc-hours').value = 2;
+      document.getElementById('lc-public-official').value = 'no';
+    } else if (k === 'special') {
+      document.getElementById('lc-grade').value = 'special';
+      document.getElementById('lc-tax-type').value = 'other';
+      document.getElementById('lc-hours').value = 2;
+      document.getElementById('lc-public-official').value = 'yes';
+    } else if (k === 'after') {
+      document.getElementById('lc-grade').value = 'direct';
+      document.getElementById('lc-tax-type').value = 'biz';
+      document.getElementById('lc-direct-amt').value = 1200000;
+      document.getElementById('lc-public-official').value = 'no';
+    } else if (k === 'under125') {
+      document.getElementById('lc-grade').value = 'direct';
+      document.getElementById('lc-tax-type').value = 'other';
+      document.getElementById('lc-direct-amt').value = 125000;
+      document.getElementById('lc-public-official').value = 'no';
+    } else if (k === 'assist') {
+      document.getElementById('lc-grade').value = 'assist';
+      document.getElementById('lc-tax-type').value = 'other';
+      document.getElementById('lc-hours').value = 3;
+      document.getElementById('lc-public-official').value = 'no';
+    }
+    onLcGradeChange();
+    showToast('강사료 예시가 적용되었습니다.');
+  }
+
+  function calcLecture() {
+    const grade = document.getElementById('lc-grade').value;
+    const taxType = document.getElementById('lc-tax-type').value;
+    const hours = Math.max(0.5, Number(document.getElementById('lc-hours').value) || 1);
+    const firstRate = Number(document.getElementById('lc-first-rate').value) || 0;
+    const extraRate = Number(document.getElementById('lc-extra-rate').value) || 0;
+
+    let lectureFee = 0;
+    let lecDetail = '';
+    if (grade === 'direct') {
+      lectureFee = Number(document.getElementById('lc-direct-amt').value) || 0;
+      lecDetail = '직접 입력 금액';
+    } else {
+      const extraH = Math.max(0, hours - 1);
+      lectureFee = Math.round(firstRate + extraH * extraRate);
+      lecDetail = `최초 1h(${fmt(firstRate)}) + 초과 ${extraH}h(${fmt(extraH * extraRate)})`;
+    }
+
+    const pages = Math.max(0, Number(document.getElementById('lc-pages').value) || 0);
+    const pageRate = Number(document.getElementById('lc-page-rate').value) || 0;
+    const docFee = pages * pageRate;
+
+    const travelFee = Math.max(0, Number(document.getElementById('lc-travel-fee').value) || 0);
+    const travelTaxable = document.getElementById('lc-travel-tax').value === 'taxable';
+
+    const grossTotal = lectureFee + docFee + travelFee;
+    const taxableTotal = lectureFee + docFee + (travelTaxable ? travelFee : 0);
+    const wh = calcWithholding(taxableTotal, taxType);
+    const netPay = grossTotal - wh.totalTax;
+
+    const alertEl = document.getElementById('lc-alert');
+    alertEl.className = wh.totalTax === 0 ? 'alert alert-success' : 'alert alert-info';
+    alertEl.innerHTML = `💡 <strong>${wh.note}</strong>`;
+
+    // 청탁금지법 상한 점검
+    const isPublic = document.getElementById('lc-public-official').value === 'yes';
+    const lawEl = document.getElementById('lc-law-alert');
+    if (isPublic && grade !== 'direct') {
+      const limit = Math.min(hours * 400000, 600000); // 1시간 40만, 총액 60만(1시간 초과 시 150%)
+      lawEl.style.display = 'block';
+      if (lectureFee > limit) {
+        lawEl.className = 'alert alert-danger';
+        lawEl.innerHTML = `⚠️ <strong>청탁금지법 상한액 초과 주의:</strong> 공무원·교원 외부강의 사례금(${fmt(lectureFee)}원)이 상한액(${fmt(limit)}원)을 초과합니다.`;
+      } else {
+        lawEl.className = 'alert alert-success';
+        lawEl.innerHTML = `✅ <strong>청탁금지법 상한 준수</strong> (공무원·교원 외부강의 상한 ${fmt(limit)}원 이내)`;
+      }
+    } else {
+      lawEl.style.display = 'none';
+    }
+
+    document.getElementById('lc-res-net').textContent = fmt(netPay) + '원';
+    document.getElementById('lc-res-gross').textContent = `총 지출결의액: ${fmt(grossTotal)}원`;
+    document.getElementById('lc-res-tax').textContent = fmt(wh.totalTax) + '원';
+    document.getElementById('lc-res-tax-sub').textContent = `소득세 ${fmt(wh.incomeTax)}원 + 지방소득세 ${fmt(wh.localTax)}원`;
+
+    document.getElementById('lc-table-body').innerHTML = `
+      <tr><td>강사수당</td><td>${lecDetail}</td><td class="num">${fmt(lectureFee)}</td></tr>
+      <tr><td>원고료</td><td>${pages}매 × ${fmt(pageRate)}원</td><td class="num">${fmt(docFee)}</td></tr>
+      <tr><td>여비·교통비</td><td>${travelTaxable ? '과세 합산' : '실비 변상 비과세'}</td><td class="num">${fmt(travelFee)}</td></tr>
+      <tr class="sub-row"><td>총 지출결의액 (세전)</td><td>과세대상액: ${fmt(taxableTotal)}원</td><td class="num">${fmt(grossTotal)}</td></tr>
+      <tr><td>필요경비 공제</td><td>${taxType === 'other' ? '기타소득 60% 자동공제' : '해당 없음'}</td><td class="num">${fmt(wh.expense)}</td></tr>
+      <tr><td>과세표준 (소득금액)</td><td>과세대상액 - 필요경비</td><td class="num">${fmt(wh.taxBase)}</td></tr>
+      <tr><td>국세 (소득세)</td><td>홈택스 신고·납부 (10원 절사)</td><td class="num">-${fmt(wh.incomeTax)}</td></tr>
+      <tr><td>지방세 (지방소득세)</td><td>위택스 신고·납부 (소득세의 10%)</td><td class="num">-${fmt(wh.localTax)}</td></tr>
+      <tr class="total-row"><td>강사 실지급액 (이체액)</td><td>총 지출액 - 원천징수세액</td><td class="num">${fmt(netPay)}</td></tr>
+    `;
+  }
+
+  // ==================== TAB 2: 출장여비 정산 ====================
+  function onTrScopeChange() {
+    const s = document.getElementById('tr-scope').value;
+    document.getElementById('tr-inside-box').style.display = s === 'inside' ? 'block' : 'none';
+    document.getElementById('tr-outside-box').style.display = s === 'outside' ? 'block' : 'none';
+    calcTravel();
+  }
+
+  function onTrTransportChange() {
+    const t = document.getElementById('tr-transport').value;
+    document.getElementById('tr-pub-wrap').style.display = t === 'public' ? 'flex' : 'none';
+    ['tr-car-dist-wrap', 'tr-car-eff-wrap', 'tr-car-oil-wrap', 'tr-car-toll-wrap'].forEach(id => {
+      document.getElementById(id).style.display = t === 'car' ? 'flex' : 'none';
+    });
+    calcTravel();
+  }
+
+  function applyTrPreset(k) {
+    if (k === 'in4') {
+      document.getElementById('tr-scope').value = 'inside';
+      document.getElementById('tr-in-time').value = '4plus';
+      document.getElementById('tr-in-car').value = 'none';
+      document.getElementById('tr-in-near').value = 'no';
+    } else if (k === 'in4car') {
+      document.getElementById('tr-scope').value = 'inside';
+      document.getElementById('tr-in-time').value = '4plus';
+      document.getElementById('tr-in-car').value = 'public';
+      document.getElementById('tr-in-near').value = 'no';
+    } else if (k === 'seoul') {
+      document.getElementById('tr-scope').value = 'outside';
+      document.getElementById('tr-days').value = 2;
+      document.getElementById('tr-nights').value = 1;
+      document.getElementById('tr-region').value = 'seoul';
+      document.getElementById('tr-hotel-actual').value = 115000;
+      document.getElementById('tr-out-car').value = 'no';
+      document.getElementById('tr-meals-provided').value = 0;
+      document.getElementById('tr-transport').value = 'public';
+      document.getElementById('tr-pub-fare').value = 68400;
+    } else if (k === 'metro') {
+      document.getElementById('tr-scope').value = 'outside';
+      document.getElementById('tr-days').value = 2;
+      document.getElementById('tr-nights').value = 1;
+      document.getElementById('tr-region').value = 'metro';
+      document.getElementById('tr-hotel-actual').value = 78000;
+      document.getElementById('tr-out-car').value = 'no';
+      document.getElementById('tr-meals-provided').value = 1;
+      document.getElementById('tr-transport').value = 'car';
+      document.getElementById('tr-car-dist').value = 220;
+      document.getElementById('tr-car-eff').value = 11.97;
+      document.getElementById('tr-car-oil').value = 1650;
+      document.getElementById('tr-car-toll').value = 14000;
+    } else if (k === 'day') {
+      document.getElementById('tr-scope').value = 'outside';
+      document.getElementById('tr-days').value = 1;
+      document.getElementById('tr-nights').value = 0;
+      document.getElementById('tr-region').value = 'other';
+      document.getElementById('tr-hotel-actual').value = 0;
+      document.getElementById('tr-out-car').value = 'yes';
+      document.getElementById('tr-meals-provided').value = 1;
+      document.getElementById('tr-transport').value = 'none';
+    }
+    onTrScopeChange();
+    onTrTransportChange();
+    showToast('출장여비 예시가 적용되었습니다.');
+  }
+
+  function calcTravel() {
+    const scope = document.getElementById('tr-scope').value;
+    const alertEl = document.getElementById('tr-alert');
+
+    if (scope === 'inside') {
+      const isNear = document.getElementById('tr-in-near').value === 'yes';
+      document.getElementById('tr-in-actual-wrap').style.display = isNear ? 'flex' : 'none';
+      const timeVal = document.getElementById('tr-in-time').value;
+      const carVal = document.getElementById('tr-in-car').value;
+
+      const base = timeVal === '4plus' ? CFG.in4 : CFG.inUnder4;
+      let cut = 0, finalPay = base, note = '';
+
+      if (carVal === 'dedicated') {
+        cut = base; finalPay = 0;
+        note = '전용차량 배정자 — 관내출장 여비 미지급';
+      } else if (isNear) {
+        const actual = Math.max(0, Number(document.getElementById('tr-in-actual').value) || 0);
+        finalPay = Math.min(base, actual);
+        cut = Math.max(0, actual - finalPay);
+        note = '왕복 2km 이내 근거리 출장 — 영수증 실비 정산 (상한 ' + fmt(base) + '원)';
+      } else {
+        if (carVal === 'public') {
+          cut = 10000;
+          finalPay = Math.max(0, base - 10000);
+          note = '공용차량 이용 — 정액에서 10,000원 감액 적용';
+        } else {
+          note = '관내출장 정액 지급 (' + (timeVal === '4plus' ? '4시간 이상' : '4시간 미만') + ')';
+        }
+      }
+
+      alertEl.className = cut > 0 ? 'alert alert-warn' : 'alert alert-success';
+      alertEl.innerHTML = `🚗 <strong>${note}</strong>`;
+      document.getElementById('tr-res-total').textContent = fmt(finalPay) + '원';
+      document.getElementById('tr-res-sub').textContent = '관내출장 기준 정산';
+      document.getElementById('tr-res-cut').textContent = fmt(cut) + '원';
+
+      document.getElementById('tr-table-body').innerHTML = `
+        <tr><td>관내출장 기준액</td><td>${timeVal === '4plus' ? '4시간 이상 정액' : '4시간 미만 정액'}</td><td class="num">${fmt(base)}</td></tr>
+        <tr><td>감액 / 조정액</td><td>${carVal === 'public' ? '공용차량 1만원 감액' : (carVal === 'dedicated' ? '전용차량 전액감액' : '해당 없음')}</td><td class="num">-${fmt(cut)}</td></tr>
+        <tr class="total-row"><td>최종 지급 관내여비</td><td>공무원 여비 규정 제18조</td><td class="num">${fmt(finalPay)}</td></tr>
+      `;
+      return;
+    }
+
+    // 관외출장
+    const days = Math.max(1, Number(document.getElementById('tr-days').value) || 1);
+    const nights = Math.max(0, Number(document.getElementById('tr-nights').value) || 0);
+    const region = document.getElementById('tr-region').value;
+    const hotelActual = Math.max(0, Number(document.getElementById('tr-hotel-actual').value) || 0);
+    const usePublicCar = document.getElementById('tr-out-car').value === 'yes';
+    const mealsProvided = Math.max(0, Number(document.getElementById('tr-meals-provided').value) || 0);
+    const transport = document.getElementById('tr-transport').value;
+
+    const dailyBase = CFG.daily * days;
+    const dailyCut = usePublicCar ? Math.round(dailyBase * 0.5) : 0;
+    const dailyPay = dailyBase - dailyCut;
+
+    const mealBase = CFG.meal * days;
+    const mealCut = Math.min(mealBase, floor10((CFG.meal / 3) * mealsProvided));
+    const mealPay = mealBase - mealCut;
+
+    const hotelUnitLimit = region === 'seoul' ? CFG.hSeoul : (region === 'metro' ? CFG.hMetro : CFG.hOther);
+    const hotelLimitTotal = hotelUnitLimit * nights;
+    const hotelPay = nights === 0 ? 0 : Math.min(hotelActual, hotelLimitTotal);
+    const hotelCut = nights === 0 ? hotelActual : Math.max(0, hotelActual - hotelLimitTotal);
+
+    let farePay = 0, fareNote = '운임 없음 (공용차량 등)';
+    if (transport === 'public') {
+      farePay = Math.max(0, Number(document.getElementById('tr-pub-fare').value) || 0);
+      fareNote = '대중교통 왕복 실비';
+    } else if (transport === 'car') {
+      const dist = Math.max(0, Number(document.getElementById('tr-car-dist').value) || 0);
+      const eff = Math.max(1, Number(document.getElementById('tr-car-eff').value) || 11.97);
+      const oil = Math.max(0, Number(document.getElementById('tr-car-oil').value) || 1650);
+      const toll = Math.max(0, Number(document.getElementById('tr-car-toll').value) || 0);
+      const fuel = floor10((dist / eff) * oil);
+      farePay = fuel + toll;
+      fareNote = `유류비 ${fmt(fuel)}원(${dist}km÷${eff}×${fmt(oil)}) + 통행·주차 ${fmt(toll)}원`;
+    }
+
+    const totalPay = dailyPay + mealPay + hotelPay + farePay;
+    const totalCut = dailyCut + mealCut + hotelCut;
+
+    if (hotelCut > 0) {
+      alertEl.className = 'alert alert-warn';
+      alertEl.innerHTML = `⚠️ <strong>숙박비 상한 초과 조정:</strong> 영수증(${fmt(hotelActual)}원)이 상한(${fmt(hotelLimitTotal)}원)을 초과하여 ${fmt(hotelCut)}원 감액되었습니다.`;
+    } else {
+      alertEl.className = 'alert alert-success';
+      alertEl.innerHTML = `✅ <strong>관외출장(${nights}박 ${days}일) 규정 준수</strong> — 최종 정산액 ${fmt(totalPay)}원`;
+    }
+
+    document.getElementById('tr-res-total').textContent = fmt(totalPay) + '원';
+    document.getElementById('tr-res-sub').textContent = `${nights}박 ${days}일 관외출장 정산`;
+    document.getElementById('tr-res-cut').textContent = fmt(totalCut) + '원';
+
+    document.getElementById('tr-table-body').innerHTML = `
+      <tr><td>일비</td><td>${days}일 × ${fmt(CFG.daily)}원 ${usePublicCar ? '(공용차 1/2 감액)' : ''}</td><td class="num">${fmt(dailyPay)}</td></tr>
+      <tr><td>식비</td><td>${days}일 × ${fmt(CFG.meal)}원 ${mealsProvided > 0 ? `(제공 ${mealsProvided}식 감액 -${fmt(mealCut)})` : ''}</td><td class="num">${fmt(mealPay)}</td></tr>
+      <tr><td>숙박비</td><td>${nights}박 상한 ${fmt(hotelLimitTotal)}원 / 영수증 ${fmt(hotelActual)}원</td><td class="num">${fmt(hotelPay)}</td></tr>
+      <tr><td>운임 (교통비)</td><td>${fareNote}</td><td class="num">${fmt(farePay)}</td></tr>
+      <tr class="total-row"><td>최종 지급 관외여비</td><td>일비+식비+숙박비+운임</td><td class="num">${fmt(totalPay)}</td></tr>
+    `;
+  }
+
+  // ==================== TAB 3: 엑셀 일괄 정산 ====================
+  const SAMPLE_LEC = [
+    '강사구분(성명),소득구분(기타/사업/비과세),과세강사료(원),원고료(원),비과세여비실비(원)',
+    '특강강사1(소속교사),기타,350000,24000,0',
+    '외부강사2(전문가),기타,200000,0,30000',
+    '소액특강3,기타,125000,0,0',
+    '방과후강사4(영어),사업,1200000,0,0',
+    '방과후강사5(코딩),사업,850000,0,0',
+    '실습보조6,기타,120000,0,0'
+  ].join('\n');
+
+  const SAMPLE_TR = [
+    '출장자,구분(관내/관외),출장일수(관내는시간),숙박수,지역(서울/광역시/시군),숙박영수증(원),공용차(Y/N),식사제공(식),운임실비(원)',
+    '교사1,관내,5,0,시군,0,N,0,0',
+    '주무관2,관내,4,0,시군,0,Y,0,0',
+    '교감3,관외,2,1,서울,115000,N,0,68400',
+    '교사4,관외,2,1,광역시,78000,N,1,42000',
+    '행정실장5,관외,1,0,시군,0,Y,1,0'
+  ].join('\n');
+
+  let lastBatchHeaders = [];
+  let lastBatchRows = [];
+
+  function onBatchModeChange() {
+    const mode = document.getElementById('batch-mode').value;
+    const guide = document.getElementById('batch-guide');
+    if (mode === 'lecture') {
+      guide.innerHTML = '<strong>📌 모드 A 열 순서 (5열):</strong> <code>강사구분</code>, <code>소득구분(기타/사업/비과세)</code>, <code>과세강사료</code>, <code>원고료</code>, <code>비과세여비실비</code>';
+    } else {
+      guide.innerHTML = '<strong>📌 모드 B 열 순서 (9열):</strong> <code>출장자</code>, <code>구분(관내/관외)</code>, <code>일수(관내는 시간)</code>, <code>숙박수</code>, <code>지역(서울/광역시/시군)</code>, <code>숙박영수증</code>, <code>공용차(Y/N)</code>, <code>식사제공(식)</code>, <code>운임실비</code>';
+    }
+    document.getElementById('batch-result-card').style.display = 'none';
+  }
+
+  function loadBatchSample() {
+    const mode = document.getElementById('batch-mode').value;
+    document.getElementById('batch-textarea').value = mode === 'lecture' ? SAMPLE_LEC : SAMPLE_TR;
+    runBatchCalc();
+    showToast('샘플 명단이 불러와 일괄 정산되었습니다.');
+  }
+
+  function clearBatch() {
+    document.getElementById('batch-textarea').value = '';
+    document.getElementById('batch-file').value = '';
+    document.getElementById('batch-result-card').style.display = 'none';
+  }
+
+  function downloadBatchTemplate() {
+    const mode = document.getElementById('batch-mode').value;
+    const content = mode === 'lecture' ? SAMPLE_LEC : SAMPLE_TR;
+    const fname = mode === 'lecture' ? '전북교육청_강사료_일괄입력양식.csv' : '전북교육청_출장여비_일괄입력양식.csv';
+    triggerDownload('\uFEFF' + content, fname, 'text/csv;charset=utf-8;');
+    showToast('입력 양식(CSV)이 다운로드되었습니다.');
+  }
+
+  function handleBatchFile(evt) {
+    const file = evt.target.files && evt.target.files[0];
+    if (file) readUploadedCsv(file);
+  }
+
+  function readUploadedCsv(file) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const buf = e.target.result;
+      let text = new TextDecoder('utf-8').decode(buf);
+      if ((text.match(/\uFFFD/g) || []).length > 2) {
+        try { text = new TextDecoder('euc-kr').decode(buf); } catch (err) {}
+      }
+      document.getElementById('batch-textarea').value = text.replace(/^\uFEFF/, '').trim();
+      runBatchCalc();
+      showToast(`파일(${file.name})을 불러와 정산을 완료했습니다.`);
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function parseRows(raw) {
+    const lines = raw.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return [];
+    const sep = lines[0].includes('\t') ? '\t' : ',';
+    return lines.map(l => l.split(sep).map(c => c.trim().replace(/^"|"$/g, '')));
+  }
+
+  function numSafe(v, fb = 0) {
+    const n = Number(String(v || '').replace(/,/g, '').replace(/원|시간|일|박|식/g, '').trim());
+    return Number.isFinite(n) ? n : fb;
+  }
+
+  function runBatchCalc() {
+    const raw = document.getElementById('batch-textarea').value.trim();
+    if (!raw) { showToast('입력 데이터가 없습니다.'); return; }
+    const rows = parseRows(raw);
+    const startIdx = (rows[0].length >= 3 && isNaN(Number(String(rows[0][2]).replace(/,/g, '')))) ? 1 : 0;
+    const data = rows.slice(startIdx).filter(r => r.length >= 2);
+    if (!data.length) { showToast('정산할 데이터 행이 없습니다.'); return; }
+
+    if (document.getElementById('batch-mode').value === 'lecture') renderBatchLec(data);
+    else renderBatchTr(data);
+    document.getElementById('batch-result-card').style.display = 'block';
+  }
+
+  function renderBatchLec(data) {
+    lastBatchHeaders = ['강사구분', '소득구분', '총지출액', '과세대상액', '필요경비', '소득세(국세)', '지방소득세', '원천징수합계', '실지급액(이체)', '비고'];
+    lastBatchRows = [];
+    let sGross = 0, sInc = 0, sLoc = 0, sNet = 0;
+    let html = '';
+
+    data.forEach(r => {
+      const name = r[0] || '미입력';
+      const tStr = (r[1] || '기타').trim();
+      const tType = tStr.includes('사업') ? 'biz' : (tStr.includes('비과세') ? 'none' : 'other');
+      const fee = numSafe(r[2], 0);
+      const doc = numSafe(r[3], 0);
+      const trv = numSafe(r[4], 0);
+      const gross = fee + doc + trv;
+      const taxable = fee + doc;
+      const wh = calcWithholding(taxable, tType);
+      const net = gross - wh.totalTax;
+      const note = wh.totalTax === 0 ? '면제/비과세' : (tType === 'other' ? '8.8% 적용' : '3.3% 적용');
+
+      sGross += gross; sInc += wh.incomeTax; sLoc += wh.localTax; sNet += net;
+      lastBatchRows.push([name, tStr, gross, taxable, wh.expense, wh.incomeTax, wh.localTax, wh.totalTax, net, note]);
+
+      html += `<tr>
+        <td><strong>${name}</strong></td><td>${tStr}</td>
+        <td class="num">${fmt(gross)}</td><td class="num">${fmt(taxable)}</td><td class="num">${fmt(wh.expense)}</td>
+        <td class="num">${fmt(wh.incomeTax)}</td><td class="num">${fmt(wh.localTax)}</td>
+        <td class="num"><strong>${fmt(wh.totalTax)}</strong></td><td class="num"><strong>${fmt(net)}</strong></td>
+        <td><span class="badge-ok">${note}</span></td>
+      </tr>`;
+    });
+
+    html += `<tr class="total-row">
+      <td colspan="2">전체 합계 (${data.length}명)</td>
+      <td class="num">${fmt(sGross)}</td><td class="num">-</td><td class="num">-</td>
+      <td class="num">${fmt(sInc)}</td><td class="num">${fmt(sLoc)}</td>
+      <td class="num">${fmt(sInc + sLoc)}</td><td class="num">${fmt(sNet)}</td><td>납부총액 확인</td>
+    </tr>`;
+    lastBatchRows.push([`전체 합계 (${data.length}명)`, '', sGross, '', '', sInc, sLoc, sInc + sLoc, sNet, '']);
+
+    document.getElementById('batch-result-title').textContent = `모드 A: 강사료·원천징수 일괄 정산 결과 (${data.length}명)`;
+    document.getElementById('batch-kpi-grid').innerHTML = `
+      <div class="kpi-box"><div class="kpi-label">총 지출결의액</div><div class="kpi-value">${fmt(sGross)}원</div><div class="kpi-sub">${data.length}명 합계</div></div>
+      <div class="kpi-box accent"><div class="kpi-label">실지급액 합계 (이체)</div><div class="kpi-value">${fmt(sNet)}원</div><div class="kpi-sub">강사 계좌 입금 총액</div></div>
+      <div class="kpi-box"><div class="kpi-label">국세(소득세) 납부액</div><div class="kpi-value">${fmt(sInc)}원</div><div class="kpi-sub">홈택스 익월 10일</div></div>
+      <div class="kpi-box"><div class="kpi-label">지방소득세 납부액</div><div class="kpi-value">${fmt(sLoc)}원</div><div class="kpi-sub">위택스 익월 10일</div></div>
+    `;
+    document.getElementById('batch-thead').innerHTML = '<tr>' + lastBatchHeaders.map((h, i) => `<th class="${i >= 2 && i <= 8 ? 'num' : ''}">${h}</th>`).join('') + '</tr>';
+    document.getElementById('batch-tbody').innerHTML = html;
+  }
+
+  function renderBatchTr(data) {
+    lastBatchHeaders = ['출장자', '구분', '일수/시간', '일비(정액)', '식비', '숙박비', '운임', '최종지급여비', '감액/초과조정', '점검'];
+    lastBatchRows = [];
+    let sPay = 0, sCut = 0, warnCnt = 0;
+    let html = '';
+
+    data.forEach(r => {
+      const name = r[0] || '미입력';
+      const isIn = (r[1] || '').includes('관내');
+      const daysOrH = numSafe(r[2], 1);
+      const nights = numSafe(r[3], 0);
+      const reg = (r[4] || '시군').trim();
+      const hAct = numSafe(r[5], 0);
+      const pubCar = String(r[6] || 'N').toUpperCase().startsWith('Y') || String(r[6] || '').includes('공용');
+      const mealsProv = numSafe(r[7], 0);
+      const fare = numSafe(r[8], 0);
+
+      let dailyPay = 0, mealPay = 0, hotelPay = 0, farePay = 0, cut = 0, status = '정상';
+      if (isIn) {
+        const base = daysOrH >= 4 ? CFG.in4 : CFG.inUnder4;
+        cut = pubCar ? 10000 : 0;
+        dailyPay = Math.max(0, base - cut);
+        if (pubCar) status = '공용차감액';
+      } else {
+        const dBase = CFG.daily * daysOrH;
+        const dCut = pubCar ? Math.round(dBase * 0.5) : 0;
+        dailyPay = dBase - dCut;
+        const mBase = CFG.meal * daysOrH;
+        const mCut = Math.min(mBase, floor10((CFG.meal / 3) * mealsProv));
+        mealPay = mBase - mCut;
+        const hUnit = reg.includes('서울') ? CFG.hSeoul : (reg.includes('광역') ? CFG.hMetro : CFG.hOther);
+        const hLim = hUnit * nights;
+        hotelPay = nights === 0 ? 0 : Math.min(hAct, hLim);
+        const hCut = nights === 0 ? hAct : Math.max(0, hAct - hLim);
+        farePay = pubCar ? 0 : fare;
+        cut = dCut + mCut + hCut;
+        if (hCut > 0) { status = '숙박상한초과'; warnCnt++; }
+        else if (cut > 0) status = '감액반영';
+      }
+
+      const total = dailyPay + mealPay + hotelPay + farePay;
+      sPay += total; sCut += cut;
+
+      lastBatchRows.push([name, isIn ? '관내' : '관외', isIn ? daysOrH + '시간' : `${nights}박${daysOrH}일`, dailyPay, mealPay, hotelPay, farePay, total, cut, status]);
+
+      html += `<tr>
+        <td><strong>${name}</strong></td><td>${isIn ? '관내' : '관외'}</td><td>${isIn ? daysOrH + '시간' : `${nights}박${daysOrH}일`}</td>
+        <td class="num">${fmt(dailyPay)}</td><td class="num">${fmt(mealPay)}</td><td class="num">${fmt(hotelPay)}</td><td class="num">${fmt(farePay)}</td>
+        <td class="num"><strong>${fmt(total)}</strong></td><td class="num">${fmt(cut)}</td>
+        <td><span class="${status === '숙박상한초과' ? 'badge-warn' : 'badge-ok'}">${status}</span></td>
+      </tr>`;
+    });
+
+    html += `<tr class="total-row">
+      <td colspan="7">출장여비 전체 합계 (${data.length}건)</td>
+      <td class="num">${fmt(sPay)}원</td><td class="num">${fmt(sCut)}원</td><td>${warnCnt > 0 ? `상한초과 ${warnCnt}건` : '전건 정상'}</td>
+    </tr>`;
+    lastBatchRows.push([`전체 합계 (${data.length}건)`, '', '', '', '', '', '', sPay, sCut, '']);
+
+    document.getElementById('batch-result-title').textContent = `모드 B: 출장여비 일괄 검증·정산 결과 (${data.length}건)`;
+    document.getElementById('batch-kpi-grid').innerHTML = `
+      <div class="kpi-box"><div class="kpi-label">총 정산 건수</div><div class="kpi-value">${data.length}건</div><div class="kpi-sub">관내·관외 통합</div></div>
+      <div class="kpi-box accent"><div class="kpi-label">최종 지급 여비 합계</div><div class="kpi-value">${fmt(sPay)}원</div><div class="kpi-sub">규정 한도 내 정산</div></div>
+      <div class="kpi-box"><div class="kpi-label">총 감액·조정액</div><div class="kpi-value">${fmt(sCut)}원</div><div class="kpi-sub">공용차·식사·숙박상한</div></div>
+      <div class="kpi-box ${warnCnt > 0 ? 'warn' : 'accent'}"><div class="kpi-label">상한 초과 점검</div><div class="kpi-value">${warnCnt > 0 ? warnCnt + '건 조정' : '전건 준수'}</div><div class="kpi-sub">감사 예방 검산</div></div>
+    `;
+    document.getElementById('batch-thead').innerHTML = '<tr>' + lastBatchHeaders.map((h, i) => `<th class="${i >= 3 && i <= 8 ? 'num' : ''}">${h}</th>`).join('') + '</tr>';
+    document.getElementById('batch-tbody').innerHTML = html;
+  }
+
+  function triggerDownload(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a); URL.revokeObjectURL(url);
+  }
+
+  function downloadBatchCsv() {
+    if (!lastBatchRows.length) return;
+    const mode = document.getElementById('batch-mode').value;
+    const lines = [lastBatchHeaders.join(','), ...lastBatchRows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))];
+    triggerDownload('\uFEFF' + lines.join('\r\n'), mode === 'lecture' ? '전북교육청_강사료_정산결과.csv' : '전북교육청_출장여비_정산결과.csv', 'text/csv;charset=utf-8;');
+    showToast('CSV 파일이 다운로드되었습니다.');
+  }
+
+  function downloadBatchExcel() {
+    if (!lastBatchRows.length) return;
+    const mode = document.getElementById('batch-mode').value;
+    const title = mode === 'lecture' ? '전북교육청 강사료·원천징수 일괄 정산내역 (2026)' : '전북교육청 출장여비 일괄 정산내역 (2026)';
+    let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>
+      table { border-collapse: collapse; font-family: "Malgun Gothic", sans-serif; font-size: 10pt; }
+      th { background: #0f4c5c; color: #fff; border: 1px solid #94a3b8; padding: 6px 8px; }
+      td { border: 1px solid #cbd5e1; padding: 5px 8px; }
+      tr.total td { background: #eef5fc; font-weight: bold; }
+      .num { mso-number-format: "#,##0"; text-align: right; }
+    </style></head><body><h3>${title}</h3><table><thead><tr>${lastBatchHeaders.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>`;
+    lastBatchRows.forEach((row, idx) => {
+      html += `<tr class="${idx === lastBatchRows.length - 1 ? 'total' : ''}">` + row.map(v => `<td class="${typeof v === 'number' ? 'num' : ''}">${v}</td>`).join('') + '</tr>';
+    });
+    html += '</tbody></table></body></html>';
+    triggerDownload('\uFEFF' + html, mode === 'lecture' ? '전북교육청_강사료_정산결과.xls' : '전북교육청_출장여비_정산결과.xls', 'application/vnd.ms-excel;charset=utf-8;');
+    showToast('엑셀(.xls) 파일이 다운로드되었습니다.');
+  }
+
+  // ==================== TAB 4: 설정 ====================
+  function renderSettings() {
+    document.getElementById('cfg-sp1').value = CFG.sp1;
+    document.getElementById('cfg-sp2').value = CFG.sp2;
+    document.getElementById('cfg-g11').value = CFG.g11;
+    document.getElementById('cfg-g12').value = CFG.g12;
+    document.getElementById('cfg-g21').value = CFG.g21;
+    document.getElementById('cfg-g22').value = CFG.g22;
+    document.getElementById('cfg-as').value = CFG.as;
+    document.getElementById('cfg-pg').value = CFG.pg;
+    document.getElementById('cfg-daily').value = CFG.daily;
+    document.getElementById('cfg-meal').value = CFG.meal;
+    document.getElementById('cfg-in4').value = CFG.in4;
+    document.getElementById('cfg-h-seoul').value = CFG.hSeoul;
+    document.getElementById('cfg-h-metro').value = CFG.hMetro;
+    document.getElementById('cfg-h-other').value = CFG.hOther;
+  }
+
+  function saveSettings() {
+    CFG = {
+      ...CFG,
+      sp1: Number(document.getElementById('cfg-sp1').value) || DEFAULT_CFG.sp1,
+      sp2: Number(document.getElementById('cfg-sp2').value) || DEFAULT_CFG.sp2,
+      g11: Number(document.getElementById('cfg-g11').value) || DEFAULT_CFG.g11,
+      g12: Number(document.getElementById('cfg-g12').value) || DEFAULT_CFG.g12,
+      g21: Number(document.getElementById('cfg-g21').value) || DEFAULT_CFG.g21,
+      g22: Number(document.getElementById('cfg-g22').value) || DEFAULT_CFG.g22,
+      as: Number(document.getElementById('cfg-as').value) || DEFAULT_CFG.as,
+      pg: Number(document.getElementById('cfg-pg').value) || DEFAULT_CFG.pg,
+      daily: Number(document.getElementById('cfg-daily').value) || DEFAULT_CFG.daily,
+      meal: Number(document.getElementById('cfg-meal').value) || DEFAULT_CFG.meal,
+      in4: Number(document.getElementById('cfg-in4').value) || DEFAULT_CFG.in4,
+      hSeoul: Number(document.getElementById('cfg-h-seoul').value) || DEFAULT_CFG.hSeoul,
+      hMetro: Number(document.getElementById('cfg-h-metro').value) || DEFAULT_CFG.hMetro,
+      hOther: Number(document.getElementById('cfg-h-other').value) || DEFAULT_CFG.hOther
+    };
+    try { localStorage.setItem('jb_edu_lectravel_cfg_2026', JSON.stringify(CFG)); } catch (e) {}
+    onLcGradeChange();
+    calcTravel();
+    showToast('설정이 저장되었습니다.');
+  }
+
+  function resetSettings() {
+    CFG = { ...DEFAULT_CFG };
+    try { localStorage.removeItem('jb_edu_lectravel_cfg_2026'); } catch (e) {}
+    renderSettings();
+    onLcGradeChange();
+    calcTravel();
+    showToast('2026년 기본 단가로 복원되었습니다.');
+  }
+
+  function copyCurrentReport() {
+    const activePanel = document.querySelector('.tab-panel.active');
+    const title = document.querySelector('.tab-btn.active').textContent.trim();
+    const lines = [`[${title} - 전북교육청 2026 기준]`];
+    activePanel.querySelectorAll('table.result-table tr').forEach(tr => {
+      const cols = Array.from(tr.querySelectorAll('th, td')).map(c => c.textContent.trim());
+      if (cols.length) lines.push(cols.join('\t'));
+    });
+    const text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('산출내역이 클립보드에 복사되었습니다.'));
+    }
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window.__t);
+    window.__t = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  (function initDrop() {
+    const dz = document.getElementById('batch-drop-zone');
+    if (!dz) return;
+    ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('dragover'); }));
+    ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('dragover'); }));
+    dz.addEventListener('drop', e => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) readUploadedCsv(f);
+    });
+  })();
+
+  // 초기 실행
+  renderSettings();
+  onLcGradeChange();
+  onTrScopeChange();
+  onTrTransportChange();
+  onBatchModeChange();
+</script>
+</body>
+</html>
