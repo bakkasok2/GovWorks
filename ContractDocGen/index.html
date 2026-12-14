@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전북특별자치도교육청 계약 유형·금액별 체크리스트 &amp; 서류(HWPX) 자동 생성기 (2026)</title>
+  <style>
+    :root {
+      --primary: #1a4f8b;
+      --primary-light: #2b6cb0;
+      --primary-bg: #eef5fc;
+      --accent: #0f766e;
+      --accent-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #123b6b 0%, #1d5ca3 100%);
+      color: #fff;
+      padding: 20px 24px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-title h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-year {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .header-title p {
+      font-size: 12.5px;
+      color: #dbeafe;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      padding: 0 16px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1220px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .grid-2-eq {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2, .grid-2-eq {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .card-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: inherit;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #143f70;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover {
+      background: #0d5e57;
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary-bg);
+    }
+
+    .btn-ghost {
+      background: #f8fafc;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .btn-lg {
+      padding: 12px 18px;
+      font-size: 14.5px;
+      width: 100%;
+    }
+
+    /* Preset Chips */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .preset-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .chip {
+      background: var(--primary-bg);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .chip:hover, .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .chip-accent {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: #99f6e4;
+    }
+    .chip-accent:hover, .chip-accent.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Type Selector */
+    .type-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .type-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 12px 10px;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .type-btn .type-icon {
+      font-size: 22px;
+    }
+
+    .type-btn .type-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .type-btn .type-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .type-btn:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .type-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+    }
+
+    .type-btn.active .type-name {
+      color: var(--primary);
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 14px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px 14px;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid, .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hint {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 62px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
+    }
+
+    input[readonly] {
+      background: #f8fafc;
+      color: #475569;
+    }
+
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .section-divider {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 16px 0 10px;
+      padding-left: 8px;
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Method Banner & KPI */
+    .method-banner {
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border: 1px solid #bfdbfe;
+      background: linear-gradient(135deg, #eef5fc 0%, #f8fafc 100%);
+    }
+
+    .method-banner.type-single {
+      border-color: #99f6e4;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
+    }
+
+    .method-banner.type-two {
+      border-color: #bfdbfe;
+      background: linear-gradient(135deg, #eef5fc 0%, #eff6ff 100%);
+    }
+
+    .method-banner.type-bid {
+      border-color: #fde68a;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    }
+
+    .method-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .method-banner.type-single .method-tag { background: var(--accent); }
+    .method-banner.type-bid .method-tag { background: var(--warn); }
+
+    .method-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .method-desc {
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .progress-stat {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+      width: 0%;
+    }
+
+    /* Checklist Stages */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .stage-grid { grid-template-columns: 1fr; }
+    }
+
+    .stage-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-head {
+      padding: 12px 15px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stage-head h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stage-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    .stage-list {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #fff;
+      transition: all 0.15s;
+    }
+
+    .cl-item:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .cl-item.checked {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .cl-item.checked .cl-title {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    .cl-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cl-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cl-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 3px;
+    }
+
+    .cl-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 10px;
+    }
+
+    .badge-req { background: #fee2e2; color: #b91c1c; }
+    .badge-opt { background: #fef3c7; color: #b45309; }
+    .badge-hwpx {
+      background: #dbeafe;
+      color: #1d4ed8;
+      cursor: pointer;
+      border: 1px solid #93c5fd;
+    }
+    .badge-hwpx:hover {
+      background: #1d4ed8;
+      color: #fff;
+    }
+
+    .cl-note {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    /* Amount Summary Box */
+    .amount-box {
+      background: var(--primary-bg);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 6px;
+    }
+
+    .amount-korean {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .amount-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+      color: #334155;
+    }
+
+    /* Document List Cards */
+    .doc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .doc-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      background: #fff;
+      transition: all 0.15s;
+    }
+
+    .doc-card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 2px 8px rgba(26, 79, 139, 0.08);
+    }
+
+    .doc-info h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .doc-info p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .doc-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #334155;
+      margin-top: 14px;
+    }
+
+    /* Preview Tab */
+    .preview-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .doc-pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .doc-pill {
+      padding: 7px 13px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .doc-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .doc-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* A4 Paper Preview */
+    .paper-stage {
+      background: #cbd5e1;
+      padding: 24px 16px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .a4-paper {
+      width: 210mm;
+      min-height: 270mm;
+      background: #fff;
+      color: #000;
+      padding: 20mm 18mm;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18);
+      font-family: "Malgun Gothic", "맑은 고딕", serif;
+      font-size: 10.5pt;
+      line-height: 1.7;
+    }
+
+    .doc-title {
+      text-align: center;
+      font-size: 20pt;
+      font-weight: 800;
+      letter-spacing: 6px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #000;
+    }
+
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 10pt;
+    }
+
+    .doc-table th,
+    .doc-table td {
+      border: 1px solid #333;
+      padding: 7px 10px;
+      vertical-align: middle;
+    }
+
+    .doc-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      text-align: center;
+      width: 22%;
+      white-space: nowrap;
+    }
+
+    .doc-clause {
+      margin: 10px 0;
+      text-align: justify;
+    }
+
+    .doc-list-ol {
+      margin: 10px 0 16px 22px;
+    }
+
+    .doc-list-ol li {
+      margin-bottom: 7px;
+      text-align: justify;
+    }
+
+    .doc-date {
+      text-align: center;
+      margin: 28px 0 22px;
+      font-size: 11.5pt;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .doc-sign-block {
+      margin-left: auto;
+      width: 72%;
+      margin-bottom: 26px;
+    }
+
+    .doc-sign-row {
+      display: flex;
+      margin-bottom: 5px;
+      font-size: 10.5pt;
+    }
+
+    .doc-sign-label {
+      width: 115px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .doc-recipient {
+      font-size: 13.5pt;
+      font-weight: 800;
+      margin-top: 24px;
+      letter-spacing: 1px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 32px 0 24px;
+      padding: 0 16px;
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; }
+      header, .nav-bar, .no-print, footer, .toast { display: none !important; }
+      main { max-width: 100%; margin: 0; padding: 0; }
+      .card { box-shadow: none; border: none; padding: 0; margin: 0; }
+      .paper-stage { background: #fff; padding: 0; }
+      .a4-paper {
+        width: 100%;
+        min-height: auto;
+        padding: 0;
+        box-shadow: none;
+      }
+      .stage-grid { grid-template-columns: 1fr; }
+      .stage-card { break-inside: avoid; margin-bottom: 12px; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-title">
+        <h1>
+          계약 유형·금액별 체크리스트 &amp; 서류(HWPX) 자동 생성기
+          <span class="badge-year">2026 기준</span>
+        </h1>
+        <p>전북특별자치도교육청 초·중·고 행정실 및 교육지원청 계약 실무 지원 · 지방계약법·학교회계 기준</p>
+      </div>
+      <div class="header-actions no-print">
+        <a class="btn btn-light" href="../">🏠 GovWorks 홈</a>
+        <button class="btn btn-light" type="button" onclick="window.print()">🖨️ 인쇄</button>
+        <button class="btn btn-light" type="button" onclick="resetAllData()">↺ 초기화</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar no-print">
+    <div class="nav-inner">
+      <button class="tab-btn active" data-tab="checklist" onclick="switchTab('checklist')">📋 1. 계약유형·금액별 체크리스트</button>
+      <button class="tab-btn" data-tab="docgen" onclick="switchTab('docgen')">📝 2. 서류(HWPX) 자동 생성</button>
+      <button class="tab-btn" data-tab="preview" onclick="switchTab('preview')">👁️ 3. 서류 미리보기 &amp; 인쇄</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== TAB 1: CHECKLIST ==================== -->
+    <section id="tab-checklist" class="tab-panel active">
+      <div class="grid-2">
+        <!-- 좌측: 조건 입력 -->
+        <div class="card">
+          <div class="card-header">
+            <h2>1. 계약 유형 및 추정가격 설정</h2>
+            <span class="hint">2026 지방계약법 시행령 제25조·제30조 기준</span>
+          </div>
+
+          <div class="type-selector">
+            <button type="button" class="type-btn active" data-ctype="공사" onclick="setContractType('공사')">
+              <span class="type-icon">🏗️</span>
+              <span class="type-name">공사</span>
+              <span class="type-sub">시설·보수·도색 등</span>
+            </button>
+            <button type="button" class="type-btn" data-ctype="용역" onclick="setContractType('용역')">
+              <span class="type-icon">🧹</span>
+              <span class="type-name">용역</span>
+              <span class="type-sub">청소·방역·수련·운송</span>
+            </button>
+            <button type="button" class="type-btn" data-ctype="물품" onclick="setContractType('물품')">
+              <span class="type-icon">📦</span>
+              <span class="type-name">물품</span>
+              <span class="type-sub">기자재·비품·소모품</span>
+            </button>
+          </div>
+
+          <div class="form-grid" style="margin-bottom: 12px;">
+            <div class="form-group">
+              <label for="clEstPrice">추정가격 (부가세 제외, 원) <span class="hint">계약방법 기준</span></label>
+              <input type="number" id="clEstPrice" min="0" step="10000" value="13636364" oninput="onEstPriceChange()" />
+            </div>
+            <div class="form-group" id="workSubTypeGroup">
+              <label for="clWorkSubType">공사 세부 구분</label>
+              <select id="clWorkSubType" onchange="renderChecklist()">
+                <option value="전문">전문공사 (2억원 이하 2인 견적)</option>
+                <option value="종합">종합공사 (4억원 이하 2인 견적)</option>
+                <option value="기타">전기·통신·소방 등 기타공사 (1.6억원 이하 2인 견적)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="preset-bar">
+            <span class="preset-label">빠른 구간:</span>
+            <button type="button" class="chip" onclick="applyPricePreset(800000, false)">100만원 이하</button>
+            <button type="button" class="chip" onclick="applyPricePreset(1800000, false)">200만원 이하</button>
+            <button type="button" class="chip" onclick="applyPricePreset(8000000, false)">1천만원 이하</button>
+            <button type="button" class="chip" onclick="applyPricePreset(18000000, false)">2천만원 이하</button>
+            <button type="button" class="chip" onclick="applyPricePreset(35000000, false)">5천만원 이하</button>
+            <button type="button" class="chip chip-accent" onclick="applyPricePreset(35000000, true)">2천만 초과·여성/장애인/사회적기업</button>
+            <button type="button" class="chip" onclick="applyPricePreset(65000000, false)">5천만원 초과</button>
+          </div>
+
+          <div class="check-row">
+            <label class="check-item">
+              <input type="checkbox" id="clSpecialEnterprise" onchange="renderChecklist()" />
+              <span>여성·장애인·사회적기업·사회적협동조합·자활/마을기업 (추정가격 5천만원 이하 1인 견적 특례)</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="clTaxExempt" onchange="onTaxExemptSync('cl')" />
+              <span>부가가치세 면세 계약</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 우측: 계약방법 자동 판정 -->
+        <div class="card">
+          <div class="card-header">
+            <h2>2. 계약방법 자동 판정 및 핵심 기준</h2>
+            <button type="button" class="btn btn-outline btn-sm no-print" onclick="syncPriceToDocAndGo()">📝 이 조건으로 서류 작성 →</button>
+          </div>
+
+          <div id="methodBanner" class="method-banner type-single">
+            <span class="method-tag" id="methodTag">1인 견적 수의계약</span>
+            <div class="method-title" id="methodTitle">1인 견적 수의계약 가능</div>
+            <div class="method-desc" id="methodDesc">지방계약법 시행령 제25조 제1항 제5호에 따라 1인으로부터 견적서를 제출받아 계약을 체결할 수 있습니다.</div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">추정금액 (부가세 포함 참고)</div>
+              <div class="kpi-value" id="kpiTotalAmt">15,000,000원</div>
+              <div class="kpi-sub" id="kpiEstSub">추정가격 13,636,364원</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">계약서 작성 / 계약보증금</div>
+              <div class="kpi-value" id="kpiContractForm">계약서 생략 가능</div>
+              <div class="kpi-sub" id="kpiBondNote">5천만원 이하 지급각서 대체 가능</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">인지세 (도급계약 기준)</div>
+              <div class="kpi-value" id="kpiStampTax">20,000원 (1천만 초과~3천만)</div>
+              <div class="kpi-sub" id="kpiStampSub">공사·용역 도급계약 (물품구매 제외)</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">4대보험·납세증명 / 하자보수</div>
+              <div class="kpi-value" id="kpiTaxCert">국세·지방세 완납 확인</div>
+              <div class="kpi-sub" id="kpiWarrantySub">공사 3천만 초과 시 하자보증금</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 체크리스트 진행률 및 3단계 체크리스트 -->
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <div>
+            <span class="progress-title">📌 필수 구비서류 준비 현황</span>
+            <span class="hint" style="margin-left:8px;">항목을 클릭해 준비 완료 여부를 체크하세요 (자동 저장)</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="progress-stat" id="progressText">0 / 0 완료 (0%)</span>
+            <button type="button" class="btn btn-ghost btn-sm no-print" onclick="toggleAllChecklist(true)">전체 체크</button>
+            <button type="button" class="btn btn-ghost btn-sm no-print" onclick="toggleAllChecklist(false)">전체 해제</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="stage-grid" id="checklistStages"></div>
+    </section>
+
+    <!-- ==================== TAB 2: DOC GENERATOR ==================== -->
+    <section id="tab-docgen" class="tab-panel">
+      <div class="card no-print" style="padding: 14px 18px;">
+        <div class="preset-bar" style="margin-bottom:0;">
+          <span class="preset-label">⚡ 현장 실무 프리셋:</span>
+          <button type="button" class="chip" onclick="applyDocPreset('paint')">🎨 도색공사 1,500만</button>
+          <button type="button" class="chip" onclick="applyDocPreset('goods')">🔬 물품구매 350만</button>
+          <button type="button" class="chip" onclick="applyDocPreset('service')">🧹 용역 1,800만</button>
+          <span class="hint" style="margin-left:auto;">※ 입력 내용은 브라우저에만 자동 저장되며 외부로 전송되지 않습니다.</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- 좌측: 공통 계약 정보 입력 -->
+        <div class="card">
+          <div class="card-header">
+            <h2>계약 기본정보 입력 (1회 입력 → 5종 서류 자동 반영)</h2>
+          </div>
+
+          <div class="section-divider" style="margin-top:0;">1. 기관 및 계약 기본정보</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="orgName">기관명 (학교명) *</label>
+              <input type="text" id="orgName" placeholder="예: 전주화산초등학교" oninput="onDocFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label for="docContractType">계약 유형 *</label>
+              <select id="docContractType" onchange="onDocTypeChange()">
+                <option value="공사">공사 (착공계·준공계·준공검사조서)</option>
+                <option value="용역">용역 (착수계·완료계·완료검수조서)</option>
+                <option value="물품">물품 (착수계·납품계·납품검수조서)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="contractTitle">계약건명 (사업명) *</label>
+              <input type="text" id="contractTitle" placeholder="예: 2026학년도 본관 외벽 도색공사" oninput="onDocFieldChange()" />
+            </div>
+            <div class="form-group full">
+              <label for="workLocation">현장 / 납품장소</label>
+              <input type="text" id="workLocation" placeholder="예: 전주화산초등학교 본관동 일원" oninput="onDocFieldChange()" />
+            </div>
+          </div>
+
+          <div class="section-divider">2. 계약금액 및 일정</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="contractAmount">계약금액 (부가세 포함, 원) *</label>
+              <input type="number" id="contractAmount" min="0" step="1000" oninput="onDocAmountChange()" />
+            </div>
+            <div class="form-group" style="justify-content:flex-end;">
+              <label class="check-item" style="padding:8px 10px; border:1px solid var(--border); border-radius:6px; background:#f8fafc;">
+                <input type="checkbox" id="docTaxExempt" onchange="onTaxExemptSync('doc')" />
+                <span>부가가치세 면세 (공급가액 = 계약금액)</span>
+              </label>
+            </div>
+            <div class="form-group full">
+              <div class="amount-box">
+                <div class="amount-korean" id="docAmountKorean">금 일천오백만원정 (₩15,000,000)</div>
+                <div class="amount-breakdown">
+                  <span>공급가액: <strong id="docSupplyAmt">13,636,364</strong>원</span>
+                  <span>부가가치세: <strong id="docVatAmt">1,363,636</strong>원</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-3" style="margin-top:12px;">
+            <div class="form-group">
+              <label for="contractDate">계약일자</label>
+              <input type="date" id="contractDate" oninput="onDocFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label for="startDate">착공(착수)일자</label>
+              <input type="date" id="startDate" oninput="onDocFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label for="dueDate">준공(완료)예정일</label>
+              <input type="date" id="dueDate" oninput="onDocFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label for="completeDate">실제 준공(완료)일</label>
+              <input type="date" id="completeDate" oninput="onDocFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label for="inspectDate">검수(검사)일자</label>
+              <input type="date" id="inspectDate" oninput="onDocFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label for="siteManager">현장대리인 / 책임자</label>
+              <input type="text" id="siteManager" placeholder="예: 김기술 (과장)" oninput="onDocFieldChange()" />
+            </div>
+          </div>
+
+          <div class="section-divider">3. 계약상대자 (업체) 정보</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="vendorName">상호 (업체명) *</label>
+              <input type="text" id="vendorName" placeholder="예: (유)전북종합도장" oninput="onDocFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label for="vendorRep">대표자 성명 *</label>
+              <input type="text" id="vendorRep" placeholder="예: 홍길동" oninput="onDocFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label for="vendorBizNo">사업자등록번호</label>
+              <input type="text" id="vendorBizNo" placeholder="000-00-00000" maxlength="12" oninput="formatBizNo(this); onDocFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label for="vendorPhone">연락처 (전화번호)</label>
+              <input type="text" id="vendorPhone" placeholder="예: 063-222-1234" oninput="onDocFieldChange()" />
+            </div>
+            <div class="form-group full">
+              <label for="vendorAddr">업체 주소</label>
+              <input type="text" id="vendorAddr" placeholder="예: 전북특별자치도 전주시 완산구 효자로 123" oninput="onDocFieldChange()" />
+            </div>
+          </div>
+
+          <div class="section-divider">4. 검수자 정보 및 주요 내역 (검수조서용)</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inspectorTitle">검사(검수)공무원 직급·성명</label>
+              <input type="text" id="inspectorTitle" placeholder="예: 지방교육행정주사보 이행정" oninput="onDocFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label for="witnessTitle">입회공무원 직급·성명</label>
+              <input type="text" id="witnessTitle" placeholder="예: 교사 박담당" oninput="onDocFieldChange()" />
+            </div>
+            <div class="form-group full">
+              <label for="itemSummary">주요 계약(납품·시공) 내역 요약</label>
+              <textarea id="itemSummary" placeholder="예: 본관 외벽 수성페인트 도색 1식 (고압세척, 퍼티 보수, 하도·상도 2회 도장 포함)" oninput="onDocFieldChange()"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: HWPX 다운로드 센터 -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h2>📄 HWPX 서류 생성 및 다운로드</h2>
+              <span class="badge" style="background:var(--accent-bg); color:var(--accent);">표준 OWPML .hwpx</span>
+            </div>
+
+            <button type="button" class="btn btn-accent btn-lg" onclick="downloadAllHwpxZip()" style="margin-bottom:14px;">
+              📦 전체 5종 서류 일괄 ZIP 다운로드 (.zip)
+            </button>
+
+            <div class="doc-list" id="docDownloadList"></div>
+
+            <div class="info-box">
+              <strong>💡 한컴오피스(한글) 호환 안내</strong><br />
+              • 외부 서버나 CDN을 사용하지 않고 브라우저 내부에서 표준 OWPML 규격(<code>mimetype</code>, <code>META-INF/container.xml</code>, <code>Contents/content.hpf</code>, <code>header.xml</code>, <code>section0.xml</code>)으로 <strong>실제 <code>.hwpx</code> 파일</strong>을 즉시 생성합니다.<br />
+              • 다운로드한 파일은 한컴오피스 한글(2014~2024) 및 한컴 뷰어에서 바로 열어 편집·날인·출력할 수 있습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PREVIEW ==================== -->
+    <section id="tab-preview" class="tab-panel">
+      <div class="card no-print" style="padding:14px 18px;">
+        <div class="preview-toolbar" style="margin-bottom:0;">
+          <div class="doc-pill-bar" id="previewDocPills"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="downloadSingleHwpx(currentPreviewKey)">⬇️ 현재 서류 .hwpx 다운로드</button>
+            <button type="button" class="btn btn-accent btn-sm" onclick="downloadAllHwpxZip()">📦 전체 5종 ZIP</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ 현재 서류 인쇄</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="paper-stage">
+        <div class="a4-paper" id="previewPaper"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="no-print">
+    GovWorks · 전북특별자치도교육청 계약 행정 실무 지원 도구 (100% 브라우저 로컬 동작 · 외부 서버 전송 없음)
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       1. 상태 및 기본 데이터 정의
+       ========================================================================= */
+    const STORAGE_KEY = "govworks_contract_docgen_v1";
+
+    const DEFAULT_STATE = {
+      contractType: "공사",
+      workSubType: "전문",
+      estPrice: 13636364,
+      specialEnterprise: false,
+      taxExempt: false,
+      checkedIds: {},
+      doc: {
+        orgName: "전주화산초등학교",
+        contractTitle: "2026학년도 본관 외벽 도색공사",
+        workLocation: "전주화산초등학교 본관동 외벽 일원",
+        contractAmount: 15000000,
+        contractDate: "2026-04-10",
+        startDate: "2026-04-13",
+        dueDate: "2026-04-24",
+        completeDate: "2026-04-23",
+        inspectDate: "2026-04-24",
+        siteManager: "김기술 (공사과장)",
+        vendorName: "(유)전북종합도장",
+        vendorRep: "홍길동",
+        vendorBizNo: "402-81-12345",
+        vendorPhone: "063-222-1234",
+        vendorAddr: "전북특별자치도 전주시 완산구 효자로 123",
+        inspectorTitle: "지방교육행정주사보 이행정",
+        witnessTitle: "지방시설관리주사보 박시설",
+        itemSummary: "본관동 외벽 고압세척, 균열 퍼티 보수, 수성페인트 하도 1회 및 상도 2회 도장 1식"
+      }
+    };
+
+    let state = loadState();
+    let currentPreviewKey = "suui";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          doc: { ...DEFAULT_STATE.doc, ...(parsed.doc || {}) },
+          checkedIds: parsed.checkedIds || {}
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // localStorage unavailable
+      }
+    }
+
+    function resetAllData() {
+      if (!confirm("모든 입력 내용과 체크리스트 상태를 초기값으로 되돌리시겠습니까?")) return;
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      syncAllInputsFromState();
+      renderChecklist();
+      renderDocCards();
+      renderPreview();
+      showToast("초기값으로 되돌렸습니다.");
+    }
+
+    /* =========================================================================
+       2. 유틸리티 (금액 한글 변환, 포맷팅, 날짜, 토스트)
+       ========================================================================= */
+    function formatNum(n) {
+      const num = Math.round(Number(n) || 0);
+      return num.toLocaleString("ko-KR");
+    }
+
+    function numberToKorean(num) {
+      const n = Math.floor(Math.abs(Number(num) || 0));
+      if (n === 0) return "영";
+      const digits = ["", "일", "이", "삼", "사", "오", "육", "칠", "팔", "구"];
+      const smallUnits = ["", "십", "백", "천"];
+      const bigUnits = ["", "만", "억", "조", "경"];
+      const str = String(n);
+      let result = "";
+      const len = str.length;
+      const groupCount = Math.ceil(len / 4);
+
+      for (let g = 0; g < groupCount; g++) {
+        const start = Math.max(0, len - (g + 1) * 4);
+        const end = len - g * 4;
+        const chunk = str.slice(start, end);
+        let chunkStr = "";
+        for (let i = 0; i < chunk.length; i++) {
+          const d = Number(chunk[i]);
+          if (d !== 0) {
+            const unitIdx = chunk.length - 1 - i;
+            chunkStr += digits[d] + smallUnits[unitIdx];
+          }
+        }
+        if (chunkStr) {
+          result = chunkStr + bigUnits[g] + result;
+        }
+      }
+      return result;
+    }
+
+    function formatKoreanAmount(amount) {
+      const n = Math.round(Number(amount) || 0);
+      return `금 ${numberToKorean(n)}원정 (₩${formatNum(n)})`;
+    }
+
+    function calcSupplyAndVat(totalAmount, taxExempt) {
+      const total = Math.round(Number(totalAmount) || 0);
+      if (taxExempt) {
+        return { supply: total, vat: 0, total };
+      }
+      const supply = Math.round(total / 1.1);
+      const vat = total - supply;
+      return { supply, vat, total };
+    }
+
+    function formatDateKorean(isoDate) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
+        return "2026년   월   일";
+      }
+      const [y, m, d] = isoDate.split("-");
+      return `${y}년 ${Number(m)}월 ${Number(d)}일`;
+    }
+
+    function formatBizNo(input) {
+      const digits = input.value.replace(/\D/g, "").slice(0, 10);
+      let out = digits;
+      if (digits.length > 5) {
+        out = `${digits.slice(0, 3)}-${digits.slice(3, 5)}-${digits.slice(5)}`;
+      } else if (digits.length > 3) {
+        out = `${digits.slice(0, 3)}-${digits.slice(3)}`;
+      }
+      input.value = out;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeXml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    /* =========================================================================
+       3. 탭 전환 및 입력 동기화
+       ========================================================================= */
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === `tab-${tabName}`);
+      });
+      if (tabName === "preview") {
+        renderPreview();
+      } else if (tabName === "docgen") {
+        renderDocCards();
+      } else if (tabName === "checklist") {
+        renderChecklist();
+      }
+    }
+
+    function setContractType(type) {
+      state.contractType = type;
+      document.querySelectorAll(".type-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.ctype === type);
+      });
+      document.getElementById("workSubTypeGroup").style.display = type === "공사" ? "flex" : "none";
+      document.getElementById("docContractType").value = type;
+      saveState();
+      renderChecklist();
+      renderDocCards();
+      renderPreview();
+    }
+
+    function onDocTypeChange() {
+      const type = document.getElementById("docContractType").value;
+      setContractType(type);
+    }
+
+    function onEstPriceChange() {
+      state.estPrice = Math.max(0, Number(document.getElementById("clEstPrice").value) || 0);
+      saveState();
+      renderChecklist();
+    }
+
+    function applyPricePreset(estAmount, isSpecial) {
+      state.estPrice = estAmount;
+      state.specialEnterprise = !!isSpecial;
+      document.getElementById("clEstPrice").value = estAmount;
+      document.getElementById("clSpecialEnterprise").checked = state.specialEnterprise;
+      saveState();
+      renderChecklist();
+    }
+
+    function onTaxExemptSync(source) {
+      const checked = source === "cl"
+        ? document.getElementById("clTaxExempt").checked
+        : document.getElementById("docTaxExempt").checked;
+      state.taxExempt = checked;
+      document.getElementById("clTaxExempt").checked = checked;
+      document.getElementById("docTaxExempt").checked = checked;
+      saveState();
+      updateDocAmountDisplay();
+      renderChecklist();
+      renderPreview();
+    }
+
+    function syncPriceToDocAndGo() {
+      const total = state.taxExempt ? state.estPrice : Math.round(state.estPrice * 1.1);
+      state.doc.contractAmount = total;
+      document.getElementById("contractAmount").value = total;
+      document.getElementById("docContractType").value = state.contractType;
+      saveState();
+      updateDocAmountDisplay();
+      renderDocCards();
+      switchTab("docgen");
+      showToast("체크리스트의 계약유형과 금액을 서류 입력 폼에 반영했습니다.");
+    }
+
+    /* =========================================================================
+       4. 계약방법 판정 및 단계별 체크리스트 (2026 지방계약법·학교회계 기준)
+       ========================================================================= */
+    function evaluateContractMethod() {
+      const type = state.contractType;
+      const workSub = document.getElementById("clWorkSubType").value;
+      state.workSubType = workSub;
+      const est = Number(state.estPrice) || 0;
+      const special = document.getElementById("clSpecialEnterprise").checked;
+      state.specialEnterprise = special;
+
+      // 2인 이상 견적(S2B·G2B) 상한 (추정가격 기준)
+      let twoQuoteLimit = 50000000;
+      if (type === "공사") {
+        if (workSub === "종합") twoQuoteLimit = 400000000;
+        else if (workSub === "전문") twoQuoteLimit = 200000000;
+        else twoQuoteLimit = 160000000; // 전기·통신·소방 등 기타공사
+      } else {
+        // 용역·물품: 일반 5천만원 이하(특례기업 1억원 이하 2인견적 가능)
+        twoQuoteLimit = special ? 100000000 : 50000000;
+      }
+
+      // 1인 견적 상한 (추정가격 기준)
+      const singleLimit = special ? 50000000 : 20000000;
+
+      let mode = "single"; // single | two | bid
+      let tag = "";
+      let title = "";
+      let desc = "";
+
+      if (est <= 1000000) {
+        mode = "single";
+        tag = "소액 1인 견적 수의계약 (100만원 이하)";
+        title = "신용카드 결제·간이 1인 수의계약 가능";
+        desc = "추정가격 100만원 이하 소액 계약으로, 학교회계 지침에 따라 신용카드(법인카드) 결제 또는 계좌이체 및 간이 영수증 처리가 가능합니다.";
+      } else if (est <= 2000000) {
+        mode = "single";
+        tag = "소액 1인 견적 수의계약 (200만원 이하)";
+        title = "1인 견적 수의계약 (가격조사 간소화 구간)";
+        desc = "지방계약법 시행령 제25조 제1항 제5호 적용. 견적서 1부(또는 가격비교표·견적 확인)로 신속 집행이 가능합니다.";
+      } else if (est <= singleLimit) {
+        mode = "single";
+        if (special && est > 20000000) {
+          tag = "1인 견적 수의계약 (특례: 5천만원 이하)";
+          title = "여성·장애인·사회적기업 등 1인 견적 수의계약";
+          desc = "지방계약법 시행령 제25조 제1항 제5호 나목에 따라 추정가격 2천만원 초과 5천만원 이하라도 여성기업·장애인기업·사회적기업 등과 1인 견적 수의계약이 가능합니다. (자격 확인서 징구 필수)";
+        } else {
+          tag = "1인 견적 수의계약 (2천만원 이하)";
+          title = "1인 견적 수의계약 가능";
+          desc = "지방계약법 시행령 제25조 제1항 제5호에 따라 추정가격 2천만원 이하로서 1인 견적서 징구로 계약 체결 가능합니다. (S2B 1인 수의 시담 활용 권장)";
+        }
+      } else if (est <= twoQuoteLimit) {
+        mode = "two";
+        tag = "지정정보처리장치 2인 이상 견적 (S2B·G2B)";
+        title = "S2B(학교장터) 또는 G2B(나라장터) 2인 이상 견적 수의계약";
+        desc = `지방계약법 시행령 제30조 제1항 제2호·제2항에 따라 지정정보처리장치(S2B·G2B)에 3일 이상 공고하여 2인 이상으로부터 견적서를 제출받아 낙찰자를 결정합니다. (${type}${type === "공사" ? "·" + workSub : ""} 상한 ${(twoQuoteLimit / 100000000).toFixed(1).replace(".0", "")}억원)`;
+      } else {
+        mode = "bid";
+        tag = "경쟁입찰 (G2B 나라장터)";
+        title = "일반경쟁 또는 제한경쟁 입찰 (G2B 공고)";
+        desc = `추정가격이 2인 이상 견적 수의계약 상한을 초과하여 지방계약법 제9조에 따른 경쟁입찰(나라장터 전자입찰 공고, 적격심사 등)로 진행해야 합니다.`;
+      }
+
+      // 부가세 포함 추정금액
+      const totalAmt = state.taxExempt ? est : Math.round(est * 1.1);
+
+      // 인지세 (도급계약: 공사·용역, 부가세 포함 계약금액 기준)
+      let stampTaxText = "비대상";
+      let stampSub = "물품 단순구매는 인지세 과세 제외";
+      if (type === "공사" || type === "용역") {
+        if (totalAmt <= 10000000) {
+          stampTaxText = "면제 (1천만원 이하)";
+          stampSub = "도급금액 1천만원 초과 시 전자수입인지 납부";
+        } else if (totalAmt <= 30000000) {
+          stampTaxText = "20,000원 (기관·업체 각 50% 분담)";
+          stampSub = "1천만원 초과 ~ 3천만원 이하 도급계약";
+        } else if (totalAmt <= 50000000) {
+          stampTaxText = "40,000원 (기관·업체 각 50% 분담)";
+          stampSub = "3천만원 초과 ~ 5천만원 이하 도급계약";
+        } else if (totalAmt <= 100000000) {
+          stampTaxText = "70,000원 (기관·업체 각 50% 분담)";
+          stampSub = "5천만원 초과 ~ 1억원 이하 도급계약";
+        } else {
+          stampTaxText = "150,000원 이상 (구간 확인)";
+          stampSub = "1억원 초과 ~ 10억원 이하 15만원";
+        }
+      }
+
+      return { mode, tag, title, desc, est, totalAmt, stampTaxText, stampSub, special, type, workSub };
+    }
+
+    function buildChecklistItems(info) {
+      const { mode, est, totalAmt, special, type } = info;
+      const isWork = type === "공사";
+      const isService = type === "용역";
+      const isGoods = type === "물품";
+
+      const stage1 = [];
+      const stage2 = [];
+      const stage3 = [];
+
+      // 1단계: 계약 전 (품의·기초조사·견적)
+      stage1.push({
+        id: "s1_plan",
+        title: "사업계획서 및 지출품의서(에듀파인)",
+        req: true,
+        note: "예산 과목·배정액 확인, 사업 필요성 및 산출기초 명시"
+      });
+
+      if (isWork) {
+        stage1.push({
+          id: "s1_design",
+          title: "설계내역서·시방서·도면 (기초금액 산출)",
+          req: est > 2000000,
+          note: "200만원 초과 시 내역서 및 시방서 구비 권장 (고액 공사는 교육지원청 시설팀 협의)"
+        });
+      } else if (isService) {
+        stage1.push({
+          id: "s1_spec_srv",
+          title: "과업지시서 및 원가계산(산출내역서)",
+          req: true,
+          note: "과업 범위, 투입 인원·기간, 산출근거 명시"
+        });
+      } else {
+        stage1.push({
+          id: "s1_spec_gds",
+          title: "물품규격서 및 물품선정위원회 회의록",
+          req: est > 10000000,
+          note: "추정가격 1천만원 초과 특정규격·기자재 선정 시 선정위 심의 권장 (학교 자체기준 확인)"
+        });
+      }
+
+      if (mode === "single") {
+        stage1.push({
+          id: "s1_quote1",
+          title: est <= 1000000 ? "견적서 또는 가격조사표(인터넷·카탈로그)" : "견적서 (1인 견적 및 타 업체 비교견적 참고)",
+          req: true,
+          note: est <= 2000000
+            ? "소액 수의계약 시 1인 견적서 징구 (가격 적정성 확인)"
+            : "견적서 및 가격조사서 구비 (S2B 1인 수의시담 활용 가능)"
+        });
+      } else if (mode === "two") {
+        stage1.push({
+          id: "s1_notice2",
+          title: "지정정보처리장치(S2B·G2B) 소액수의 견적제출 안내 공고문",
+          req: true,
+          note: "지방계약법 시행령 제30조: 최소 3일 이상 공고(공휴일 제외) 후 2인 이상 견적 접수"
+        });
+        stage1.push({
+          id: "s1_baseprice",
+          title: "기초금액 조서 및 예정가격 조서",
+          req: true,
+          note: "복수예비가격(15개) 작성 및 개찰 결과 조서 보관"
+        });
+      } else {
+        stage1.push({
+          id: "s1_bid_notice",
+          title: "G2B 나라장터 입찰공고문 및 입찰유의서",
+          req: true,
+          note: "추정가격 구간별 공고기간(7일~40일) 준수, 적격심사 기준 명시"
+        });
+        stage1.push({
+          id: "s1_bid_eval",
+          title: "개찰조서 및 적격심사 서류",
+          req: true,
+          note: "낙찰하한율 확인 및 적격심사 통과 여부 결정"
+        });
+      }
+
+      if (special && est > 20000000 && est <= 50000000) {
+        stage1.push({
+          id: "s1_special_cert",
+          title: "여성·장애인·사회적기업 등 확인서 (공공구매종합정보망)",
+          req: true,
+          note: "5천만원 이하 1인 견적 특례 적용을 위한 유효기간 내 공식 확인서 필수 첨부"
+        });
+      }
+
+      // 2단계: 계약 시 (계약체결·착공/착수)
+      stage2.push({
+        id: "s2_biz",
+        title: "사업자등록증 사본 및 통장 사본",
+        req: true,
+        note: "업태·종목 적합 여부 및 대표자 명의 계좌 확인 (법인 시 법인인감증명서·등기부등본)"
+      });
+
+      if (est > 1000000) {
+        stage2.push({
+          id: "s2_suui",
+          title: "수의계약각서 (수의계약 배제사유 확인)",
+          req: mode !== "bid",
+          hwpxKey: "suui",
+          note: "지방계약법 시행령 제25조·제30조 관련 수의계약 결격사유 부존재 확인"
+        });
+        stage2.push({
+          id: "s2_integrity",
+          title: "청렴서약서 (청렴계약 이행서약)",
+          req: true,
+          hwpxKey: "integrity",
+          note: "지방계약법 제6조의2 청렴서약제 의무 제출 서류"
+        });
+      }
+
+      if (totalAmt > 50000000) {
+        stage2.push({
+          id: "s2_contract",
+          title: "표준계약서 작성 (전자계약 체결)",
+          req: true,
+          note: "계약금액 5천만원 초과 시 계약서 작성 필수 (S2B·G2B 전자계약)"
+        });
+        stage2.push({
+          id: "s2_bond",
+          title: "계약보증금 (보증보험증권 10% 또는 공사이행보증서)",
+          req: true,
+          note: "5천만원 초과 시 계약보증금 납부 필수 (지급각서 대체 불가)"
+        });
+      } else if (est > 2000000) {
+        stage2.push({
+          id: "s2_contract_opt",
+          title: "계약서(또는 승낙사항) 및 계약보증금 지급각서",
+          req: false,
+          note: "5천만원 이하 계약은 계약서 생략 및 계약보증금 지급각서 대체 가능 (시행령 제50조·53조)"
+        });
+      }
+
+      if ((isWork || isService) && totalAmt > 10000000) {
+        stage2.push({
+          id: "s2_stamp",
+          title: "전자수입인지 납부 확인서 (인지세)",
+          req: true,
+          note: `${info.stampTaxText} — 도급계약 1천만원 초과 시 필수`
+        });
+      }
+
+      if (isWork || isService || est > 2000000) {
+        stage2.push({
+          id: "s2_start",
+          title: isWork ? "착공계 (현장대리인계·공정표·산출내역서 포함)" : "착수계 (책임자 선임계·산출내역서 포함)",
+          req: isWork || isService,
+          hwpxKey: "start",
+          note: isWork ? "공사 착공 전 제출 (관련 면허·건설업등록증 확인)" : "용역·물품 착수 시 제출 (물품 단순납품은 생략 가능)"
+        });
+      }
+
+      if (isWork && est > 15000000) {
+        stage2.push({
+          id: "s2_license",
+          title: "건설업등록증(전문/종합) 및 건설기술인 배치 확인",
+          req: true,
+          note: "건설산업기본법상 경미한 공사(1,500만원 미만) 초과 시 해당 공종 면허 보유 필수"
+        });
+      }
+
+      // 3단계: 대금 지급 시 (준공/납품·검수·지출)
+      if (isWork || isService || est > 2000000) {
+        stage3.push({
+          id: "s3_complete",
+          title: isWork ? "준공계 (준공내역서·전/중/후 사진대지 포함)" : (isService ? "완료계 (과업완료보고서·사진대지 포함)" : "납품계(완료계) 및 거래명세서"),
+          req: true,
+          hwpxKey: "complete",
+          note: "계약 이행 완료 후 계약상대자로부터 징구 (공사·용역은 시공/수행 전·중·후 사진 필수)"
+        });
+      }
+
+      stage3.push({
+        id: "s3_inspect",
+        title: isWork ? "공사 준공검사(검수)조서" : (isService ? "용역 완료검수조서" : "물품 납품검수조서"),
+        req: true,
+        hwpxKey: "inspect",
+        note: "지방계약법 제17조: 검사공무원·입회공무원 확인 날인 (3천만원 이하 약식 검수 가능)"
+      });
+
+      stage3.push({
+        id: "s3_tax_invoice",
+        title: "전자세금계산서(또는 계산서·카드전표) 및 대금청구서",
+        req: true,
+        note: "공급가액·부가세 일치 여부 및 국세청 승인번호 확인"
+      });
+
+      if (est > 1000000) {
+        stage3.push({
+          id: "s3_tax_cert",
+          title: "국세·지방세 납세증명서 및 4대보험 완납증명서",
+          req: true,
+          note: "대금 지급 시점 유효기간 내 완납증명서 확인 (소액 100만원 이하·신용카드 결제 등 일부 예외)"
+        });
+      }
+
+      if (totalAmt >= 20000000) {
+        stage3.push({
+          id: "s3_bond_local",
+          title: "전북특별자치도 지역개발채권 매입필증",
+          req: true,
+          note: "전북특별자치도 지역개발기금 설치 조례에 따른 대금 청구액 기준 채권 매입 확인 (면제 기준 확인)"
+        });
+      }
+
+      if (isWork && totalAmt > 30000000) {
+        stage3.push({
+          id: "s3_warranty",
+          title: "하자보수보증금 (하자이행보증보험증권)",
+          req: true,
+          note: "계약금액 3천만원 초과 공사: 공종별 하자담보책임기간(1~10년) 및 보증금률(2~5%) 적용"
+        });
+      }
+
+      return [
+        { key: "s1", icon: "1️⃣", title: "계약 전 (품의·기초조사·견적)", items: stage1 },
+        { key: "s2", icon: "2️⃣", title: "계약 시 (체결·착공/착수)", items: stage2 },
+        { key: "s3", icon: "3️⃣", title: "대금 지급 시 (완료·검수·지출)", items: stage3 }
+      ];
+    }
+
+    let currentChecklistFlat = [];
+
+    function renderChecklist() {
+      const info = evaluateContractMethod();
+
+      // 배너 업데이트
+      const banner = document.getElementById("methodBanner");
+      banner.className = "method-banner " + (info.mode === "single" ? "type-single" : info.mode === "two" ? "type-two" : "type-bid");
+      document.getElementById("methodTag").textContent = info.tag;
+      document.getElementById("methodTitle").textContent = info.title;
+      document.getElementById("methodDesc").textContent = info.desc;
+
+      // KPI 업데이트
+      document.getElementById("kpiTotalAmt").textContent = `${formatNum(info.totalAmt)}원`;
+      document.getElementById("kpiEstSub").textContent = `추정가격 ${formatNum(info.est)}원 (${state.taxExempt ? "면세" : "VAT 별도"})`;
+
+      if (info.totalAmt <= 50000000) {
+        document.getElementById("kpiContractForm").textContent = "계약서 생략 가능";
+        document.getElementById("kpiBondNote").textContent = "5천만원 이하 지급각서 대체 가능";
+      } else {
+        document.getElementById("kpiContractForm").textContent = "표준계약서 필수";
+        document.getElementById("kpiBondNote").textContent = "계약보증금(10% 이상) 납부 필수";
+      }
+
+      document.getElementById("kpiStampTax").textContent = info.stampTaxText;
+      document.getElementById("kpiStampSub").textContent = info.stampSub;
+
+      document.getElementById("kpiTaxCert").textContent = info.est > 1000000 ? "국세·지방세·4대보험 확인" : "소액 간이 확인";
+      document.getElementById("kpiWarrantySub").textContent = (info.type === "공사" && info.totalAmt > 30000000)
+        ? "하자보수보증금 징구 대상 (3천만 초과)"
+        : "공사 3천만원 초과 시 하자보증금 징구";
+
+      // 체크리스트 렌더링
+      const stages = buildChecklistItems(info);
+      currentChecklistFlat = [];
+      const container = document.getElementById("checklistStages");
+      container.innerHTML = "";
+
+      stages.forEach(stage => {
+        stage.items.forEach(it => currentChecklistFlat.push(it.id));
+        const doneCount = stage.items.filter(it => !!state.checkedIds[it.id]).length;
+
+        const card = document.createElement("div");
+        card.className = "stage-card";
+        card.innerHTML = `
+          <div class="stage-head">
+            <h3>${stage.icon} ${stage.title}</h3>
+            <span class="stage-count">${doneCount} / ${stage.items.length}</span>
+          </div>
+          <div class="stage-list">
+            ${stage.items.map(item => {
+              const isChecked = !!state.checkedIds[item.id];
+              return `
+                <div class="cl-item ${isChecked ? "checked" : ""}">
+                  <input type="checkbox" id="chk_${item.id}" ${isChecked ? "checked" : ""} onchange="toggleCheckItem('${item.id}')" />
+                  <div class="cl-body">
+                    <div class="cl-top">
+                      <label for="chk_${item.id}" class="cl-title" style="display:inline; font-size:13.5px;">${escapeHtml(item.title)}</label>
+                      <span class="badge ${item.req ? "badge-req" : "badge-opt"}">${item.req ? "필수" : "해당시"}</span>
+                      ${item.hwpxKey ? `<span class="badge badge-hwpx no-print" onclick="jumpToHwpxDoc('${item.hwpxKey}')">📄 HWPX 생성</span>` : ""}
+                    </div>
+                    <div class="cl-note">${escapeHtml(item.note)}</div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      updateProgressBar();
+    }
+
+    function toggleCheckItem(id) {
+      state.checkedIds[id] = !state.checkedIds[id];
+      saveState();
+      renderChecklist();
+    }
+
+    function toggleAllChecklist(val) {
+      currentChecklistFlat.forEach(id => {
+        state.checkedIds[id] = val;
+      });
+      saveState();
+      renderChecklist();
+    }
+
+    function updateProgressBar() {
+      const total = currentChecklistFlat.length;
+      const done = currentChecklistFlat.filter(id => !!state.checkedIds[id]).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progressText").textContent = `${done} / ${total} 완료 (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function jumpToHwpxDoc(docKey) {
+      currentPreviewKey = docKey;
+      switchTab("preview");
+      showToast("선택하신 서류 미리보기로 이동했습니다. 바로 .hwpx 다운로드가 가능합니다.");
+    }
+
+    /* =========================================================================
+       5. 서류 기본정보 관리 & 프리셋 3종
+       ========================================================================= */
+    const DOC_PRESETS = {
+      paint: {
+        contractType: "공사",
+        workSubType: "전문",
+        taxExempt: false,
+        doc: {
+          orgName: "전주화산초등학교",
+          contractTitle: "2026학년도 본관 외벽 도색공사",
+          workLocation: "전주화산초등학교 본관동 외벽 일원",
+          contractAmount: 15000000,
+          contractDate: "2026-04-10",
+          startDate: "2026-04-13",
+          dueDate: "2026-04-24",
+          completeDate: "2026-04-23",
+          inspectDate: "2026-04-24",
+          siteManager: "김기술 (공사과장)",
+          vendorName: "(유)전북종합도장",
+          vendorRep: "홍길동",
+          vendorBizNo: "402-81-12345",
+          vendorPhone: "063-222-1234",
+          vendorAddr: "전북특별자치도 전주시 완산구 효자로 123",
+          inspectorTitle: "지방교육행정주사보 이행정",
+          witnessTitle: "지방시설관리주사보 박시설",
+          itemSummary: "본관동 외벽 고압세척, 균열 퍼티 보수, 수성페인트 하도 1회 및 상도 2회 도장 1식"
+        }
+      },
+      goods: {
+        contractType: "물품",
+        workSubType: "전문",
+        taxExempt: false,
+        doc: {
+          orgName: "익산이리중학교",
+          contractTitle: "2026학년도 과학실 실험기자재 구입",
+          workLocation: "익산이리중학교 제1과학실",
+          contractAmount: 3500000,
+          contractDate: "2026-03-18",
+          startDate: "2026-03-19",
+          dueDate: "2026-03-27",
+          completeDate: "2026-03-25",
+          inspectDate: "2026-03-26",
+          siteManager: "최납품 (영업팀장)",
+          vendorName: "호남과학교구사",
+          vendorRep: "이영희",
+          vendorBizNo: "403-12-54321",
+          vendorPhone: "063-855-4321",
+          vendorAddr: "전북특별자치도 익산시 무왕로 456",
+          inspectorTitle: "지방교육행정서기 김실무",
+          witnessTitle: "교사 정과학",
+          itemSummary: "광학현미경 10대, 전자저울(0.01g) 8대, 실험용 비커·플라스크 세트 12조"
+        }
+      },
+      service: {
+        contractType: "용역",
+        workSubType: "전문",
+        taxExempt: false,
+        doc: {
+          orgName: "군산월명고등학교",
+          contractTitle: "2026학년도 교사 내 청소 및 방역소독 용역",
+          workLocation: "군산월명고등학교 교사동 및 체육관 전체",
+          contractAmount: 18000000,
+          contractDate: "2026-03-03",
+          startDate: "2026-03-04",
+          dueDate: "2026-12-31",
+          completeDate: "2026-12-30",
+          inspectDate: "2026-12-31",
+          siteManager: "박관리 (현장소장)",
+          vendorName: "(주)새만금클린환경",
+          vendorRep: "강민수",
+          vendorBizNo: "401-86-98765",
+          vendorPhone: "063-466-9876",
+          vendorAddr: "전북특별자치도 군산시 월명로 78",
+          inspectorTitle: "지방교육행정주사 윤주무",
+          witnessTitle: "지방교육행정주사보 송담당",
+          itemSummary: "교사동·특별실·화장실 정기 위생청소 및 법정 방역소독(월 2회, 연 20회) 1식"
+        }
+      }
+    };
+
+    function applyDocPreset(key) {
+      const p = DOC_PRESETS[key];
+      if (!p) return;
+      state.contractType = p.contractType;
+      state.workSubType = p.workSubType;
+      state.taxExempt = p.taxExempt;
+      state.doc = { ...p.doc };
+      const { supply } = calcSupplyAndVat(p.doc.contractAmount, p.taxExempt);
+      state.estPrice = supply;
+      saveState();
+      syncAllInputsFromState();
+      renderChecklist();
+      renderDocCards();
+      renderPreview();
+      showToast(`'${p.doc.contractTitle}' 프리셋을 불러왔습니다.`);
+    }
+
+    function syncAllInputsFromState() {
+      document.getElementById("clEstPrice").value = state.estPrice;
+      document.getElementById("clWorkSubType").value = state.workSubType;
+      document.getElementById("clSpecialEnterprise").checked = state.specialEnterprise;
+      document.getElementById("clTaxExempt").checked = state.taxExempt;
+      document.getElementById("docTaxExempt").checked = state.taxExempt;
+      document.getElementById("docContractType").value = state.contractType;
+      document.getElementById("workSubTypeGroup").style.display = state.contractType === "공사" ? "flex" : "none";
+
+      document.querySelectorAll(".type-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.ctype === state.contractType);
+      });
+
+      const d = state.doc;
+      const map = [
+        "orgName", "contractTitle", "workLocation", "contractAmount",
+        "contractDate", "startDate", "dueDate", "completeDate", "inspectDate",
+        "siteManager", "vendorName", "vendorRep", "vendorBizNo", "vendorPhone",
+        "vendorAddr", "inspectorTitle", "witnessTitle", "itemSummary"
+      ];
+      map.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = d[id] ?? "";
+      });
+      updateDocAmountDisplay();
+    }
+
+    function readDocFieldsToState() {
+      const d = state.doc;
+      const fields = [
+        "orgName", "contractTitle", "workLocation",
+        "contractDate", "startDate", "dueDate", "completeDate", "inspectDate",
+        "siteManager", "vendorName", "vendorRep", "vendorBizNo", "vendorPhone",
+        "vendorAddr", "inspectorTitle", "witnessTitle", "itemSummary"
+      ];
+      fields.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) d[id] = el.value;
+      });
+      d.contractAmount = Math.max(0, Number(document.getElementById("contractAmount").value) || 0);
+    }
+
+    function onDocFieldChange() {
+      readDocFieldsToState();
+      saveState();
+      renderPreview();
+    }
+
+    function onDocAmountChange() {
+      readDocFieldsToState();
+      const { supply } = calcSupplyAndVat(state.doc.contractAmount, state.taxExempt);
+      state.estPrice = supply;
+      document.getElementById("clEstPrice").value = supply;
+      saveState();
+      updateDocAmountDisplay();
+      renderPreview();
+    }
+
+    function updateDocAmountDisplay() {
+      const { supply, vat, total } = calcSupplyAndVat(state.doc.contractAmount, state.taxExempt);
+      document.getElementById("docAmountKorean").textContent = formatKoreanAmount(total);
+      document.getElementById("docSupplyAmt").textContent = formatNum(supply);
+      document.getElementById("docVatAmt").textContent = formatNum(vat);
+    }
+
+    /* =========================================================================
+       6. 서류 5종 메타데이터 및 구조화 모델 (HTML 미리보기 + HWPX 공용)
+       ========================================================================= */
+    function getDocCatalog() {
+      const t = state.contractType;
+      const startLabel = t === "공사" ? "착공계" : "착수계";
+      const completeLabel = t === "공사" ? "준공계" : (t === "용역" ? "완료계" : "납품계(완료계)");
+      const inspectLabel = t === "공사" ? "공사 준공검사(검수)조서" : (t === "용역" ? "용역 완료검수조서" : "물품 납품검수조서");
+
+      return [
+        { key: "suui", num: "①", title: "수의계약각서", desc: "지방계약법 시행령 제25조·제30조 수의계약 결격사유 확인 각서" },
+        { key: "integrity", num: "②", title: "청렴서약서", desc: "지방계약법 제6조의2 청렴계약 이행서약서" },
+        { key: "start", num: "③", title: startLabel, desc: `계약 이행 개시 신고서 (${t} 기준 자동 명칭)` },
+        { key: "complete", num: "④", title: completeLabel, desc: `계약 이행 완료 및 검사 요청서 (${t} 기준 자동 명칭)` },
+        { key: "inspect", num: "⑤", title: inspectLabel, desc: `지방계약법 제17조 검사·검수공무원 확인 조서` }
+      ];
+    }
+
+    function renderDocCards() {
+      const catalog = getDocCatalog();
+      const listEl = document.getElementById("docDownloadList");
+      listEl.innerHTML = catalog.map(item => `
+        <div class="doc-card">
+          <div class="doc-info">
+            <h4>${item.num} ${escapeHtml(item.title)}</h4>
+            <p>${escapeHtml(item.desc)}</p>
+          </div>
+          <div class="doc-actions">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="openPreviewFor('${item.key}')">👁️ 미리보기</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="downloadSingleHwpx('${item.key}')">⬇️ .hwpx</button>
+          </div>
+        </div>
+      `).join("");
+
+      const pillsEl = document.getElementById("previewDocPills");
+      pillsEl.innerHTML = catalog.map(item => `
+        <button type="button" class="doc-pill ${currentPreviewKey === item.key ? "active" : ""}" onclick="selectPreviewDoc('${item.key}')">
+          ${item.num} ${escapeHtml(item.title)}
+        </button>
+      `).join("");
+    }
+
+    function openPreviewFor(key) {
+      currentPreviewKey = key;
+      switchTab("preview");
+    }
+
+    function selectPreviewDoc(key) {
+      currentPreviewKey = key;
+      renderDocCards();
+      renderPreview();
+    }
+
+    /**
+     * 각 서류의 구조화된 문서 모델 생성 (HTML 미리보기 & HWPX 생성기 모두 동일 데이터 사용)
+     */
+    function buildDocumentModel(key) {
+      const d = state.doc;
+      const t = state.contractType;
+      const org = d.orgName || "OO학교";
+      const recipient = `${org}장(계약담당자) 귀하`;
+      const { supply, vat, total } = calcSupplyAndVat(d.contractAmount, state.taxExempt);
+      const amtKo = formatKoreanAmount(total);
+      const amtDetail = state.taxExempt
+        ? `${amtKo} (부가가치세 면세)`
+        : `${amtKo}\n[공급가액 ${formatNum(supply)}원 / 부가가치세 ${formatNum(vat)}원]`;
+      const periodStr = `${formatDateKorean(d.startDate)} ~ ${formatDateKorean(d.dueDate)}`;
+
+      if (key === "suui") {
+        return {
+          fileBase: "01_수의계약각서",
+          title: "수 의 계 약 각 서",
+          rows: [
+            ["계 약 건 명", d.contractTitle || "-"],
+            ["계 약 유 형", t],
+            ["계 약 금 액", amtDetail],
+            ["계 약 기 간", periodStr],
+            ["현장/납품장소", d.workLocation || org]
+          ],
+          lead: `본인은 귀 기관(${org})과 위 계약을 수의계약으로 체결함에 있어 「지방자치단체를 당사자로 하는 계약에 관한 법률」 및 같은 법 시행령 제25조·제30조 등 관련 법령을 성실히 준수할 것을 확약하며, 다음 각 호의 사항에 해당하지 않음을 확인하고 이에 각서를 제출합니다.`,
+          clauses: [
+            "1. 견적서 제출 마감일 현재 「지방계약법」 제31조에 따른 부정당업자 입찰참가자격 제한 기간 중에 있지 아니합니다.",
+            "2. 발주기관(전북특별자치도교육청 및 소속 기관)의 계약담당자, 소속 공무원 또는 그 배우자·직계존비속과 「공직자의 이해충돌 방지법」 제12조에 따른 수의계약 체결 제한 대상에 해당하지 아니합니다.",
+            "3. 본 계약과 관련하여 부정한 방법으로 견적서를 제출하거나 타인의 견적 제출을 방해한 사실이 없으며, 계약 체결 후에도 설계서·시방서·규격서 및 계약조건에 따라 성실히 이행하겠습니다.",
+            "4. 위 확인 사항이 사실과 다르거나 위반 사항이 발견될 경우에는 계약의 해제·해지, 부정당업자 제재 등 어떠한 불이익 처분도 이의 없이 감수하겠습니다."
+          ],
+          date: formatDateKorean(d.contractDate),
+          signBlock: {
+            mode: "vendor",
+            addr: d.vendorAddr || "-",
+            bizNo: d.vendorBizNo || "-",
+            company: d.vendorName || "-",
+            rep: d.vendorRep || "-",
+            phone: d.vendorPhone || "-"
+          },
+          recipient
+        };
+      }
+
+      if (key === "integrity") {
+        return {
+          fileBase: "02_청렴서약서",
+          title: "청 렴 서 약 서",
+          rows: [
+            ["계 약 건 명", d.contractTitle || "-"],
+            ["계 약 금 액", amtKo],
+            ["계 약 일 자", formatDateKorean(d.contractDate)],
+            ["계 약 상 대 자", `${d.vendorName || "-"} (대표자: ${d.vendorRep || "-"})`]
+          ],
+          lead: `당사는 「지방자치단체를 당사자로 하는 계약에 관한 법률」 제6조의2에 따라 부패 없는 투명한 교육행정과 공정한 계약문화 정착을 위하여 ${org}에서 발주하는 위 계약의 체결 및 이행 과정에서 다음 사항을 준수할 것을 서약합니다.`,
+          clauses: [
+            "1. 입찰가격의 유지나 특정인의 낙찰을 위한 담합을 하거나 다른 업체와 협정·결의·합의하여 자유경쟁을 부당하게 저해하는 일체의 불공정 행위를 하지 않겠습니다.",
+            "2. 계약의 체결 및 이행(착공·납품·검사·대가지급 등) 전 과정에서 관계 공무원에게 직·간접적으로 금품·향응이나 부당한 이익을 제공하지 않겠습니다.",
+            "3. 공정한 직무수행을 방해하는 알선·청탁을 통하여 계약 관련 특정 정보의 제공을 요구하거나 받는 행위를 하지 않겠습니다.",
+            "4. 위 청렴서약 사항을 위반한 사실이 확인될 경우에는 「지방계약법」에 따른 낙찰자 결정 취소, 계약의 해제·해지, 입찰참가자격 제한 처분 및 민·형사상 책임을 이의 없이 감수하겠습니다."
+          ],
+          date: formatDateKorean(d.contractDate),
+          signBlock: {
+            mode: "vendor",
+            addr: d.vendorAddr || "-",
+            bizNo: d.vendorBizNo || "-",
+            company: d.vendorName || "-",
+            rep: d.vendorRep || "-",
+            phone: d.vendorPhone || "-"
+          },
+          recipient
+        };
+      }
+
+      if (key === "start") {
+        const isWork = t === "공사";
+        const titleSpaced = isWork ? "착   공   계" : "착   수   계";
+        const verb = isWork ? "착공" : "착수";
+        return {
+          fileBase: isWork ? "03_착공계" : "03_착수계",
+          title: titleSpaced,
+          rows: [
+            ["계 약 건 명", d.contractTitle || "-"],
+            ["현장/납품장소", d.workLocation || org],
+            ["계 약 금 액", amtDetail],
+            ["계 약 일 자", formatDateKorean(d.contractDate)],
+            [`${verb} 일 자`, formatDateKorean(d.startDate)],
+            [isWork ? "준공 예정일" : "완료 예정일", formatDateKorean(d.dueDate)],
+            [isWork ? "현장대리인" : "책임수행자", d.siteManager || d.vendorRep || "-"]
+          ],
+          lead: `위 ${t} 계약을 ${formatDateKorean(d.startDate)}자로 ${verb}하였기에 관련 서류를 첨부하여 ${verb}계를 제출합니다.`,
+          clauses: [
+            `※ 계약서, 설계서(시방서·과업지시서·규격서) 및 관계 법령에 따라 안전사고 예방 및 품질 관리에 만전을 기하여 기한 내에 성실히 이행하겠습니다.`,
+            `※ 첨부서류: ${isWork ? "산출내역서, 공정표, 현장대리인계, 안전보건관리 서약서 등 각 1부" : "산출내역서, 과업수행계획서(해당 시) 등 각 1부"}`
+          ],
+          date: formatDateKorean(d.startDate),
+          signBlock: {
+            mode: "vendor",
+            addr: d.vendorAddr || "-",
+            bizNo: d.vendorBizNo || "-",
+            company: d.vendorName || "-",
+            rep: d.vendorRep || "-",
+            phone: d.vendorPhone || "-"
+          },
+          recipient
+        };
+      }
+
+      if (key === "complete") {
+        const isWork = t === "공사";
+        const isService = t === "용역";
+        const titleSpaced = isWork ? "준   공   계" : (isService ? "완   료   계" : "납 품 (완 료) 계");
+        const verb = isWork ? "준공" : (isService ? "완료" : "납품 완료");
+        return {
+          fileBase: isWork ? "04_준공계" : (isService ? "04_완료계" : "04_납품계"),
+          title: titleSpaced,
+          rows: [
+            ["계 약 건 명", d.contractTitle || "-"],
+            ["현장/납품장소", d.workLocation || org],
+            ["계 약 금 액", amtDetail],
+            ["계 약 일 자", formatDateKorean(d.contractDate)],
+            [isWork ? "착 공 일 자" : "착 수 일 자", formatDateKorean(d.startDate)],
+            [isWork ? "준공 예정일" : "완료 예정일", formatDateKorean(d.dueDate)],
+            [isWork ? "실제 준공일" : "실제 완료일", formatDateKorean(d.completeDate)]
+          ],
+          lead: `위 ${t} 계약을 설계서·규격서 및 계약조건에 따라 ${formatDateKorean(d.completeDate)}자로 이상 없이 ${verb}하였기에 관련 서류를 첨부하여 제출하오니 검사(검수)하여 주시기 바랍니다.`,
+          clauses: [
+            `※ 첨부서류: ${isWork ? "준공내역서, 시공 전·중·후 사진대지 각 1부" : (isService ? "과업완료보고서, 수행 사진대지 각 1부" : "거래명세서, 납품 사진대지(해당 시) 각 1부")}`
+          ],
+          date: formatDateKorean(d.completeDate),
+          signBlock: {
+            mode: "vendor",
+            addr: d.vendorAddr || "-",
+            bizNo: d.vendorBizNo || "-",
+            company: d.vendorName || "-",
+            rep: d.vendorRep || "-",
+            phone: d.vendorPhone || "-"
+          },
+          recipient
+        };
+      }
+
+      // inspect: 물품·공사·용역 검수조서
+      const isWork = t === "공사";
+      const isService = t === "용역";
+      const titleSpaced = isWork
+        ? "공 사  준 공 검 사 (검 수) 조 서"
+        : (isService ? "용 역  완 료 검 수 조 서" : "물 품  납 품 검 수 조 서");
+
+      return {
+        fileBase: isWork ? "05_공사준공검수조서" : (isService ? "05_용역완료검수조서" : "05_물품납품검수조서"),
+        title: titleSpaced,
+        rows: [
+          ["계 약 건 명", d.contractTitle || "-"],
+          ["계 약 유 형", t],
+          ["현장/납품장소", d.workLocation || org],
+          ["계 약 금 액", amtDetail],
+          ["계 약 상 대 자", `${d.vendorName || "-"} (대표자: ${d.vendorRep || "-"} / 사업자번호: ${d.vendorBizNo || "-"})`],
+          ["계 약 기 간", periodStr],
+          [isWork ? "실제 준공일" : "실제 완료(납품)일", formatDateKorean(d.completeDate)],
+          ["검사(검수)일", formatDateKorean(d.inspectDate)],
+          ["주요 계약내역", d.itemSummary || d.contractTitle || "-"],
+          ["검사(검수)결과", "적합 (계약서·설계서·규격서대로 이상 없이 완료/납품되었음을 확인함)"]
+        ],
+        lead: `「지방자치단체를 당사자로 하는 계약에 관한 법률」 제17조에 따라 위 ${t}의 이행(납품) 현황을 확인·검사(검수)한 결과, 계약 내용과 일치하고 이상이 없음을 확인합니다.`,
+        clauses: [],
+        date: formatDateKorean(d.inspectDate),
+        signBlock: {
+          mode: "inspector",
+          inspector: d.inspectorTitle || "지방교육행정주사보 OOO",
+          witness: d.witnessTitle || "OOO"
+        },
+        recipient: `${org}장 귀하`
+      };
+    }
+
+    /* =========================================================================
+       7. A4 HTML 서류 미리보기 렌더링
+       ========================================================================= */
+    function renderPreview() {
+      const m = buildDocumentModel(currentPreviewKey);
+      const paper = document.getElementById("previewPaper");
+
+      const tableRowsHtml = m.rows.map(([k, v]) => `
+        <tr>
+          <th>${escapeHtml(k)}</th>
+          <td>${escapeHtml(v).replace(/\n/g, "<br/>")}</td>
+        </tr>
+      `).join("");
+
+      const clausesHtml = m.clauses.length > 0
+        ? `<div style="margin:12px 0 18px;">${m.clauses.map(c => `<p class="doc-clause">${escapeHtml(c)}</p>`).join("")}</div>`
+        : "";
+
+      let signHtml = "";
+      if (m.signBlock.mode === "vendor") {
+        signHtml = `
+          <div class="doc-sign-block">
+            <div class="doc-sign-row"><span class="doc-sign-label">주&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;소 :</span><span>${escapeHtml(m.signBlock.addr)}</span></div>
+            <div class="doc-sign-row"><span class="doc-sign-label">사업자번호 :</span><span>${escapeHtml(m.signBlock.bizNo)}</span></div>
+            <div class="doc-sign-row"><span class="doc-sign-label">상&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;호 :</span><span>${escapeHtml(m.signBlock.company)}</span></div>
+            <div class="doc-sign-row"><span class="doc-sign-label">대&nbsp;&nbsp;표&nbsp;&nbsp;자 :</span><span>${escapeHtml(m.signBlock.rep)} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(인)</span></div>
+            <div class="doc-sign-row"><span class="doc-sign-label">연&nbsp;&nbsp;락&nbsp;&nbsp;처 :</span><span>${escapeHtml(m.signBlock.phone)}</span></div>
+          </div>
+        `;
+      } else {
+        signHtml = `
+          <div class="doc-sign-block">
+            <div class="doc-sign-row"><span class="doc-sign-label">검사(검수)공무원 :</span><span>${escapeHtml(m.signBlock.inspector)} &nbsp;&nbsp;&nbsp;&nbsp;(서명 또는 인)</span></div>
+            <div class="doc-sign-row" style="margin-top:10px;"><span class="doc-sign-label">입 회 공 무 원 :</span><span>${escapeHtml(m.signBlock.witness)} &nbsp;&nbsp;&nbsp;&nbsp;(서명 또는 인)</span></div>
+          </div>
+        `;
+      }
+
+      paper.innerHTML = `
+        <div class="doc-title">${escapeHtml(m.title)}</div>
+        <table class="doc-table">
+          <tbody>${tableRowsHtml}</tbody>
+        </table>
+        <p class="doc-clause">${escapeHtml(m.lead)}</p>
+        ${clausesHtml}
+        <div class="doc-date">${escapeHtml(m.date)}</div>
+        ${signHtml}
+        <div class="doc-recipient">${escapeHtml(m.recipient)}</div>
+      `;
+    }
+
+    /* =========================================================================
+       8. 순수 JavaScript ZIP 빌더 (CRC32 + STORE 방식, UTF-8 파일명 지원)
+       ========================================================================= */
+    const CRC32_TABLE = (() => {
+      const table = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        table[i] = c >>> 0;
+      }
+      return table;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        c = CRC32_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+      }
+      return (c ^ 0xffffffff) >>> 0;
+    }
+
+    function getDosDateTime(dateObj) {
+      const d = dateObj || new Date();
+      const year = Math.max(1980, d.getFullYear());
+      const dosTime = ((d.getHours() & 0x1f) << 11) | ((d.getMinutes() & 0x3f) << 5) | ((d.getSeconds() >> 1) & 0x1f);
+      const dosDate = (((year - 1980) & 0x7f) << 9) | (((d.getMonth() + 1) & 0x0f) << 5) | (d.getDate() & 0x1f);
+      return { dosTime, dosDate };
+    }
+
+    /**
+     * entries: Array<{ name: string, data: string | Uint8Array }>
+     * returns Uint8Array (valid ZIP archive, STORE method = 0)
+     */
+    function buildZip(entries) {
+      const encoder = new TextEncoder();
+      const { dosTime, dosDate } = getDosDateTime(new Date());
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const entry of entries) {
+        const nameBytes = encoder.encode(entry.name);
+        const dataBytes = typeof entry.data === "string" ? encoder.encode(entry.data) : entry.data;
+        const crc = crc32(dataBytes);
+        const size = dataBytes.length;
+
+        // Local File Header (30 bytes + name + data)
+        const lfh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lfh.buffer);
+        lv.setUint32(0, 0x04034b50, true); // Local file header signature
+        lv.setUint16(4, 20, true);         // Version needed to extract (2.0)
+        lv.setUint16(6, 0x0800, true);     // General purpose bit flag: UTF-8 filename
+        lv.setUint16(8, 0, true);          // Compression method: 0 (STORE)
+        lv.setUint16(10, dosTime, true);
+        lv.setUint16(12, dosDate, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);      // Compressed size
+        lv.setUint32(22, size, true);      // Uncompressed size
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);         // Extra field length
+        lfh.set(nameBytes, 30);
+
+        localParts.push(lfh, dataBytes);
+
+        // Central Directory File Header (46 bytes + name)
+        const cdfh = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(cdfh.buffer);
+        cv.setUint32(0, 0x02014b50, true); // Central directory signature
+        cv.setUint16(4, 20, true);         // Version made by
+        cv.setUint16(6, 20, true);         // Version needed
+        cv.setUint16(8, 0x0800, true);     // UTF-8 flag
+        cv.setUint16(10, 0, true);         // STORE
+        cv.setUint16(12, dosTime, true);
+        cv.setUint16(14, dosDate, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);         // Extra field length
+        cv.setUint16(32, 0, true);         // Comment length
+        cv.setUint16(34, 0, true);         // Disk number start
+        cv.setUint16(36, 0, true);         // Internal file attributes
+        cv.setUint32(38, 0, true);         // External file attributes
+        cv.setUint32(42, offset, true);    // Relative offset of local header
+        cdfh.set(nameBytes, 46);
+
+        centralParts.push(cdfh);
+        offset += lfh.length + dataBytes.length;
+      }
+
+      const centralStart = offset;
+      let centralSize = 0;
+      for (const cp of centralParts) centralSize += cp.length;
+
+      // End of Central Directory Record (22 bytes)
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, centralStart, true);
+      ev.setUint16(20, 0, true);
+
+      const totalSize = offset + centralSize + eocd.length;
+      const out = new Uint8Array(totalSize);
+      let pos = 0;
+      for (const p of localParts) { out.set(p, pos); pos += p.length; }
+      for (const p of centralParts) { out.set(p, pos); pos += p.length; }
+      out.set(eocd, pos);
+      return out;
+    }
+
+    /* =========================================================================
+       9. 표준 OWPML HWPX 생성 엔진 (한컴오피스 한글 완벽 호환)
+       ========================================================================= */
+    function buildHwpxVersionXml() {
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<hv:HCFVersion xmlns:hv="http://www.hancom.co.kr/hwpml/2011/version" tagetApplication="WORDPROCESSOR" major="5" minor="1" micro="0" buildNumber="0" os="1" xmlVersion="1.4" application="Hancom Office Hangul" appVersion="11, 0, 0, 0"/>`;
+    }
+
+    function buildHwpxContainerXml() {
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<ocf:container xmlns:ocf="urn:oasis:names:tc:opendocument:xmlns:container" xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf">
+  <ocf:rootfiles>
+    <ocf:rootfile full-path="Contents/content.hpf" media-type="application/hwpml-package+xml"/>
+  </ocf:rootfiles>
+</ocf:container>`;
+    }
+
+    function buildHwpxManifestXml() {
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<odf:manifest xmlns:odf="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0"/>`;
+    }
+
+    function buildHwpxContentHpf(title) {
+      const nowIso = new Date().toISOString().slice(0, 19) + "Z";
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<opf:package xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" xmlns:hp10="http://www.hancom.co.kr/hwpml/2016/paragraph" xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section" xmlns:hc="http://www.hancom.co.kr/hwpml/2011/core" xmlns:hh="http://www.hancom.co.kr/hwpml/2011/head" xmlns:hhs="http://www.hancom.co.kr/hwpml/2011/history" xmlns:hm="http://www.hancom.co.kr/hwpml/2011/master-page" xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:opf="http://www.idpf.org/2007/opf/" version="" unique-identifier="" id="">
+  <opf:metadata>
+    <opf:title>${escapeXml(title)}</opf:title>
+    <opf:language>ko</opf:language>
+    <opf:meta name="creator" content="text">GovWorks ContractDocGen</opf:meta>
+    <opf:meta name="CreatedDate" content="text">${nowIso}</opf:meta>
+    <opf:meta name="ModifiedDate" content="text">${nowIso}</opf:meta>
+  </opf:metadata>
+  <opf:manifest>
+    <opf:item id="header" href="Contents/header.xml" media-type="application/xml"/>
+    <opf:item id="section0" href="Contents/section0.xml" media-type="application/xml"/>
+    <opf:item id="settings" href="settings.xml" media-type="application/xml"/>
+  </opf:manifest>
+  <opf:spine>
+    <opf:itemref idref="header" linear="yes"/>
+    <opf:itemref idref="section0" linear="yes"/>
+  </opf:spine>
+</opf:package>`;
+    }
+
+    function buildHwpxSettingsXml() {
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<ha:HWPApplicationSetting xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0">
+  <ha:CaretPosition listIDRef="0" paraIDRef="0" pos="0"/>
+</ha:HWPApplicationSetting>`;
+    }
+
+    function buildHwpxHeaderXml() {
+      const langs = ["HANGUL", "LATIN", "HANJA", "JAPANESE", "OTHER", "SYMBOL", "USER"];
+      const fontFacesXml = langs.map(lang => `
+      <hh:fontface lang="${lang}" fontCnt="2">
+        <hh:font id="0" face="맑은 고딕" type="TTF" isEmbedded="0">
+          <hh:typeInfo familyType="FCAT_GOTHIC" weight="6" proportion="4" contrast="0" strokeVariation="1" armStyle="1" letterform="1" midline="1" xHeight="1"/>
+        </hh:font>
+        <hh:font id="1" face="함초롬바탕" type="TTF" isEmbedded="0">
+          <hh:typeInfo familyType="FCAT_MYUNGJO" weight="6" proportion="4" contrast="0" strokeVariation="1" armStyle="1" letterform="1" midline="1" xHeight="1"/>
+        </hh:font>
+      </hh:fontface>`).join("");
+
+      /*
+        charPr IDs:
+        0: 본문 기본 (10.5pt = 1050, 보통)
+        1: 문서 대제목 (18pt = 1800, 굵게)
+        2: 표 헤더 (10pt = 1000, 굵게)
+        3: 표 본문 (10pt = 1000, 보통)
+        4: 날짜/강조 (11pt = 1100, 굵게)
+        5: 수신자 (13pt = 1300, 굵게)
+        6: 작은 참고글 (9.5pt = 950, 보통)
+      */
+      const charPrDefs = [
+        { id: 0, height: 1050, bold: false, spacing: 0 },
+        { id: 1, height: 1800, bold: true, spacing: 10 },
+        { id: 2, height: 1000, bold: true, spacing: 0 },
+        { id: 3, height: 1000, bold: false, spacing: 0 },
+        { id: 4, height: 1100, bold: true, spacing: 2 },
+        { id: 5, height: 1300, bold: true, spacing: 4 },
+        { id: 6, height: 950, bold: false, spacing: 0 }
+      ];
+
+      const charPrXml = charPrDefs.map(c => `
+      <hh:charPr id="${c.id}" height="${c.height}" textColor="#000000" shadeColor="none" useFontSpace="0" useKerning="0" symMark="NONE" borderFillIDRef="1">
+        <hh:fontRef hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/>
+        <hh:ratio hangul="100" latin="100" hanja="100" japanese="100" other="100" symbol="100" user="100"/>
+        <hh:spacing hangul="${c.spacing}" latin="${c.spacing}" hanja="${c.spacing}" japanese="${c.spacing}" other="${c.spacing}" symbol="${c.spacing}" user="${c.spacing}"/>
+        <hh:relSz hangul="100" latin="100" hanja="100" japanese="100" other="100" symbol="100" user="100"/>
+        <hh:offset hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/>
+        ${c.bold ? "<hh:bold/>" : ""}
+        <hh:underline type="NONE" shape="SOLID" color="#000000"/>
+        <hh:strikeout shape="NONE" color="#000000"/>
+        <hh:outline type="NONE"/>
+        <hh:shadow type="NONE" color="#C0C0C0" offsetX="10" offsetY="10"/>
+      </hh:charPr>`).join("");
+
+      /*
+        paraPr IDs:
+        0: 양쪽정렬 기본 (줄간격 160%)
+        1: 가운데정렬 제목 (아래 여백 1200)
+        2: 가운데정렬 일반 (줄간격 150%)
+        3: 왼쪽정렬 일반 (줄간격 150%)
+        4: 왼쪽정렬 들여쓰기(서명란용, left=14000)
+        5: 왼쪽정렬 수신자 (위 여백 1000)
+      */
+      const paraPrDefs = [
+        { id: 0, align: "JUSTIFY", left: 0, prev: 0, next: 400, line: 165 },
+        { id: 1, align: "CENTER", left: 0, prev: 200, next: 1200, line: 150 },
+        { id: 2, align: "CENTER", left: 0, prev: 200, next: 200, line: 150 },
+        { id: 3, align: "LEFT", left: 0, prev: 100, next: 100, line: 150 },
+        { id: 4, align: "LEFT", left: 14000, prev: 100, next: 150, line: 160 },
+        { id: 5, align: "LEFT", left: 0, prev: 1000, next: 200, line: 150 }
+      ];
+
+      const paraPrXml = paraPrDefs.map(p => `
+      <hh:paraPr id="${p.id}" tabPrIDRef="0" condense="0" fontLineHeight="0" snapToGrid="1" suppressLineNumbers="0" checked="0">
+        <hh:align horizontal="${p.align}" vertical="BASELINE"/>
+        <hh:heading type="NONE" idRef="0" level="0"/>
+        <hh:breakSetting breakLatinWord="KEEP_WORD" breakNonLatinWord="KEEP_WORD" widowOrphan="0" keepWithNext="0" keepLines="0" pageBreakBefore="0" lineWrap="BREAK"/>
+        <hh:autoSpacing eAsianEng="0" eAsianNum="0"/>
+        <hh:margin>
+          <hc:intent value="0" unit="HWPUNIT"/>
+          <hc:left value="${p.left}" unit="HWPUNIT"/>
+          <hc:right value="0" unit="HWPUNIT"/>
+          <hc:prev value="${p.prev}" unit="HWPUNIT"/>
+          <hc:next value="${p.next}" unit="HWPUNIT"/>
+        </hh:margin>
+        <hh:lineSpacing type="PERCENT" value="${p.line}" unit="HWPUNIT"/>
+        <hh:border borderFillIDRef="1" offsetLeft="0" offsetRight="0" offsetTop="0" offsetBottom="0" connect="0" ignoreMargin="0"/>
+      </hh:paraPr>`).join("");
+
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<hh:head xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" xmlns:hp10="http://www.hancom.co.kr/hwpml/2016/paragraph" xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section" xmlns:hc="http://www.hancom.co.kr/hwpml/2011/core" xmlns:hh="http://www.hancom.co.kr/hwpml/2011/head" version="1.4" secCnt="1">
+  <hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/>
+  <hh:refList>
+    <hh:fontfaces itemCnt="7">${fontFacesXml}
+    </hh:fontfaces>
+    <hh:borderFills itemCnt="3">
+      <hh:borderFill id="1" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0">
+        <hh:slash type="NONE" Crooked="0" isCounter="0"/>
+        <hh:backSlash type="NONE" Crooked="0" isCounter="0"/>
+        <hh:leftBorder type="NONE" width="0.1 mm" color="#000000"/>
+        <hh:rightBorder type="NONE" width="0.1 mm" color="#000000"/>
+        <hh:topBorder type="NONE" width="0.1 mm" color="#000000"/>
+        <hh:bottomBorder type="NONE" width="0.1 mm" color="#000000"/>
+        <hh:diagonal type="SOLID" width="0.1 mm" color="#000000"/>
+      </hh:borderFill>
+      <hh:borderFill id="2" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0">
+        <hh:slash type="NONE" Crooked="0" isCounter="0"/>
+        <hh:backSlash type="NONE" Crooked="0" isCounter="0"/>
+        <hh:leftBorder type="SOLID" width="0.12 mm" color="#333333"/>
+        <hh:rightBorder type="SOLID" width="0.12 mm" color="#333333"/>
+        <hh:topBorder type="SOLID" width="0.12 mm" color="#333333"/>
+        <hh:bottomBorder type="SOLID" width="0.12 mm" color="#333333"/>
+        <hh:diagonal type="SOLID" width="0.1 mm" color="#000000"/>
+      </hh:borderFill>
+      <hh:borderFill id="3" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0">
+        <hh:slash type="NONE" Crooked="0" isCounter="0"/>
+        <hh:backSlash type="NONE" Crooked="0" isCounter="0"/>
+        <hh:leftBorder type="SOLID" width="0.12 mm" color="#333333"/>
+        <hh:rightBorder type="SOLID" width="0.12 mm" color="#333333"/>
+        <hh:topBorder type="SOLID" width="0.12 mm" color="#333333"/>
+        <hh:bottomBorder type="SOLID" width="0.12 mm" color="#333333"/>
+        <hh:diagonal type="SOLID" width="0.1 mm" color="#000000"/>
+        <hc:fillBrush>
+          <hc:winBrush faceColor="#EEF3F8" hatchColor="#999999" alpha="0"/>
+        </hc:fillBrush>
+      </hh:borderFill>
+    </hh:borderFills>
+    <hh:charProperties itemCnt="${charPrDefs.length}">${charPrXml}
+    </hh:charProperties>
+    <hh:tabProperties itemCnt="1">
+      <hh:tabPr id="0" autoTabLeft="0" autoTabRight="0"/>
+    </hh:tabProperties>
+    <hh:numberings itemCnt="1">
+      <hh:numbering id="1" start="0">
+        <hh:paraHead start="1" level="1" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="DIGIT" charPrIDRef="4294967295" checkable="0">^1.</hh:paraHead>
+      </hh:numbering>
+    </hh:numberings>
+    <hh:paraProperties itemCnt="${paraPrDefs.length}">${paraPrXml}
+    </hh:paraProperties>
+    <hh:styles itemCnt="1">
+      <hh:style id="0" type="PARA" name="바탕글" engName="Normal" paraPrIDRef="0" charPrIDRef="0" nextStyleIDRef="0" langID="1042" lockForm="0"/>
+    </hh:styles>
+  </hh:refList>
+  <hh:compatibleDocument targetProgram="HWP201X">
+    <hh:layoutCompatibility/>
+  </hh:compatibleDocument>
+  <hh:docOption>
+    <hh:linkinfo path="" pageInherit="0" footnoteInherit="0"/>
+  </hh:docOption>
+  <hh:trackchageConfig flags="56"/>
+</hh:head>`;
+    }
+
+    function hwpxPara(text, paraPrId, charPrId, pId) {
+      const lines = String(text || "").split("\n");
+      return lines.map((line, idx) => `
+  <hp:p id="${pId + idx}" paraPrIDRef="${paraPrId}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+    <hp:run charPrIDRef="${charPrId}"><hp:t>${escapeXml(line)}</hp:t></hp:run>
+  </hp:p>`).join("");
+    }
+
+    function hwpxTable(rows, startId) {
+      const col1W = 11520; // ~40mm
+      const col2W = 31000; // ~110mm
+      const totalW = col1W + col2W; // 42520 (A4 본문폭)
+      const rowH = 2600;
+      const totalH = rows.length * rowH;
+
+      const trXml = rows.map(([label, val], rIdx) => {
+        const valLines = String(val || "-").split("\n");
+        const valParas = valLines.map((ln, lIdx) => `
+            <hp:p id="${startId + 100 + rIdx * 10 + lIdx}" paraPrIDRef="3" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+              <hp:run charPrIDRef="3"><hp:t>${escapeXml(ln)}</hp:t></hp:run>
+            </hp:p>`).join("");
+
+        return `
+      <hp:tr>
+        <hp:tc name="" header="1" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="3">
+          <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">
+            <hp:p id="${startId + 50 + rIdx}" paraPrIDRef="2" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+              <hp:run charPrIDRef="2"><hp:t>${escapeXml(label)}</hp:t></hp:run>
+            </hp:p>
+          </hp:subList>
+          <hp:cellAddr colAddr="0" rowAddr="${rIdx}"/>
+          <hp:cellSpan colSpan="1" rowSpan="1"/>
+          <hp:cellSz width="${col1W}" height="${rowH}"/>
+          <hp:cellMargin left="283" right="283" top="141" bottom="141"/>
+        </hp:tc>
+        <hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="2">
+          <hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">${valParas}
+          </hp:subList>
+          <hp:cellAddr colAddr="1" rowAddr="${rIdx}"/>
+          <hp:cellSpan colSpan="1" rowSpan="1"/>
+          <hp:cellSz width="${col2W}" height="${rowH}"/>
+          <hp:cellMargin left="400" right="283" top="141" bottom="141"/>
+        </hp:tc>
+      </hp:tr>`;
+      }).join("");
+
+      return `
+  <hp:p id="${startId}" paraPrIDRef="2" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+    <hp:run charPrIDRef="0">
+      <hp:tbl id="${100000 + startId}" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="1" rowCnt="${rows.length}" colCnt="2" cellSpacing="0" borderFillIDRef="2" noAdjust="0">
+        <hp:sz width="${totalW}" widthRelTo="ABSOLUTE" height="${totalH}" heightRelTo="ABSOLUTE" protect="0"/>
+        <hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="CENTER" vertOffset="0" horzOffset="0"/>
+        <hp:outMargin left="0" right="0" top="200" bottom="400"/>
+        <hp:inMargin left="283" right="283" top="141" bottom="141"/>${trXml}
+      </hp:tbl>
+      <hp:t/>
+    </hp:run>
+  </hp:p>`;
+    }
+
+    function buildHwpxSectionXml(model) {
+      let pid = 10;
+      const nextId = (step = 10) => { pid += step; return pid; };
+
+      // 첫 번째 문단: 페이지 설정(secPr) + 대제목
+      const firstPara = `
+  <hp:p id="1" paraPrIDRef="1" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">
+    <hp:run charPrIDRef="0">
+      <hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134" tabStop="8000" tabStopVal="4000" tabStopUnit="HWPUNIT" outlineShapeIDRef="1" memoShapeIDRef="0" textVerticalWidthHead="0" masterPageCnt="0">
+        <hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/>
+        <hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/>
+        <hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0" border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="0" hideFirstEmptyLine="0" showLineNumber="0"/>
+        <hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/>
+        <hp:pagePr landscape="WIDELY" width="59528" height="84188" gutterType="LEFT_ONLY">
+          <hp:margin header="4252" footer="4252" gutter="0" left="8504" right="8504" top="5668" bottom="4252"/>
+        </hp:pagePr>
+        <hp:footNotePr>
+          <hp:autoNumFormat type="DIGIT" userChar="" prefixChar="" suffixChar=")" supscript="0"/>
+          <hp:noteLine length="-1" type="SOLID" width="0.12 mm" color="#000000"/>
+          <hp:noteSpacing betweenNotes="283" belowLine="567" aboveLine="850"/>
+          <hp:numbering type="CONTINUOUS" newNum="1"/>
+          <hp:placement place="EACH_COLUMN" beneathText="0"/>
+        </hp:footNotePr>
+        <hp:endNotePr>
+          <hp:autoNumFormat type="DIGIT" userChar="" prefixChar="" suffixChar=")" supscript="0"/>
+          <hp:noteLine length="14692344" type="SOLID" width="0.12 mm" color="#000000"/>
+          <hp:noteSpacing betweenNotes="0" belowLine="567" aboveLine="850"/>
+          <hp:numbering type="CONTINUOUS" newNum="1"/>
+          <hp:placement place="END_OF_DOCUMENT" beneathText="0"/>
+        </hp:endNotePr>
+        <hp:pageBorderFill type="BOTH" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER">
+          <hp:offset left="1417" right="1417" top="1417" bottom="1417"/>
+        </hp:pageBorderFill>
+        <hp:pageBorderFill type="EVEN" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER">
+          <hp:offset left="1417" right="1417" top="1417" bottom="1417"/>
+        </hp:pageBorderFill>
+        <hp:pageBorderFill type="ODD" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER">
+          <hp:offset left="1417" right="1417" top="1417" bottom="1417"/>
+        </hp:pageBorderFill>
+      </hp:secPr>
+      <hp:ctrl>
+        <hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1" sameSz="1" sameGap="0"/>
+      </hp:ctrl>
+    </hp:run>
+    <hp:run charPrIDRef="1"><hp:t>${escapeXml(model.title)}</hp:t></hp:run>
+  </hp:p>`;
+
+      const bodyParts = [];
+      bodyParts.push(hwpxTable(model.rows, nextId(300)));
+      bodyParts.push(hwpxPara("", 0, 0, nextId()));
+      bodyParts.push(hwpxPara(model.lead, 0, 0, nextId()));
+
+      for (const clause of model.clauses) {
+        bodyParts.push(hwpxPara(clause, 0, 0, nextId()));
+      }
+
+      bodyParts.push(hwpxPara("", 2, 0, nextId()));
+      bodyParts.push(hwpxPara(model.date, 2, 4, nextId()));
+      bodyParts.push(hwpxPara("", 2, 0, nextId()));
+
+      if (model.signBlock.mode === "vendor") {
+        bodyParts.push(hwpxPara(`주      소 : ${model.signBlock.addr}`, 4, 0, nextId()));
+        bodyParts.push(hwpxPara(`사업자번호 : ${model.signBlock.bizNo}`, 4, 0, nextId()));
+        bodyParts.push(hwpxPara(`상      호 : ${model.signBlock.company}`, 4, 0, nextId()));
+        bodyParts.push(hwpxPara(`대  표  자 : ${model.signBlock.rep}          (인)`, 4, 4, nextId()));
+        bodyParts.push(hwpxPara(`연  락  처 : ${model.signBlock.phone}`, 4, 0, nextId()));
+      } else {
+        bodyParts.push(hwpxPara(`검사(검수)공무원 : ${model.signBlock.inspector}        (서명 또는 인)`, 4, 4, nextId()));
+        bodyParts.push(hwpxPara(`입 회 공 무 원   : ${model.signBlock.witness}        (서명 또는 인)`, 4, 4, nextId()));
+      }
+
+      bodyParts.push(hwpxPara("", 0, 0, nextId()));
+      bodyParts.push(hwpxPara(model.recipient, 5, 5, nextId()));
+
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<hs:sec xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph" xmlns:hp10="http://www.hancom.co.kr/hwpml/2016/paragraph" xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section" xmlns:hc="http://www.hancom.co.kr/hwpml/2011/core" xmlns:hh="http://www.hancom.co.kr/hwpml/2011/head">${firstPara}${bodyParts.join("")}
+</hs:sec>`;
+    }
+
+    function generateHwpxBytes(docKey) {
+      const model = buildDocumentModel(docKey);
+      // HWPX 패키지 규칙: mimetype이 반드시 첫 번째 엔트리 (무압축 STORE)
+      const entries = [
+        { name: "mimetype", data: "application/hwp+zip" },
+        { name: "version.xml", data: buildHwpxVersionXml() },
+        { name: "META-INF/container.xml", data: buildHwpxContainerXml() },
+        { name: "META-INF/manifest.xml", data: buildHwpxManifestXml() },
+        { name: "Contents/content.hpf", data: buildHwpxContentHpf(model.title) },
+        { name: "Contents/header.xml", data: buildHwpxHeaderXml() },
+        { name: "Contents/section0.xml", data: buildHwpxSectionXml(model) },
+        { name: "settings.xml", data: buildHwpxSettingsXml() }
+      ];
+      return {
+        bytes: buildZip(entries),
+        model
+      };
+    }
+
+    function sanitizeFilename(name) {
+      return String(name || "서류")
+        .replace(/[\\/:*?"<>|]/g, "_")
+        .replace(/\s+/g, "_")
+        .slice(0, 50);
+    }
+
+    function triggerDownload(bytes, filename, mimeType) {
+      const blob = new Blob([bytes], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function downloadSingleHwpx(docKey) {
+      readDocFieldsToState();
+      const { bytes, model } = generateHwpxBytes(docKey);
+      const titleTag = sanitizeFilename(state.doc.contractTitle || state.doc.orgName);
+      const filename = `${model.fileBase}_${titleTag}.hwpx`;
+      triggerDownload(bytes, filename, "application/hwp+zip");
+      showToast(`'${filename}' 다운로드가 시작되었습니다.`);
+    }
+
+    function downloadAllHwpxZip() {
+      readDocFieldsToState();
+      const keys = ["suui", "integrity", "start", "complete", "inspect"];
+      const titleTag = sanitizeFilename(state.doc.contractTitle || state.doc.orgName);
+      const zipEntries = keys.map(k => {
+        const { bytes, model } = generateHwpxBytes(k);
+        return {
+          name: `${model.fileBase}_${titleTag}.hwpx`,
+          data: bytes
+        };
+      });
+      const bundleBytes = buildZip(zipEntries);
+      const zipFilename = `계약서류_5종일괄_${titleTag}.zip`;
+      triggerDownload(bundleBytes, zipFilename, "application/zip");
+      showToast(`전체 5종 HWPX 일괄 패키지('${zipFilename}') 다운로드가 시작되었습니다.`);
+    }
+
+    /* =========================================================================
+       10. 초기화
+       ========================================================================= */
+    function init() {
+      syncAllInputsFromState();
+      renderChecklist();
+      renderDocCards();
+      renderPreview();
+    }
+
+    init();
+  </script>
+</body>
+</html>

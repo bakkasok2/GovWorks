@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>관내 학교 보고서 엑셀 자동 취합·오류 검증기 | 전북교육청 GovWorks</title>
+  <style>
+    :root {
+      --primary: #1a4f8b;
+      --primary-dark: #123b6b;
+      --primary-light: #eef5fc;
+      --accent: #0f766e;
+      --accent-light: #ecfdf5;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Malgun Gothic", "맑은 고딕", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #123b6b 0%, #1d5ca3 100%);
+      color: #fff;
+      padding: 20px 24px 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e0f2fe;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+    header p {
+      font-size: 13.5px;
+      color: #dbeafe;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-light {
+      background: #fff;
+      color: var(--primary-dark);
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+    .btn-light:hover { background: #f1f5f9; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover:not(:disabled) { background: #0d5e58; }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border-color: #cbd5e1;
+    }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: #94a3b8; }
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--danger-bg); }
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    /* Layout */
+    main {
+      max-width: 1280px;
+      margin: 22px auto 48px;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Quick Action Bar & Dropzone */
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+    .quick-bar-info {
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+    .quick-bar-info strong { color: #123b6b; }
+    .quick-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dropzone {
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .dropzone-icon {
+      font-size: 32px;
+      margin-bottom: 6px;
+    }
+    .dropzone h3 {
+      font-size: 15px;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .dropzone p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Uploaded files chips */
+    .file-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .file-chip.status-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+    .file-chip.status-error { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .file-chip.status-schema { background: var(--warn-bg); border-color: var(--warn-border); color: #92400e; }
+    .file-chip button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      color: inherit;
+      opacity: 0.7;
+      padding: 0 2px;
+      line-height: 1;
+    }
+    .file-chip button:hover { opacity: 1; }
+
+    /* Config Grid */
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .config-grid { grid-template-columns: 1fr; }
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .field-group label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .field-group label span.hint {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+    textarea, input[type="text"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+    textarea:focus, input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 79, 139, 0.12);
+    }
+    .rule-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .rule-row { grid-template-columns: 1fr; }
+    }
+
+    details.config-details > summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14.5px;
+      color: #0f172a;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    details.config-details > summary::-webkit-details-marker { display: none; }
+    details.config-details[open] > summary { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+
+    /* KPI Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .kpi-value { font-size: 22px; font-weight: 800; color: #0f172a; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); }
+    .kpi-card.kpi-ok { border-left: 4px solid var(--ok); }
+    .kpi-card.kpi-ok .kpi-value { color: var(--ok); }
+    .kpi-card.kpi-err { border-left: 4px solid var(--danger); }
+    .kpi-card.kpi-err .kpi-value { color: var(--danger); }
+    .kpi-card.kpi-warn { border-left: 4px solid var(--warn); }
+    .kpi-card.kpi-warn .kpi-value { color: #b45309; }
+    .kpi-card.kpi-primary { border-left: 4px solid var(--primary); }
+    .kpi-card.kpi-primary .kpi-value { color: var(--primary); }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--primary); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tab-btn.active .tab-count { background: var(--primary-light); color: var(--primary); }
+    .tab-count.count-danger { background: var(--danger-bg); color: var(--danger); }
+    .tab-count.count-warn { background: var(--warn-bg); color: #b45309; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Export bar */
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #fff;
+    }
+    th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    td {
+      padding: 8px 11px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+    tr.row-error td { background: #fef2f2; }
+    tr.row-error:hover td { background: #fee2e2; }
+    td.cell-error {
+      background: #fecaca !important;
+      color: #991b1b;
+      font-weight: 700;
+      outline: 1px solid #f87171;
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .center { text-align: center; }
+
+    /* Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .pill-err { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .pill-warn { background: var(--warn-bg); color: #92400e; border: 1px solid var(--warn-border); }
+    .pill-miss { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .pill-extra { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .toolbar select, .toolbar input[type="text"] {
+      width: auto;
+      min-width: 150px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+    }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Reminder box */
+    .reminder-box {
+      margin-top: 16px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .reminder-box h4 {
+      font-size: 13.5px;
+      color: #92400e;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .reminder-box pre {
+      background: #fff;
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+    .empty-state .icon { font-size: 36px; margin-bottom: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 9999;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 24px 0 36px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <span class="header-badge">전북특별자치도교육청 · 지역교육지원청 실무 특화</span>
+        <a class="btn btn-light" href="../">🏠 GovWorks 홈</a>
+      </div>
+      <h1>관내 학교 보고서 엑셀 자동 취합·오류 검증기</h1>
+      <p>관내 초·중·고에서 제출한 여러 엑셀(.xlsx) 및 CSV 보고서를 브라우저에서 즉시 취합하고, 미제출 학교·서식 변경·필수값 누락·숫자 오기·합계 불일치·중복 행을 자동 검출합니다.</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 파일 업로드 & 샘플 테스트 -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">📂 1단계 · 관내 학교 보고서 파일 업로드</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnAutoHeader" disabled title="첫 번째로 올라온 파일의 헤더를 기준 서식으로 적용합니다">🔧 첫 파일 헤더로 서식 맞추기</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="btnClearFiles" disabled>🗑️ 전체 파일 초기화</button>
+        </div>
+      </div>
+
+      <div class="quick-bar">
+        <div class="quick-bar-info">
+          <strong>바로 체험하기:</strong> 전주교육지원청 관내 7개교(정상 4교 · 오류 1교 · 서식변경 1교 · 미제출 1교) 「2026년 학교 안전점검 및 시설현황 보고서」 시나리오
+        </div>
+        <div class="quick-bar-actions">
+          <button type="button" class="btn btn-accent" id="btnSimulate">⚡ 샘플 6개교 데이터 바로 시뮬레이션</button>
+          <a class="btn btn-light" href="./samples/샘플_관내학교_보고서_모음.zip" download="샘플_관내학교_보고서_모음.zip">📥 테스트용 샘플 ZIP 다운로드</a>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="엑셀 또는 CSV 파일 업로드 영역">
+        <div class="dropzone-icon">📊</div>
+        <h3>여기로 여러 학교 엑셀(.xlsx) · CSV 파일을 드래그하거나 클릭하여 선택하세요</h3>
+        <p>한 번에 수십 개 학교 파일을 동시 업로드할 수 있습니다 · 순수 브라우저 로컬 파싱(외부 서버 전송 없음, 오프라인 동작)</p>
+        <input type="file" id="fileInput" multiple accept=".xlsx,.csv,.tsv" style="display:none;" />
+      </div>
+
+      <div class="file-list" id="fileList"></div>
+    </section>
+
+    <!-- 2. 기준 학교 명단 & 검증 규칙 설정 -->
+    <section class="card">
+      <details class="config-details" id="configDetails">
+        <summary>
+          <span>⚙️ 2단계 · 기준 관내 학교 명단 및 오류 검증 규칙 설정 <span style="font-weight:400; color:var(--muted); font-size:12.5px;">(클릭하여 편집 · 변경 시 자동 재검증)</span></span>
+          <span class="pill pill-extra" id="configSummaryBadge">기준 7개교 · 10개 열</span>
+        </summary>
+        <div class="config-grid">
+          <div>
+            <div class="field-group">
+              <label for="cfgSchools">
+                기준 관내 학교 명단
+                <span class="hint">줄바꿈 또는 쉼표(,) 구분</span>
+              </label>
+              <textarea id="cfgSchools" rows="6">전주중앙초
+전주효자초
+전주남중
+전주한옥고
+전주평화초
+전주완산중
+전주덕진초</textarea>
+            </div>
+            <div class="field-group">
+              <label for="cfgReportTitle">
+                보고서 제목 <span class="hint">독촉 문구 및 리포트에 표시</span>
+              </label>
+              <input type="text" id="cfgReportTitle" value="2026년 학교 안전점검 및 시설현황 보고서" />
+            </div>
+          </div>
+          <div>
+            <div class="field-group">
+              <label for="cfgHeaders">
+                기준 서식 헤더 열 목록
+                <span class="hint">순서대로 쉼표(,) 구분</span>
+              </label>
+              <input type="text" id="cfgHeaders" value="학교명, 학교급, 시설구분, 점검일자, 전체개소, 정상개소, 보수필요개소, 소요예산(천원), 담당자, 비고" />
+            </div>
+            <div class="rule-row">
+              <div class="field-group">
+                <label for="cfgRequired">필수 입력 열 <span class="hint">누락 검출</span></label>
+                <input type="text" id="cfgRequired" value="학교명, 학교급, 시설구분, 점검일자, 전체개소, 정상개소, 보수필요개소, 소요예산(천원), 담당자" />
+              </div>
+              <div class="field-group">
+                <label for="cfgNumeric">숫자 전용 열 <span class="hint">문자·음수 검출</span></label>
+                <input type="text" id="cfgNumeric" value="전체개소, 정상개소, 보수필요개소, 소요예산(천원)" />
+              </div>
+            </div>
+            <div class="rule-row">
+              <div class="field-group">
+                <label for="cfgSumRule">합계 검증 식 <span class="hint">예: 합계열 = 열A + 열B (비우면 미사용)</span></label>
+                <input type="text" id="cfgSumRule" value="전체개소 = 정상개소 + 보수필요개소" />
+              </div>
+              <div class="field-group">
+                <label for="cfgDupKeys">중복 행 판별 키 열 <span class="hint">쉼표 구분 (비우면 미사용)</span></label>
+                <input type="text" id="cfgDupKeys" value="학교명, 시설구분, 점검일자" />
+              </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+              <button type="button" class="btn btn-outline btn-sm" id="btnResetConfig">↺ 기본 설정 복원</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnApplyConfig">✅ 규칙 적용 및 재검증</button>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 3. 대시보드 KPI -->
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card kpi-primary">
+        <span class="kpi-label">제출 현황 (제출률)</span>
+        <span class="kpi-value" id="kpiRate">0 / 7교</span>
+        <span class="kpi-sub" id="kpiRateSub">0.0% 제출</span>
+      </div>
+      <div class="kpi-card kpi-ok">
+        <span class="kpi-label">정상 제출 학교</span>
+        <span class="kpi-value" id="kpiOk">0교</span>
+        <span class="kpi-sub">서식·데이터 이상 없음</span>
+      </div>
+      <div class="kpi-card kpi-err">
+        <span class="kpi-label">데이터 오류 학교</span>
+        <span class="kpi-value" id="kpiErrSchool">0교</span>
+        <span class="kpi-sub" id="kpiErrCount">셀/행 오류 0건</span>
+      </div>
+      <div class="kpi-card kpi-warn">
+        <span class="kpi-label">서식 불일치 파일</span>
+        <span class="kpi-value" id="kpiSchema">0건</span>
+        <span class="kpi-sub">헤더/열 변경 격리됨</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">미제출 학교</span>
+        <span class="kpi-value" id="kpiMissing" style="color:#475569;">7교</span>
+        <span class="kpi-sub">독촉 명단 자동 생성</span>
+      </div>
+      <div class="kpi-card kpi-primary">
+        <span class="kpi-label">통합 취합 행 수</span>
+        <span class="kpi-value" id="kpiRows">0행</span>
+        <span class="kpi-sub" id="kpiRowsSub">정상 0행 · 오류 0행</span>
+      </div>
+    </section>
+
+    <!-- 4. 결과 탭 & 내보내기 -->
+    <section class="card">
+      <div class="tabs-bar">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="tab-submit">
+            📋 제출 현황 · 미제출 독촉 <span class="tab-count" id="badgeMissing">7</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-errors">
+            🚨 오류·서식 검증 리포트 <span class="tab-count" id="badgeErrors">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-master">
+            📊 통합 취합 마스터 <span class="tab-count" id="badgeMaster">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-summary">
+            🏫 학교별 집계 요약 <span class="tab-count" id="badgeSummary">0</span>
+          </button>
+        </div>
+
+        <div class="export-bar">
+          <button type="button" class="btn btn-primary btn-sm" id="btnExportXls" disabled>📥 통합 취합본 엑셀(.xls)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnExportCsv" disabled>📄 CSV 다운로드</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCopyErrorReport" disabled>📋 오류 리포트 복사</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: 제출 현황 & 미제출 독촉 -->
+      <div class="tab-panel active" id="tab-submit">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="center" style="width:55px;">연번</th>
+                <th>기준 학교명</th>
+                <th class="center" style="width:120px;">제출 상태</th>
+                <th>제출 파일명</th>
+                <th class="num" style="width:90px;">데이터 행</th>
+                <th class="num" style="width:90px;">오류 건수</th>
+                <th>비고 / 검출 요약</th>
+              </tr>
+            </thead>
+            <tbody id="tbodySubmit"></tbody>
+          </table>
+        </div>
+
+        <div class="reminder-box" id="reminderBox" style="display:none;">
+          <h4>
+            <span>📢 미제출 학교 독촉 안내문 (공문·메신저 복사 가능)</span>
+            <button type="button" class="btn btn-primary btn-sm" id="btnCopyMissing">📋 미제출 독촉 명단 복사</button>
+          </h4>
+          <pre id="reminderText"></pre>
+        </div>
+      </div>
+
+      <!-- TAB 2: 오류·서식 검증 리포트 -->
+      <div class="tab-panel" id="tab-errors">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <select id="filterErrType">
+              <option value="ALL">전체 오류 유형</option>
+              <option value="서식불일치">서식 불일치</option>
+              <option value="필수값누락">필수값 누락</option>
+              <option value="숫자형식오류">숫자 형식 오류</option>
+              <option value="합계불일치">합계 불일치</option>
+              <option value="중복행">중복 행</option>
+            </select>
+            <select id="filterErrSchool">
+              <option value="ALL">전체 학교/파일</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCopyErrorReport2" disabled>📋 오류 리포트 복사</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="center" style="width:55px;">No</th>
+                <th style="width:120px;">학교명</th>
+                <th style="width:210px;">파일명</th>
+                <th class="center" style="width:80px;">행 번호</th>
+                <th style="width:120px;">오류 유형</th>
+                <th style="width:130px;">대상 열</th>
+                <th>상세 오류 내용</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyErrors"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: 통합 취합 마스터 -->
+      <div class="tab-panel" id="tab-master">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="text" id="filterMasterSearch" placeholder="학교명, 시설구분, 담당자 검색..." />
+            <label class="checkbox-label">
+              <input type="checkbox" id="chkExcludeErrorRows" />
+              오류 포함 행 제외하고 보기·내보내기
+            </label>
+          </div>
+          <span style="font-size:12.5px; color:var(--muted);" id="masterCountInfo">총 0행 표시</span>
+        </div>
+
+        <div class="table-wrap">
+          <table id="tableMaster">
+            <thead id="theadMaster"></thead>
+            <tbody id="tbodyMaster"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: 학교별 집계 요약 -->
+      <div class="tab-panel" id="tab-summary">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <span style="font-size:13px; color:var(--muted);">※ 서식이 일치하는 정상 제출·오류 포함 학교의 숫자 열을 학교별로 자동 합산합니다. (숫자가 아닌 오류 셀은 0으로 처리)</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="theadSummary"></thead>
+            <tbody id="tbodySummary"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    전북특별자치도교육청 GovWorks · 관내 학교 보고서 엑셀 자동 취합·오류 검증기 · 100% 브라우저 로컬 처리 (외부 서버 전송 없음)
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+       * 1. 기본 설정 및 샘플 시뮬레이션 데이터
+       * ===================================================================== */
+      const DEFAULT_CONFIG = {
+        reportTitle: "2026년 학교 안전점검 및 시설현황 보고서",
+        schools: [
+          "전주중앙초",
+          "전주효자초",
+          "전주남중",
+          "전주한옥고",
+          "전주평화초",
+          "전주완산중",
+          "전주덕진초"
+        ],
+        headers: [
+          "학교명", "학교급", "시설구분", "점검일자",
+          "전체개소", "정상개소", "보수필요개소", "소요예산(천원)", "담당자", "비고"
+        ],
+        requiredCols: [
+          "학교명", "학교급", "시설구분", "점검일자",
+          "전체개소", "정상개소", "보수필요개소", "소요예산(천원)", "담당자"
+        ],
+        numericCols: ["전체개소", "정상개소", "보수필요개소", "소요예산(천원)"],
+        sumRule: "전체개소 = 정상개소 + 보수필요개소",
+        dupKeys: ["학교명", "시설구분", "점검일자"]
+      };
+
+      const SAMPLE_FILES_DATA = [
+        {
+          fileName: "전주중앙초_보고서.xlsx",
+          headers: DEFAULT_CONFIG.headers.slice(),
+          rows: [
+            ["전주중앙초", "초등학교", "소방시설", "2026-03-09", 18, 17, 1, 1200, "김민수", "소화전 노즐 교체 예정"],
+            ["전주중앙초", "초등학교", "전기설비", "2026-03-09", 12, 12, 0, 0, "김민수", "이상 없음"],
+            ["전주중앙초", "초등학교", "급식실", "2026-03-10", 8, 7, 1, 3500, "이서연", "후드 배기덕트 정비 필요"],
+            ["전주중앙초", "초등학교", "통학로·담장", "2026-03-10", 6, 5, 1, 4800, "김민수", "후문 담장 균열 보수"]
+          ]
+        },
+        {
+          fileName: "전주효자초_보고서.xlsx",
+          headers: DEFAULT_CONFIG.headers.slice(),
+          rows: [
+            ["전주효자초", "초등학교", "소방시설", "2026-03-08", 22, 22, 0, 0, "박지훈", "정기점검 완료"],
+            ["전주효자초", "초등학교", "전기설비", "2026-03-08", 15, 14, 1, 2100, "박지훈", "본관 2층 분전반 교체"],
+            ["전주효자초", "초등학교", "승강기", "2026-03-09", 2, 2, 0, 0, "최유진", "승강기 안전검사 합격"],
+            ["전주효자초", "초등학교", "운동장·체육관", "2026-03-10", 10, 9, 1, 6500, "최유진", "체육관 바닥 탄성 보강"]
+          ]
+        },
+        {
+          fileName: "전주남중_보고서.xlsx",
+          headers: DEFAULT_CONFIG.headers.slice(),
+          rows: [
+            ["전주남중", "중학교", "소방시설", "2026-03-10", 24, 23, 1, 1800, "정우성", "감지기 3개소 교체"],
+            ["전주남중", "중학교", "전기설비", "2026-03-10", 16, 16, 0, 0, "정우성", "양호"],
+            ["전주남중", "중학교", "급식실", "2026-03-11", 9, 8, 1, 5200, "한지민", "트렌치 덮개 교체"],
+            ["전주남중", "중학교", "통학로·담장", "2026-03-11", 5, 5, 0, 0, "정우성", "CCTV 연계 점검 완료"]
+          ]
+        },
+        {
+          fileName: "전주한옥고_보고서.xlsx",
+          headers: DEFAULT_CONFIG.headers.slice(),
+          rows: [
+            ["전주한옥고", "고등학교", "소방시설", "2026-03-09", 30, 29, 1, 2400, "오태양", "스프링클러 헤드 점검"],
+            ["전주한옥고", "고등학교", "전기설비", "2026-03-09", 20, 19, 1, 4100, "오태양", "기숙사 누전차단기 교체"],
+            ["전주한옥고", "고등학교", "승강기", "2026-03-10", 3, 3, 0, 0, "강하늘", "이상 없음"],
+            ["전주한옥고", "고등학교", "운동장·체육관", "2026-03-11", 12, 10, 2, 9500, "강하늘", "농구대 및 조명 LED 교체"]
+          ]
+        },
+        {
+          fileName: "전주평화초_보고서(오류포함).xlsx",
+          headers: DEFAULT_CONFIG.headers.slice(),
+          rows: [
+            ["전주평화초", "초등학교", "소방시설", "2026-03-10", 16, 15, 1, 1500, "송지효", "소화기 충압 완료"],
+            ["전주평화초", "초등학교", "전기설비", "", 10, 10, 0, 0, "", "점검일자·담당자 미입력"],
+            ["전주평화초", "초등학교", "급식실", "2026-03-10", 8, 8, "해당없음", "없음", "송지효", "문자 입력 오류 사례"],
+            ["전주평화초", "초등학교", "운동장·체육관", "2026-03-11", 10, 6, 2, 4200, "송지효", "합계 불일치 오류 사례"],
+            ["전주평화초", "초등학교", "소방시설", "2026-03-10", 16, 15, 1, 1500, "송지효", "중복 제출 행"]
+          ]
+        },
+        {
+          fileName: "전주완산중_보고서(서식변경).xlsx",
+          headers: ["학교명", "학교급", "시설구분", "점검일자", "총개소수", "정상개소", "보수필요개소", "예산액(원)", "비고"],
+          rows: [
+            ["전주완산중", "중학교", "소방시설", "2026-03-10", 20, 19, 1, 1800000, "헤더명 임의 변경 및 담당자 열 삭제"],
+            ["전주완산중", "중학교", "전기설비", "2026-03-10", 14, 14, 0, 0, "양호"],
+            ["전주완산중", "중학교", "급식실", "2026-03-11", 7, 6, 1, 3200000, "배수구 보수"]
+          ]
+        }
+      ];
+
+      /* =====================================================================
+       * 2. 앱 상태
+       * ===================================================================== */
+      const state = {
+        uploadedFiles: [], // [{ id, fileName, headers: string[], rows: any[][] }]
+        analysis: null
+      };
+
+      /* =====================================================================
+       * 3. 순수 JS 내장 .xlsx (ZIP + OOXML) & .csv 파서 (외부 CDN 불필요)
+       * ===================================================================== */
+      async function inflateRawBytes(compressed) {
+        if (typeof DecompressionStream === "undefined") {
+          throw new Error("이 브라우저는 DecompressionStream을 지원하지 않습니다. 최신 Chrome/Edge/Firefox를 사용해 주세요.");
+        }
+        const ds = new DecompressionStream("deflate-raw");
+        const writer = ds.writable.getWriter();
+        writer.write(compressed);
+        writer.close();
+        const reader = ds.readable.getReader();
+        const chunks = [];
+        let totalLen = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          totalLen += value.length;
+        }
+        const out = new Uint8Array(totalLen);
+        let offset = 0;
+        for (const c of chunks) {
+          out.set(c, offset);
+          offset += c.length;
+        }
+        return out;
+      }
+
+      async function unzipEntries(arrayBuffer) {
+        const bytes = new Uint8Array(arrayBuffer);
+        const view = new DataView(arrayBuffer);
+        const len = bytes.length;
+
+        // End of Central Directory (EOCD) 탐색
+        let eocdOffset = -1;
+        const minOffset = Math.max(0, len - 65557);
+        for (let i = len - 22; i >= minOffset; i--) {
+          if (
+            bytes[i] === 0x50 &&
+            bytes[i + 1] === 0x4b &&
+            bytes[i + 2] === 0x05 &&
+            bytes[i + 3] === 0x06
+          ) {
+            eocdOffset = i;
+            break;
+          }
+        }
+        if (eocdOffset < 0) {
+          throw new Error("유효한 .xlsx(ZIP) 파일 형식이 아닙니다.");
+        }
+
+        const totalEntries = view.getUint16(eocdOffset + 10, true);
+        const cdOffset = view.getUint32(eocdOffset + 16, true);
+        const utf8Decoder = new TextDecoder("utf-8");
+        const entries = new Map();
+
+        let pos = cdOffset;
+        for (let i = 0; i < totalEntries; i++) {
+          if (view.getUint32(pos, true) !== 0x02014b50) {
+            throw new Error("ZIP 중앙 디렉토리 구조가 손상되었습니다.");
+          }
+          const method = view.getUint16(pos + 10, true);
+          const compSize = view.getUint32(pos + 20, true);
+          const nameLen = view.getUint16(pos + 28, true);
+          const extraLen = view.getUint16(pos + 30, true);
+          const commentLen = view.getUint16(pos + 32, true);
+          const localHeaderOffset = view.getUint32(pos + 42, true);
+
+          const nameBytes = bytes.subarray(pos + 46, pos + 46 + nameLen);
+          const entryName = utf8Decoder.decode(nameBytes).replace(/\\/g, "/");
+          pos += 46 + nameLen + extraLen + commentLen;
+
+          if (entryName.endsWith("/")) continue;
+
+          // Local File Header에서 실제 데이터 시작 위치 계산
+          const lhNameLen = view.getUint16(localHeaderOffset + 26, true);
+          const lhExtraLen = view.getUint16(localHeaderOffset + 28, true);
+          const dataStart = localHeaderOffset + 30 + lhNameLen + lhExtraLen;
+          const compData = bytes.subarray(dataStart, dataStart + compSize);
+
+          let rawData;
+          if (method === 0) {
+            rawData = compData;
+          } else if (method === 8) {
+            rawData = await inflateRawBytes(compData);
+          } else {
+            throw new Error("지원하지 않는 ZIP 압축 방식입니다 (method=" + method + ").");
+          }
+          entries.set(entryName, rawData);
+        }
+        return entries;
+      }
+
+      function colLettersToIndex(letters) {
+        let idx = 0;
+        for (let i = 0; i < letters.length; i++) {
+          idx = idx * 26 + (letters.charCodeAt(i) - 64);
+        }
+        return idx - 1;
+      }
+
+      function excelSerialToIsoDate(serial) {
+        // Excel 1900 date system (25569 = 1970-01-01)
+        const utcDays = Math.floor(serial - 25569);
+        const date = new Date(utcDays * 86400 * 1000);
+        if (isNaN(date.getTime())) return String(serial);
+        const y = date.getUTCFullYear();
+        const m = String(date.getUTCMonth() + 1).padStart(2, "0");
+        const d = String(date.getUTCDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      function parseDateStyleIndices(stylesXmlText) {
+        const dateStyles = new Set();
+        if (!stylesXmlText) return dateStyles;
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(stylesXmlText, "application/xml");
+        const customDateFmts = new Set();
+
+        const numFmts = doc.getElementsByTagName("numFmt");
+        for (let i = 0; i < numFmts.length; i++) {
+          const id = Number(numFmts[i].getAttribute("numFmtId"));
+          const code = (numFmts[i].getAttribute("formatCode") || "").toLowerCase();
+          if (/[ymd]/.test(code) && !/\[h\]|\[m\]|\[s\]/.test(code)) {
+            customDateFmts.add(id);
+          }
+        }
+
+        const cellXfs = doc.getElementsByTagName("cellXfs")[0];
+        if (cellXfs) {
+          const xfs = cellXfs.getElementsByTagName("xf");
+          for (let i = 0; i < xfs.length; i++) {
+            const numFmtId = Number(xfs[i].getAttribute("numFmtId"));
+            if ((numFmtId >= 14 && numFmtId <= 22) || customDateFmts.has(numFmtId)) {
+              dateStyles.add(i);
+            }
+          }
+        }
+        return dateStyles;
+      }
+
+      async function parseXlsxFile(arrayBuffer) {
+        const entries = await unzipEntries(arrayBuffer);
+        const utf8 = new TextDecoder("utf-8");
+        const parser = new DOMParser();
+
+        // 1. Shared Strings 파싱
+        const sharedStrings = [];
+        if (entries.has("xl/sharedStrings.xml")) {
+          const ssText = utf8.decode(entries.get("xl/sharedStrings.xml"));
+          const ssDoc = parser.parseFromString(ssText, "application/xml");
+          const siNodes = ssDoc.getElementsByTagName("si");
+          for (let i = 0; i < siNodes.length; i++) {
+            const tNodes = siNodes[i].getElementsByTagName("t");
+            let text = "";
+            for (let j = 0; j < tNodes.length; j++) {
+              text += tNodes[j].textContent || "";
+            }
+            sharedStrings.push(text);
+          }
+        }
+
+        // 2. Styles (날짜 셀 판별용)
+        let dateStyleIndices = new Set();
+        if (entries.has("xl/styles.xml")) {
+          dateStyleIndices = parseDateStyleIndices(utf8.decode(entries.get("xl/styles.xml")));
+        }
+
+        // 3. 첫 번째 시트 경로 찾기
+        let sheetPath = "xl/worksheets/sheet1.xml";
+        if (entries.has("xl/workbook.xml") && entries.has("xl/_rels/workbook.xml.rels")) {
+          const wbDoc = parser.parseFromString(utf8.decode(entries.get("xl/workbook.xml")), "application/xml");
+          const relDoc = parser.parseFromString(utf8.decode(entries.get("xl/_rels/workbook.xml.rels")), "application/xml");
+          const firstSheet = wbDoc.getElementsByTagName("sheet")[0];
+          if (firstSheet) {
+            const rId = firstSheet.getAttribute("r:id") || firstSheet.getAttribute("id");
+            const rels = relDoc.getElementsByTagName("Relationship");
+            for (let i = 0; i < rels.length; i++) {
+              if (rels[i].getAttribute("Id") === rId) {
+                let target = rels[i].getAttribute("Target") || "";
+                target = target.replace(/^\/+/, "");
+                if (!target.startsWith("xl/")) target = "xl/" + target;
+                if (entries.has(target)) {
+                  sheetPath = target;
+                }
+                break;
+              }
+            }
+          }
+        }
+
+        if (!entries.has(sheetPath)) {
+          // 폴백: worksheets/ 아래 첫 xml
+          for (const k of entries.keys()) {
+            if (k.startsWith("xl/worksheets/") && k.endsWith(".xml")) {
+              sheetPath = k;
+              break;
+            }
+          }
+        }
+        if (!entries.has(sheetPath)) {
+          throw new Error("워크시트 XML을 찾을 수 없습니다.");
+        }
+
+        const sheetDoc = parser.parseFromString(utf8.decode(entries.get(sheetPath)), "application/xml");
+        const rowNodes = sheetDoc.getElementsByTagName("row");
+        const matrix = [];
+        let maxCols = 0;
+
+        for (let r = 0; r < rowNodes.length; r++) {
+          const rowArr = [];
+          const cNodes = rowNodes[r].getElementsByTagName("c");
+          let autoColIdx = 0;
+
+          for (let c = 0; c < cNodes.length; c++) {
+            const cell = cNodes[c];
+            const ref = cell.getAttribute("r") || "";
+            const match = ref.match(/^([A-Z]+)\d+$/i);
+            const colIdx = match ? colLettersToIndex(match[1].toUpperCase()) : autoColIdx;
+            autoColIdx = colIdx + 1;
+
+            const type = cell.getAttribute("t") || "";
+            const styleIdx = cell.getAttribute("s");
+            let val = "";
+
+            if (type === "s") {
+              const vNode = cell.getElementsByTagName("v")[0];
+              const idx = vNode ? parseInt(vNode.textContent, 10) : -1;
+              val = idx >= 0 && idx < sharedStrings.length ? sharedStrings[idx] : "";
+            } else if (type === "inlineStr") {
+              const tNodes = cell.getElementsByTagName("t");
+              let tText = "";
+              for (let k = 0; k < tNodes.length; k++) {
+                tText += tNodes[k].textContent || "";
+              }
+              val = tText;
+            } else if (type === "b") {
+              const vNode = cell.getElementsByTagName("v")[0];
+              val = vNode && vNode.textContent === "1" ? "TRUE" : "FALSE";
+            } else if (type === "str" || type === "e") {
+              const vNode = cell.getElementsByTagName("v")[0];
+              val = vNode ? vNode.textContent : "";
+            } else {
+              const vNode = cell.getElementsByTagName("v")[0];
+              if (vNode && vNode.textContent !== "") {
+                const rawNum = Number(vNode.textContent);
+                if (!isNaN(rawNum) && styleIdx !== null && dateStyleIndices.has(Number(styleIdx)) && rawNum > 20000 && rawNum < 90000) {
+                  val = excelSerialToIsoDate(rawNum);
+                } else {
+                  val = isNaN(rawNum) ? vNode.textContent : rawNum;
+                }
+              }
+            }
+
+            rowArr[colIdx] = val;
+            if (colIdx + 1 > maxCols) maxCols = colIdx + 1;
+          }
+
+          // 완전히 빈 행 제외
+          const hasContent = rowArr.some((v) => v !== undefined && v !== null && String(v).trim() !== "");
+          if (hasContent) {
+            matrix.push(rowArr);
+          }
+        }
+
+        if (matrix.length === 0) {
+          return { headers: [], rows: [] };
+        }
+
+        const headers = [];
+        for (let i = 0; i < maxCols; i++) {
+          headers.push(String(matrix[0][i] === undefined ? "" : matrix[0][i]).trim());
+        }
+        // 뒤쪽 빈 헤더 제거
+        while (headers.length > 0 && headers[headers.length - 1] === "") {
+          headers.pop();
+        }
+        const colCount = headers.length;
+        const rows = matrix.slice(1).map((r) => {
+          const normalized = [];
+          for (let i = 0; i < colCount; i++) {
+            normalized.push(r[i] === undefined ? "" : r[i]);
+          }
+          return normalized;
+        });
+        return { headers, rows };
+      }
+
+      function parseCsvText(text, delimiter) {
+        const clean = text.replace(/^\uFEFF/, "");
+        const rows = [];
+        let row = [];
+        let field = "";
+        let inQuotes = false;
+
+        for (let i = 0; i < clean.length; i++) {
+          const ch = clean[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (clean[i + 1] === '"') {
+                field += '"';
+                i++;
+              } else {
+                inQuotes = false;
+              }
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === delimiter) {
+              row.push(field.trim());
+              field = "";
+            } else if (ch === "\r" || ch === "\n") {
+              if (ch === "\r" && clean[i + 1] === "\n") i++;
+              row.push(field.trim());
+              if (row.some((v) => v !== "")) rows.push(row);
+              row = [];
+              field = "";
+            } else {
+              field += ch;
+            }
+          }
+        }
+        row.push(field.trim());
+        if (row.some((v) => v !== "")) rows.push(row);
+
+        if (rows.length === 0) return { headers: [], rows: [] };
+        const headers = rows[0];
+        const body = rows.slice(1).map((r) => {
+          const out = [];
+          for (let i = 0; i < headers.length; i++) {
+            out.push(r[i] === undefined ? "" : r[i]);
+          }
+          return out;
+        });
+        return { headers, rows: body };
+      }
+
+      async function parseUploadedFile(file) {
+        const lower = file.name.toLowerCase();
+        const buf = await file.arrayBuffer();
+
+        if (lower.endsWith(".xlsx")) {
+          return await parseXlsxFile(buf);
+        }
+        if (lower.endsWith(".csv") || lower.endsWith(".tsv")) {
+          let text = new TextDecoder("utf-8").decode(buf);
+          if (text.includes("\uFFFD")) {
+            try {
+              text = new TextDecoder("euc-kr").decode(buf);
+            } catch (_) {
+              // fallback keep utf-8
+            }
+          }
+          const delim = lower.endsWith(".tsv") ? "\t" : ",";
+          return parseCsvText(text, delim);
+        }
+        throw new Error("지원하지 않는 확장자입니다 (.xlsx, .csv, .tsv만 가능).");
+      }
+
+      /* =====================================================================
+       * 4. 설정 읽기 및 유틸리티
+       * ===================================================================== */
+      function splitList(str) {
+        return str
+          .split(/[\n,]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+
+      function getConfig() {
+        const schools = splitList(document.getElementById("cfgSchools").value);
+        const headers = splitList(document.getElementById("cfgHeaders").value);
+        const requiredCols = splitList(document.getElementById("cfgRequired").value);
+        const numericCols = splitList(document.getElementById("cfgNumeric").value);
+        const sumRuleRaw = document.getElementById("cfgSumRule").value.trim();
+        const dupKeys = splitList(document.getElementById("cfgDupKeys").value);
+        const reportTitle = document.getElementById("cfgReportTitle").value.trim() || DEFAULT_CONFIG.reportTitle;
+
+        let sumRule = null;
+        if (sumRuleRaw && sumRuleRaw.includes("=")) {
+          const parts = sumRuleRaw.split("=");
+          const target = parts[0].trim();
+          const terms = parts[1].split("+").map((t) => t.trim()).filter(Boolean);
+          if (target && terms.length > 0) {
+            sumRule = { target, terms };
+          }
+        }
+
+        return { reportTitle, schools, headers, requiredCols, numericCols, sumRule, dupKeys };
+      }
+
+      function normalizeSchoolName(name) {
+        return String(name || "")
+          .replace(/초등학교$/g, "초")
+          .replace(/중학교$/g, "중")
+          .replace(/고등학교$/g, "고")
+          .replace(/\s+/g, "")
+          .trim();
+      }
+
+      function inferSchoolName(fileObj, configSchools) {
+        const baseFileName = fileObj.fileName.replace(/\.[^.]+$/, "");
+        // 1. 파일명에서 기준 학교명 매칭
+        for (const s of configSchools) {
+          if (baseFileName.includes(s) || normalizeSchoolName(baseFileName).includes(normalizeSchoolName(s))) {
+            return s;
+          }
+        }
+        // 2. 데이터 내 '학교명' 열 첫 값에서 매칭
+        const schoolColIdx = fileObj.headers.findIndex((h) => h.includes("학교명") || h === "학교");
+        if (schoolColIdx >= 0 && fileObj.rows.length > 0) {
+          const firstVal = String(fileObj.rows[0][schoolColIdx] || "").trim();
+          if (firstVal) {
+            for (const s of configSchools) {
+              if (normalizeSchoolName(firstVal) === normalizeSchoolName(s)) {
+                return s;
+              }
+            }
+            return firstVal;
+          }
+        }
+        // 3. 파일명 앞부분 반환
+        return baseFileName.split(/[_\-\s(]/)[0] || baseFileName;
+      }
+
+      function parseStrictNumber(val) {
+        if (typeof val === "number") {
+          return isNaN(val) ? { ok: false, num: NaN } : { ok: true, num: val };
+        }
+        const s = String(val === null || val === undefined ? "" : val).trim();
+        if (s === "") return { ok: false, empty: true, num: NaN };
+        const cleaned = s.replace(/,/g, "");
+        if (!/^-?\d+(\.\d+)?$/.test(cleaned)) {
+          return { ok: false, num: NaN };
+        }
+        return { ok: true, num: Number(cleaned) };
+      }
+
+      function escapeHtml(str) {
+        return String(str === null || str === undefined ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatNumber(n) {
+        if (typeof n !== "number" || isNaN(n)) return "0";
+        return n.toLocaleString("ko-KR");
+      }
+
+      /* =====================================================================
+       * 5. 핵심 검증 & 취합 엔진
+       * ===================================================================== */
+      function analyzeAll() {
+        const cfg = getConfig();
+        document.getElementById("configSummaryBadge").textContent =
+          "기준 " + cfg.schools.length + "개교 · " + cfg.headers.length + "개 열";
+
+        const errors = []; // { schoolName, fileName, rowNum, type, colName, message }
+        const masterRows = []; // { schoolName, fileName, rowNum, values: any[], hasError: boolean, errorCols: Set<string> }
+        const fileStatuses = new Map(); // fileId -> { schoolName, status: 'ok'|'error'|'schema', errorCount, rowCount, summary }
+        const schoolMatchMap = new Map(); // schoolName -> fileStatus[]
+
+        const dupTracker = new Map(); // key -> { fileName, rowNum }
+
+        for (const fileObj of state.uploadedFiles) {
+          const schoolName = inferSchoolName(fileObj, cfg.schools);
+          const expected = cfg.headers;
+          const actual = fileObj.headers;
+
+          // ② 서식(헤더/열 수) 불일치 검사
+          const missingHeaders = expected.filter((h) => !actual.includes(h));
+          const extraHeaders = actual.filter((h) => !expected.includes(h));
+          const orderMismatch =
+            missingHeaders.length === 0 &&
+            extraHeaders.length === 0 &&
+            (expected.length !== actual.length || expected.some((h, i) => actual[i] !== h));
+
+          if (missingHeaders.length > 0 || extraHeaders.length > 0 || orderMismatch) {
+            const parts = [];
+            if (actual.length !== expected.length) {
+              parts.push("열 수 불일치(기준 " + expected.length + "열 / 제출 " + actual.length + "열)");
+            }
+            if (missingHeaders.length > 0) {
+              parts.push("누락 열: [" + missingHeaders.join(", ") + "]");
+            }
+            if (extraHeaders.length > 0) {
+              parts.push("변경·추가 열: [" + extraHeaders.join(", ") + "]");
+            }
+            if (orderMismatch) {
+              parts.push("열 순서가 기준 서식과 다름");
+            }
+            const msg = parts.join(" · ");
+            errors.push({
+              schoolName,
+              fileName: fileObj.fileName,
+              rowNum: 1,
+              type: "서식불일치",
+              colName: "헤더 전체",
+              message: msg
+            });
+            const fStat = {
+              fileId: fileObj.id,
+              fileName: fileObj.fileName,
+              schoolName,
+              status: "schema",
+              errorCount: 1,
+              rowCount: fileObj.rows.length,
+              summary: "서식 불일치(취합 격리) — " + msg
+            };
+            fileStatuses.set(fileObj.id, fStat);
+            if (!schoolMatchMap.has(schoolName)) schoolMatchMap.set(schoolName, []);
+            schoolMatchMap.get(schoolName).push(fStat);
+            continue;
+          }
+
+          // ③ 셀/행 단위 검증
+          let fileErrCount = 0;
+          const colIdxMap = new Map();
+          expected.forEach((h, idx) => colIdxMap.set(h, idx));
+
+          fileObj.rows.forEach((rowArr, rIdx) => {
+            const excelRowNum = rIdx + 2; // 1행은 헤더
+            const errorCols = new Set();
+            let rowHasErr = false;
+
+            // (a) 필수값 누락 검사
+            for (const reqCol of cfg.requiredCols) {
+              if (!colIdxMap.has(reqCol)) continue;
+              const val = rowArr[colIdxMap.get(reqCol)];
+              if (val === null || val === undefined || String(val).trim() === "") {
+                rowHasErr = true;
+                fileErrCount++;
+                errorCols.add(reqCol);
+                errors.push({
+                  schoolName,
+                  fileName: fileObj.fileName,
+                  rowNum: excelRowNum,
+                  type: "필수값누락",
+                  colName: reqCol,
+                  message: "[" + reqCol + "] 필수 항목이 비어 있습니다."
+                });
+              }
+            }
+
+            // (b) 숫자 열 문자·음수 검사
+            const parsedNums = new Map();
+            for (const numCol of cfg.numericCols) {
+              if (!colIdxMap.has(numCol)) continue;
+              const rawVal = rowArr[colIdxMap.get(numCol)];
+              const res = parseStrictNumber(rawVal);
+              if (res.empty) {
+                // 이미 필수값 누락에서 잡혔을 수 있음; 필수 열이 아니면 통과
+                continue;
+              }
+              if (!res.ok) {
+                rowHasErr = true;
+                fileErrCount++;
+                errorCols.add(numCol);
+                errors.push({
+                  schoolName,
+                  fileName: fileObj.fileName,
+                  rowNum: excelRowNum,
+                  type: "숫자형식오류",
+                  colName: numCol,
+                  message: "숫자 전용 열에 문자 또는 잘못된 형식 입력 (입력값: \"" + rawVal + "\")"
+                });
+              } else if (res.num < 0) {
+                rowHasErr = true;
+                fileErrCount++;
+                errorCols.add(numCol);
+                errors.push({
+                  schoolName,
+                  fileName: fileObj.fileName,
+                  rowNum: excelRowNum,
+                  type: "숫자형식오류",
+                  colName: numCol,
+                  message: "음수 값이 입력되었습니다 (입력값: " + res.num + ")"
+                });
+              } else {
+                parsedNums.set(numCol, res.num);
+              }
+            }
+
+            // (c) 합계 불일치 검사
+            if (cfg.sumRule && colIdxMap.has(cfg.sumRule.target)) {
+              const allTermsValid =
+                parsedNums.has(cfg.sumRule.target) &&
+                cfg.sumRule.terms.every((t) => parsedNums.has(t));
+              if (allTermsValid) {
+                const targetVal = parsedNums.get(cfg.sumRule.target);
+                const sumVal = cfg.sumRule.terms.reduce((acc, t) => acc + parsedNums.get(t), 0);
+                if (Math.abs(targetVal - sumVal) > 1e-6) {
+                  rowHasErr = true;
+                  fileErrCount++;
+                  errorCols.add(cfg.sumRule.target);
+                  const exprDetail = cfg.sumRule.terms
+                    .map((t) => t + "(" + parsedNums.get(t) + ")")
+                    .join(" + ");
+                  errors.push({
+                    schoolName,
+                    fileName: fileObj.fileName,
+                    rowNum: excelRowNum,
+                    type: "합계불일치",
+                    colName: cfg.sumRule.target,
+                    message:
+                      cfg.sumRule.target + "(" + targetVal + ") ≠ " + exprDetail + " = " + sumVal
+                  });
+                }
+              }
+            }
+
+            // (d) 중복 행 검사
+            if (cfg.dupKeys.length > 0 && cfg.dupKeys.every((k) => colIdxMap.has(k))) {
+              const keyParts = cfg.dupKeys.map((k) => String(rowArr[colIdxMap.get(k)] || "").trim());
+              if (keyParts.every((p) => p !== "")) {
+                const dupKey = keyParts.join("||");
+                if (dupTracker.has(dupKey)) {
+                  const prev = dupTracker.get(dupKey);
+                  rowHasErr = true;
+                  fileErrCount++;
+                  cfg.dupKeys.forEach((k) => errorCols.add(k));
+                  errors.push({
+                    schoolName,
+                    fileName: fileObj.fileName,
+                    rowNum: excelRowNum,
+                    type: "중복행",
+                    colName: cfg.dupKeys.join("+"),
+                    message:
+                      "중복 데이터 검출 (" +
+                      (prev.fileName === fileObj.fileName ? prev.rowNum + "행" : prev.fileName + " " + prev.rowNum + "행") +
+                      "과 키 일치: " + keyParts.join(" / ") + ")"
+                  });
+                } else {
+                  dupTracker.set(dupKey, { fileName: fileObj.fileName, rowNum: excelRowNum });
+                }
+              }
+            }
+
+            masterRows.push({
+              schoolName,
+              fileName: fileObj.fileName,
+              rowNum: excelRowNum,
+              values: rowArr,
+              hasError: rowHasErr,
+              errorCols
+            });
+          });
+
+          const fStat = {
+            fileId: fileObj.id,
+            fileName: fileObj.fileName,
+            schoolName,
+            status: fileErrCount > 0 ? "error" : "ok",
+            errorCount: fileErrCount,
+            rowCount: fileObj.rows.length,
+            summary: fileErrCount > 0 ? "셀/행 오류 " + fileErrCount + "건 검출" : "서식·데이터 정상"
+          };
+          fileStatuses.set(fileObj.id, fStat);
+          if (!schoolMatchMap.has(schoolName)) schoolMatchMap.set(schoolName, []);
+          schoolMatchMap.get(schoolName).push(fStat);
+        }
+
+        // ① 기준 학교 명단 대비 제출/미제출 판별
+        const submissionList = [];
+        const missingSchools = [];
+        const matchedSchoolSet = new Set();
+
+        cfg.schools.forEach((s) => {
+          const list = schoolMatchMap.get(s) || [];
+          if (list.length === 0) {
+            missingSchools.push(s);
+            submissionList.push({
+              schoolName: s,
+              isExtra: false,
+              status: "missing",
+              fileName: "-",
+              rowCount: 0,
+              errorCount: 0,
+              summary: "미제출 — 제출 독촉 필요"
+            });
+          } else {
+            matchedSchoolSet.add(s);
+            list.forEach((item) => {
+              submissionList.push({
+                schoolName: s,
+                isExtra: false,
+                status: item.status,
+                fileName: item.fileName,
+                rowCount: item.rowCount,
+                errorCount: item.errorCount,
+                summary: item.summary
+              });
+            });
+          }
+        });
+
+        // 기준 명단에 없지만 업로드된 추가 학교
+        for (const [sName, list] of schoolMatchMap.entries()) {
+          if (!matchedSchoolSet.has(sName)) {
+            list.forEach((item) => {
+              submissionList.push({
+                schoolName: sName,
+                isExtra: true,
+                status: item.status,
+                fileName: item.fileName,
+                rowCount: item.rowCount,
+                errorCount: item.errorCount,
+                summary: "(기준 명단 외 추가 제출) " + item.summary
+              });
+            });
+          }
+        }
+
+        // 학교별 집계 요약
+        const summaryMap = new Map();
+        const colIdxMap = new Map();
+        cfg.headers.forEach((h, i) => colIdxMap.set(h, i));
+
+        for (const r of masterRows) {
+          if (!summaryMap.has(r.schoolName)) {
+            const nums = {};
+            cfg.numericCols.forEach((nc) => { nums[nc] = 0; });
+            summaryMap.set(r.schoolName, {
+              schoolName: r.schoolName,
+              rowCount: 0,
+              errorRowCount: 0,
+              nums
+            });
+          }
+          const rec = summaryMap.get(r.schoolName);
+          rec.rowCount++;
+          if (r.hasError) rec.errorRowCount++;
+          for (const nc of cfg.numericCols) {
+            if (!colIdxMap.has(nc)) continue;
+            const parsed = parseStrictNumber(r.values[colIdxMap.get(nc)]);
+            if (parsed.ok && parsed.num >= 0) {
+              rec.nums[nc] += parsed.num;
+            }
+          }
+        }
+
+        state.analysis = {
+          config: cfg,
+          errors,
+          masterRows,
+          fileStatuses,
+          submissionList,
+          missingSchools,
+          summaryRows: Array.from(summaryMap.values())
+        };
+
+        renderAll();
+      }
+
+      /* =====================================================================
+       * 6. UI 렌더링
+       * ===================================================================== */
+      function renderAll() {
+        const a = state.analysis;
+        if (!a) return;
+
+        renderFileChips(a);
+        renderKpis(a);
+        renderSubmitTab(a);
+        renderErrorsTab(a);
+        renderMasterTab(a);
+        renderSummaryTab(a);
+
+        const hasFiles = state.uploadedFiles.length > 0;
+        const hasMaster = a.masterRows.length > 0;
+        const hasErrors = a.errors.length > 0;
+        document.getElementById("btnClearFiles").disabled = !hasFiles;
+        document.getElementById("btnAutoHeader").disabled = !hasFiles;
+        document.getElementById("btnExportXls").disabled = !hasMaster;
+        document.getElementById("btnExportCsv").disabled = !hasMaster;
+        document.getElementById("btnCopyErrorReport").disabled = !hasErrors;
+        document.getElementById("btnCopyErrorReport2").disabled = !hasErrors;
+      }
+
+      function renderFileChips(a) {
+        const container = document.getElementById("fileList");
+        if (state.uploadedFiles.length === 0) {
+          container.innerHTML = "";
+          return;
+        }
+        container.innerHTML = state.uploadedFiles
+          .map((f) => {
+            const st = a.fileStatuses.get(f.id);
+            const cls = st ? "status-" + st.status : "";
+            const icon = st && st.status === "ok" ? "✅" : st && st.status === "schema" ? "⚠️" : "❌";
+            const info = st ? " (" + st.schoolName + " · " + st.rowCount + "행)" : "";
+            return (
+              '<span class="file-chip ' + cls + '">' +
+              icon + " " + escapeHtml(f.fileName) +
+              '<span style="font-weight:400; opacity:0.85;">' + escapeHtml(info) + "</span>" +
+              '<button type="button" data-remove-id="' + f.id + '" title="파일 제거">×</button>' +
+              "</span>"
+            );
+          })
+          .join("");
+      }
+
+      function renderKpis(a) {
+        const totalTarget = a.config.schools.length;
+        const submittedTarget = totalTarget - a.missingSchools.length;
+        const rate = totalTarget > 0 ? ((submittedTarget / totalTarget) * 100).toFixed(1) : "0.0";
+
+        let okSchools = 0;
+        let errSchools = 0;
+        let schemaCount = 0;
+        for (const st of a.fileStatuses.values()) {
+          if (st.status === "ok") okSchools++;
+          else if (st.status === "error") errSchools++;
+          else if (st.status === "schema") schemaCount++;
+        }
+
+        const errRows = a.masterRows.filter((r) => r.hasError).length;
+        const okRows = a.masterRows.length - errRows;
+
+        document.getElementById("kpiRate").textContent = submittedTarget + " / " + totalTarget + "교";
+        document.getElementById("kpiRateSub").textContent = rate + "% 제출 완료";
+        document.getElementById("kpiOk").textContent = okSchools + "교";
+        document.getElementById("kpiErrSchool").textContent = errSchools + "교";
+        document.getElementById("kpiErrCount").textContent = "셀/행 오류 " + a.errors.filter((e) => e.type !== "서식불일치").length + "건";
+        document.getElementById("kpiSchema").textContent = schemaCount + "건";
+        document.getElementById("kpiMissing").textContent = a.missingSchools.length + "교";
+        document.getElementById("kpiRows").textContent = a.masterRows.length + "행";
+        document.getElementById("kpiRowsSub").textContent = "정상 " + okRows + "행 · 오류 " + errRows + "행";
+
+        // 탭 뱃지 업데이트
+        const bMissing = document.getElementById("badgeMissing");
+        bMissing.textContent = a.missingSchools.length > 0 ? "미제출 " + a.missingSchools.length : "완료";
+        bMissing.className = "tab-count" + (a.missingSchools.length > 0 ? " count-warn" : "");
+
+        const bErrors = document.getElementById("badgeErrors");
+        bErrors.textContent = a.errors.length;
+        bErrors.className = "tab-count" + (a.errors.length > 0 ? " count-danger" : "");
+
+        document.getElementById("badgeMaster").textContent = a.masterRows.length;
+        document.getElementById("badgeSummary").textContent = a.summaryRows.length;
+      }
+
+      function renderSubmitTab(a) {
+        const tbody = document.getElementById("tbodySubmit");
+        if (a.submissionList.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state">기준 학교 명단을 입력하거나 파일을 업로드해 주세요.</div></td></tr>';
+        } else {
+          tbody.innerHTML = a.submissionList
+            .map((item, idx) => {
+              let pill = "";
+              if (item.status === "ok") pill = '<span class="pill pill-ok">✅ 정상 제출</span>';
+              else if (item.status === "error") pill = '<span class="pill pill-err">❌ 오류 포함</span>';
+              else if (item.status === "schema") pill = '<span class="pill pill-warn">⚠️ 서식 불일치</span>';
+              else pill = '<span class="pill pill-miss">⏳ 미제출</span>';
+
+              const extraTag = item.isExtra ? ' <span class="pill pill-extra">명단 외</span>' : "";
+              return (
+                '<tr class="' + (item.status === "error" ? "row-error" : "") + '">' +
+                '<td class="center">' + (idx + 1) + "</td>" +
+                "<td><strong>" + escapeHtml(item.schoolName) + "</strong>" + extraTag + "</td>" +
+                '<td class="center">' + pill + "</td>" +
+                "<td>" + escapeHtml(item.fileName) + "</td>" +
+                '<td class="num">' + (item.status === "missing" ? "-" : formatNumber(item.rowCount)) + "</td>" +
+                '<td class="num">' + (item.errorCount > 0 ? '<strong style="color:var(--danger);">' + item.errorCount + "건</strong>" : "0") + "</td>" +
+                "<td>" + escapeHtml(item.summary) + "</td>" +
+                "</tr>"
+              );
+            })
+            .join("");
+        }
+
+        // 미제출 독촉 안내문
+        const reminderBox = document.getElementById("reminderBox");
+        if (a.missingSchools.length > 0) {
+          const today = new Date();
+          const dateStr = today.getFullYear() + ". " + (today.getMonth() + 1) + ". " + today.getDate() + ".";
+          const text =
+            "[" + a.config.reportTitle + " 미제출 학교 제출 독촉]\n" +
+            "기준일자: " + dateStr + "\n" +
+            "미제출 학교 (" + a.missingSchools.length + "교): " + a.missingSchools.join(", ") + "\n" +
+            "※ 기한 내 미제출된 학교 담당자께서는 표준 서식(헤더 변경 금지)을 유지하여 회신해 주시기 바랍니다.";
+          document.getElementById("reminderText").textContent = text;
+          reminderBox.style.display = "block";
+        } else {
+          reminderBox.style.display = "none";
+        }
+      }
+
+      function renderErrorsTab(a) {
+        // 학교 필터 옵션 갱신
+        const schoolSelect = document.getElementById("filterErrSchool");
+        const prevVal = schoolSelect.value;
+        const uniqueSchools = Array.from(new Set(a.errors.map((e) => e.schoolName)));
+        schoolSelect.innerHTML =
+          '<option value="ALL">전체 학교/파일</option>' +
+          uniqueSchools.map((s) => '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + "</option>").join("");
+        if (uniqueSchools.includes(prevVal)) schoolSelect.value = prevVal;
+
+        const typeFilter = document.getElementById("filterErrType").value;
+        const schoolFilter = schoolSelect.value;
+
+        const filtered = a.errors.filter((e) => {
+          if (typeFilter !== "ALL" && e.type !== typeFilter) return false;
+          if (schoolFilter !== "ALL" && e.schoolName !== schoolFilter) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById("tbodyErrors");
+        if (filtered.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="7"><div class="empty-state"><div class="icon">✨</div>' +
+            (a.errors.length === 0
+              ? "검출된 서식·데이터 오류가 없습니다."
+              : "선택한 필터 조건에 해당하는 오류가 없습니다.") +
+            "</div></td></tr>";
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map((e, idx) => {
+            const pillCls = e.type === "서식불일치" ? "pill-warn" : "pill-err";
+            return (
+              "<tr>" +
+              '<td class="center">' + (idx + 1) + "</td>" +
+              "<td><strong>" + escapeHtml(e.schoolName) + "</strong></td>" +
+              '<td style="color:var(--muted); font-size:12px;">' + escapeHtml(e.fileName) + "</td>" +
+              '<td class="center"><strong>' + e.rowNum + "행</strong></td>" +
+              '<td><span class="pill ' + pillCls + '">' + escapeHtml(e.type) + "</span></td>" +
+              "<td><code>" + escapeHtml(e.colName) + "</code></td>" +
+              "<td>" + escapeHtml(e.message) + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+      }
+
+      function renderMasterTab(a) {
+        const headers = a.config.headers;
+        const numericSet = new Set(a.config.numericCols);
+        const search = document.getElementById("filterMasterSearch").value.trim().toLowerCase();
+        const excludeErr = document.getElementById("chkExcludeErrorRows").checked;
+
+        document.getElementById("theadMaster").innerHTML =
+          "<tr>" +
+          '<th class="center" style="width:50px;">No</th>' +
+          '<th class="center" style="width:76px;">검증</th>' +
+          headers.map((h) => '<th class="' + (numericSet.has(h) ? "num" : "") + '">' + escapeHtml(h) + "</th>").join("") +
+          "<th>원본 파일(행)</th>" +
+          "</tr>";
+
+        const filtered = a.masterRows.filter((r) => {
+          if (excludeErr && r.hasError) return false;
+          if (search) {
+            const hay = (r.schoolName + " " + r.fileName + " " + r.values.join(" ")).toLowerCase();
+            if (!hay.includes(search)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById("masterCountInfo").textContent =
+          "총 " + filtered.length + "행 표시 (전체 취합 " + a.masterRows.length + "행)";
+
+        const tbody = document.getElementById("tbodyMaster");
+        if (filtered.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="' + (headers.length + 3) + '"><div class="empty-state"><div class="icon">📑</div>표시할 취합 데이터가 없습니다. 위에서 파일을 업로드하거나 샘플 시뮬레이션을 실행해 주세요.</div></td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map((r, idx) => {
+            const badge = r.hasError
+              ? '<span class="pill pill-err">오류</span>'
+              : '<span class="pill pill-ok">정상</span>';
+            const cells = headers
+              .map((h, cIdx) => {
+                const raw = r.values[cIdx];
+                const isErrCell = r.errorCols.has(h);
+                const isNumCol = numericSet.has(h);
+                let display = raw === null || raw === undefined || raw === "" ? "(빈칸)" : String(raw);
+                if (isNumCol && !isErrCell && display !== "(빈칸)") {
+                  const p = parseStrictNumber(raw);
+                  if (p.ok) display = formatNumber(p.num);
+                }
+                const cls = (isNumCol ? "num " : "") + (isErrCell ? "cell-error" : "");
+                return '<td class="' + cls.trim() + '">' + escapeHtml(display) + "</td>";
+              })
+              .join("");
+
+            return (
+              '<tr class="' + (r.hasError ? "row-error" : "") + '">' +
+              '<td class="center">' + (idx + 1) + "</td>" +
+              '<td class="center">' + badge + "</td>" +
+              cells +
+              '<td style="font-size:12px; color:var(--muted);">' + escapeHtml(r.fileName) + " (" + r.rowNum + "행)</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+      }
+
+      function renderSummaryTab(a) {
+        const numCols = a.config.numericCols.filter((c) => a.config.headers.includes(c));
+        const thead = document.getElementById("theadSummary");
+        const tbody = document.getElementById("tbodySummary");
+
+        thead.innerHTML =
+          "<tr>" +
+          '<th class="center" style="width:55px;">연번</th>' +
+          "<th>학교명</th>" +
+          '<th class="num">제출 행 수</th>' +
+          '<th class="num">오류 행 수</th>' +
+          numCols.map((nc) => '<th class="num">' + escapeHtml(nc) + " 합계</th>").join("") +
+          "</tr>";
+
+        if (a.summaryRows.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="' + (numCols.length + 4) + '"><div class="empty-state">집계할 데이터가 없습니다.</div></td></tr>';
+          return;
+        }
+
+        const totals = { rowCount: 0, errorRowCount: 0, nums: {} };
+        numCols.forEach((nc) => { totals.nums[nc] = 0; });
+
+        const rowsHtml = a.summaryRows
+          .map((s, idx) => {
+            totals.rowCount += s.rowCount;
+            totals.errorRowCount += s.errorRowCount;
+            numCols.forEach((nc) => { totals.nums[nc] += s.nums[nc] || 0; });
+            return (
+              "<tr>" +
+              '<td class="center">' + (idx + 1) + "</td>" +
+              "<td><strong>" + escapeHtml(s.schoolName) + "</strong></td>" +
+              '<td class="num">' + formatNumber(s.rowCount) + "</td>" +
+              '<td class="num">' + (s.errorRowCount > 0 ? '<strong style="color:var(--danger);">' + s.errorRowCount + "</strong>" : "0") + "</td>" +
+              numCols.map((nc) => '<td class="num">' + formatNumber(s.nums[nc] || 0) + "</td>").join("") +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        const totalRowHtml =
+          '<tr style="background:#eef5fc; font-weight:800;">' +
+          '<td class="center">-</td>' +
+          "<td>전체 합계 (" + a.summaryRows.length + "개교)</td>" +
+          '<td class="num">' + formatNumber(totals.rowCount) + "</td>" +
+          '<td class="num">' + formatNumber(totals.errorRowCount) + "</td>" +
+          numCols.map((nc) => '<td class="num">' + formatNumber(totals.nums[nc]) + "</td>").join("") +
+          "</tr>";
+
+        tbody.innerHTML = rowsHtml + totalRowHtml;
+      }
+
+      /* =====================================================================
+       * 7. 내보내기 (엑셀 .xls / CSV / 리포트 복사)
+       * ===================================================================== */
+      function getExportMasterRows() {
+        const a = state.analysis;
+        if (!a) return [];
+        const excludeErr = document.getElementById("chkExcludeErrorRows").checked;
+        return excludeErr ? a.masterRows.filter((r) => !r.hasError) : a.masterRows;
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportCsv() {
+        const a = state.analysis;
+        if (!a) return;
+        const rows = getExportMasterRows();
+        const headers = ["검증상태"].concat(a.config.headers).concat(["원본파일", "원본행"]);
+        const csvEscape = (v) => {
+          const s = String(v === null || v === undefined ? "" : v);
+          return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+        };
+
+        const lines = [headers.map(csvEscape).join(",")];
+        for (const r of rows) {
+          const line = [r.hasError ? "오류포함" : "정상"]
+            .concat(r.values)
+            .concat([r.fileName, r.rowNum]);
+          lines.push(line.map(csvEscape).join(","));
+        }
+
+        const bom = "\uFEFF";
+        const blob = new Blob([bom + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        const safeTitle = a.config.reportTitle.replace(/[\\/:*?"<>|]/g, "_");
+        downloadBlob(blob, safeTitle + "_통합취합본.csv");
+        showToast("통합 취합본 CSV(" + rows.length + "행)를 다운로드했습니다.");
+      }
+
+      function exportExcelXls() {
+        const a = state.analysis;
+        if (!a) return;
+        const rows = getExportMasterRows();
+        const headers = ["검증상태"].concat(a.config.headers).concat(["원본파일", "원본행"]);
+        const numCols = a.config.numericCols.filter((c) => a.config.headers.includes(c));
+
+        const masterHeaderHtml = headers
+          .map((h) => '<th style="background:#1a4f8b;color:#ffffff;font-weight:bold;border:1px solid #cbd5e1;padding:6px;">' + escapeHtml(h) + "</th>")
+          .join("");
+
+        const masterBodyHtml = rows
+          .map((r) => {
+            const bg = r.hasError ? "background:#fef2f2;" : "";
+            const statusTd = '<td style="border:1px solid #cbd5e1;padding:5px;text-align:center;' + bg + '">' + (r.hasError ? "오류포함" : "정상") + "</td>";
+            const dataTds = a.config.headers
+              .map((h, i) => {
+                const val = r.values[i] === undefined || r.values[i] === null ? "" : r.values[i];
+                const isErr = r.errorCols.has(h);
+                const cellBg = isErr ? "background:#fecaca;color:#991b1b;font-weight:bold;" : bg;
+                const fmt = typeof val === "number" ? "mso-number-format:'#,##0';" : "mso-number-format:'\\@';";
+                return '<td style="border:1px solid #cbd5e1;padding:5px;' + cellBg + fmt + '">' + escapeHtml(val) + "</td>";
+              })
+              .join("");
+            const metaTds =
+              '<td style="border:1px solid #cbd5e1;padding:5px;' + bg + '">' + escapeHtml(r.fileName) + "</td>" +
+              '<td style="border:1px solid #cbd5e1;padding:5px;text-align:center;' + bg + '">' + r.rowNum + "</td>";
+            return "<tr>" + statusTd + dataTds + metaTds + "</tr>";
+          })
+          .join("");
+
+        const summaryHeaderHtml =
+          '<th style="background:#0f766e;color:#fff;border:1px solid #cbd5e1;padding:6px;">학교명</th>' +
+          '<th style="background:#0f766e;color:#fff;border:1px solid #cbd5e1;padding:6px;">제출행</th>' +
+          '<th style="background:#0f766e;color:#fff;border:1px solid #cbd5e1;padding:6px;">오류행</th>' +
+          numCols.map((nc) => '<th style="background:#0f766e;color:#fff;border:1px solid #cbd5e1;padding:6px;">' + escapeHtml(nc) + " 합계</th>").join("");
+
+        const summaryBodyHtml = a.summaryRows
+          .map((s) =>
+            "<tr>" +
+            '<td style="border:1px solid #cbd5e1;padding:5px;font-weight:bold;">' + escapeHtml(s.schoolName) + "</td>" +
+            '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;">' + s.rowCount + "</td>" +
+            '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;">' + s.errorRowCount + "</td>" +
+            numCols.map((nc) => '<td style="border:1px solid #cbd5e1;padding:5px;text-align:right;mso-number-format:\'#,##0\';">' + (s.nums[nc] || 0) + "</td>").join("") +
+            "</tr>"
+          )
+          .join("");
+
+        const html =
+          '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">' +
+          '<head><meta charset="UTF-8"><style>body{font-family:"맑은 고딕",sans-serif;font-size:10pt;}table{border-collapse:collapse;}</style></head>' +
+          "<body>" +
+          "<h3>" + escapeHtml(a.config.reportTitle) + " — 통합 취합본</h3>" +
+          "<table><thead><tr>" + masterHeaderHtml + "</tr></thead><tbody>" + masterBodyHtml + "</tbody></table>" +
+          "<br/><h3>학교별 집계 요약</h3>" +
+          "<table><thead><tr>" + summaryHeaderHtml + "</tr></thead><tbody>" + summaryBodyHtml + "</tbody></table>" +
+          "</body></html>";
+
+        const blob = new Blob(["\uFEFF" + html], { type: "application/vnd.ms-excel;charset=utf-8;" });
+        const safeTitle = a.config.reportTitle.replace(/[\\/:*?"<>|]/g, "_");
+        downloadBlob(blob, safeTitle + "_통합취합본.xls");
+        showToast("통합 취합본 엑셀(.xls, " + rows.length + "행 + 학교별 요약)을 다운로드했습니다.");
+      }
+
+      async function copyText(text, successMsg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(successMsg);
+        }
+      }
+
+      function buildErrorReportText() {
+        const a = state.analysis;
+        if (!a) return "";
+        const lines = [];
+        lines.push("[" + a.config.reportTitle + " 오류·서식 검증 리포트]");
+        lines.push("총 검출 오류: " + a.errors.length + "건 / 미제출 학교: " + a.missingSchools.length + "교");
+        lines.push("");
+
+        if (a.missingSchools.length > 0) {
+          lines.push("■ 미제출 학교 (" + a.missingSchools.length + "교): " + a.missingSchools.join(", "));
+          lines.push("");
+        }
+
+        const bySchool = new Map();
+        for (const e of a.errors) {
+          if (!bySchool.has(e.schoolName)) bySchool.set(e.schoolName, []);
+          bySchool.get(e.schoolName).push(e);
+        }
+        for (const [school, list] of bySchool.entries()) {
+          lines.push("■ " + school + " (" + list[0].fileName + ") — " + list.length + "건");
+          list.forEach((e, i) => {
+            lines.push("  " + (i + 1) + ". [" + e.rowNum + "행 / " + e.type + " / " + e.colName + "] " + e.message);
+          });
+          lines.push("");
+        }
+        return lines.join("\n").trim();
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      /* =====================================================================
+       * 8. 이벤트 바인딩
+       * ===================================================================== */
+      let fileIdSeq = 1;
+
+      async function handleFiles(fileList) {
+        const files = Array.from(fileList || []);
+        if (files.length === 0) return;
+
+        let successCount = 0;
+        const failMsgs = [];
+
+        for (const file of files) {
+          try {
+            const parsed = await parseUploadedFile(file);
+            // 동일 파일명 재업로드 시 교체
+            const existIdx = state.uploadedFiles.findIndex((f) => f.fileName === file.name);
+            const entry = {
+              id: "f_" + (fileIdSeq++),
+              fileName: file.name,
+              headers: parsed.headers,
+              rows: parsed.rows
+            };
+            if (existIdx >= 0) {
+              state.uploadedFiles[existIdx] = entry;
+            } else {
+              state.uploadedFiles.push(entry);
+            }
+            successCount++;
+          } catch (err) {
+            failMsgs.push(file.name + ": " + err.message);
+          }
+        }
+
+        analyzeAll();
+        if (failMsgs.length > 0) {
+          alert("일부 파일을 읽지 못했습니다:\n\n" + failMsgs.join("\n"));
+        }
+        if (successCount > 0) {
+          showToast(successCount + "개 파일 업로드 및 자동 검증을 완료했습니다.");
+        }
+      }
+
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("fileInput");
+
+      dropzone.addEventListener("click", () => fileInput.click());
+      dropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+      dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        handleFiles(e.dataTransfer.files);
+      });
+      fileInput.addEventListener("change", (e) => {
+        handleFiles(e.target.files);
+        fileInput.value = "";
+      });
+
+      // 파일 칩 개별 삭제
+      document.getElementById("fileList").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-remove-id]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-remove-id");
+        state.uploadedFiles = state.uploadedFiles.filter((f) => f.id !== id);
+        analyzeAll();
+        showToast("선택한 파일을 제거했습니다.");
+      });
+
+      // 전체 초기화
+      document.getElementById("btnClearFiles").addEventListener("click", () => {
+        state.uploadedFiles = [];
+        analyzeAll();
+        showToast("업로드된 모든 파일을 초기화했습니다.");
+      });
+
+      // 첫 파일 헤더로 기준 서식 맞추기
+      document.getElementById("btnAutoHeader").addEventListener("click", () => {
+        if (state.uploadedFiles.length === 0) return;
+        const firstHeaders = state.uploadedFiles[0].headers;
+        document.getElementById("cfgHeaders").value = firstHeaders.join(", ");
+        analyzeAll();
+        showToast("첫 번째 파일(" + state.uploadedFiles[0].fileName + ")의 헤더로 기준 서식을 맞추었습니다.");
+      });
+
+      // 샘플 6개교 바로 시뮬레이션
+      document.getElementById("btnSimulate").addEventListener("click", () => {
+        resetConfigInputs();
+        state.uploadedFiles = SAMPLE_FILES_DATA.map((s) => ({
+          id: "sim_" + (fileIdSeq++),
+          fileName: s.fileName,
+          headers: s.headers.slice(),
+          rows: s.rows.map((r) => r.slice())
+        }));
+        analyzeAll();
+        showToast("샘플 6개교 데이터 시뮬레이션 완료! (정상 4교 · 오류 1교 · 서식변경 1교 · 미제출 1교)");
+      });
+
+      // 설정 기본값 복원 & 적용
+      function resetConfigInputs() {
+        document.getElementById("cfgReportTitle").value = DEFAULT_CONFIG.reportTitle;
+        document.getElementById("cfgSchools").value = DEFAULT_CONFIG.schools.join("\n");
+        document.getElementById("cfgHeaders").value = DEFAULT_CONFIG.headers.join(", ");
+        document.getElementById("cfgRequired").value = DEFAULT_CONFIG.requiredCols.join(", ");
+        document.getElementById("cfgNumeric").value = DEFAULT_CONFIG.numericCols.join(", ");
+        document.getElementById("cfgSumRule").value = DEFAULT_CONFIG.sumRule;
+        document.getElementById("cfgDupKeys").value = DEFAULT_CONFIG.dupKeys.join(", ");
+      }
+
+      document.getElementById("btnResetConfig").addEventListener("click", () => {
+        resetConfigInputs();
+        analyzeAll();
+        showToast("기본 설정(전주교육지원청 7개교 표준 서식)으로 복원했습니다.");
+      });
+
+      document.getElementById("btnApplyConfig").addEventListener("click", () => {
+        analyzeAll();
+        showToast("변경된 기준 명단 및 검증 규칙을 적용했습니다.");
+      });
+
+      // 탭 전환
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const targetId = btn.getAttribute("data-tab");
+          document.getElementById(targetId).classList.add("active");
+        });
+      });
+
+      // 필터 이벤트
+      document.getElementById("filterErrType").addEventListener("change", () => state.analysis && renderErrorsTab(state.analysis));
+      document.getElementById("filterErrSchool").addEventListener("change", () => state.analysis && renderErrorsTab(state.analysis));
+      document.getElementById("filterMasterSearch").addEventListener("input", () => state.analysis && renderMasterTab(state.analysis));
+      document.getElementById("chkExcludeErrorRows").addEventListener("change", () => state.analysis && renderMasterTab(state.analysis));
+
+      // 복사 & 내보내기
+      document.getElementById("btnCopyMissing").addEventListener("click", () => {
+        const text = document.getElementById("reminderText").textContent;
+        copyText(text, "미제출 학교 독촉 명단을 클립보드에 복사했습니다.");
+      });
+
+      const handleCopyErr = () => copyText(buildErrorReportText(), "오류·서식 검증 리포트를 클립보드에 복사했습니다.");
+      document.getElementById("btnCopyErrorReport").addEventListener("click", handleCopyErr);
+      document.getElementById("btnCopyErrorReport2").addEventListener("click", handleCopyErr);
+      document.getElementById("btnExportXls").addEventListener("click", exportExcelXls);
+      document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
+
+      // 초기 렌더링
+      analyzeAll();
+    })();
+  </script>
+</body>
+</html>

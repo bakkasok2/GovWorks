@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-에듀파인 예산 집행률·불용액 분석 대시보드 | GovWorks</title>
+  <style>
+    :root {
+      --primary: #123b6b;
+      --primary-light: #1d5ca3;
+      --primary-bg: #eef5fc;
+      --accent: #0f766e;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Malgun Gothic", "맑은 고딕", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(135deg, #123b6b 0%, #1d5ca3 100%);
+      color: #fff;
+      padding: 18px 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .topbar-title h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .topbar-title p {
+      font-size: 12.5px;
+      color: #dbeafe;
+      margin-top: 2px;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--primary-light);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary); }
+    .btn-accent {
+      background: #0f766e;
+      color: #fff;
+    }
+    .btn-accent:hover { background: #115e59; }
+    .btn-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .btn-light:hover { background: rgba(255, 255, 255, 0.26); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: #cbd5e1;
+    }
+    .btn-outline:hover { background: var(--primary-bg); border-color: var(--primary-light); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+
+    /* Layout Container */
+    .container {
+      max-width: 1360px;
+      margin: 20px auto 48px;
+      padding: 0 18px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Input Section */
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 920px) {
+      .input-grid { grid-template-columns: 1fr; }
+    }
+    .dropzone {
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      background: #f8fafc;
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--primary-light);
+      background: var(--primary-bg);
+    }
+    .dropzone-icon { font-size: 28px; margin-bottom: 6px; }
+    .dropzone-title { font-weight: 700; color: #0f172a; font-size: 14px; }
+    .dropzone-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+
+    .paste-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .paste-box textarea {
+      width: 100%;
+      height: 112px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: "Consolas", "Malgun Gothic", monospace;
+      font-size: 12px;
+      resize: vertical;
+      background: #fff;
+    }
+    .paste-box textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(29, 92, 163, 0.12);
+    }
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+    .status-pill.ok { background: var(--ok-bg); color: var(--ok); }
+    .status-pill.err { background: var(--danger-bg); color: var(--danger); }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    .ctrl-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ctrl-item label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .ctrl-item select,
+    .ctrl-item input[type="number"],
+    .ctrl-item input[type="text"],
+    .ctrl-item input[type="date"] {
+      padding: 6px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+    .ctrl-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 1120px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      border-top: 4px solid var(--primary-light);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-card.kpi-spent { border-top-color: #0f766e; }
+    .kpi-card.kpi-encumb { border-top-color: #2563eb; }
+    .kpi-card.kpi-balance { border-top-color: #64748b; }
+    .kpi-card.kpi-unused { border-top-color: #dc2626; }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-info { background: var(--primary-bg); color: var(--primary-light); }
+
+    /* Charts Section */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1.15fr 0.75fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 1100px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12.5px;
+      gap: 8px;
+    }
+    .bar-name {
+      font-weight: 700;
+      color: #0f172a;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .bar-nums {
+      font-size: 12px;
+      color: #475569;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .bar-track {
+      position: relative;
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .bar-encumb {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: #93c5fd;
+      border-radius: 6px;
+      transition: width 0.35s ease;
+    }
+    .bar-spent {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: #1d5ca3;
+      border-radius: 6px;
+      transition: width 0.35s ease;
+    }
+    .bar-spent.low { background: #dc2626; }
+    .bar-spent.high { background: #d97706; }
+    .bar-spent.good { background: #0f766e; }
+    .bar-refline {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: rgba(220, 38, 38, 0.75);
+      z-index: 3;
+    }
+    .chart-legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* Donut Chart */
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .donut-legend {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .donut-legend-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    /* Alert Lists Grid */
+    .alerts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 960px) {
+      .alerts-grid { grid-template-columns: 1fr; }
+    }
+    .alert-card-danger { border-left: 4px solid var(--danger); }
+    .alert-card-warn { border-left: 4px solid var(--warn); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 680px;
+    }
+    table.compact { min-width: 480px; }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    th.sortable { cursor: pointer; }
+    th.sortable:hover { background: #eef2f6; }
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    td.center, th.center { text-align: center; }
+    tbody tr:hover { background: #f8fafc; }
+    .mini-bar {
+      width: 68px;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+    .mini-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .filter-bar select, .filter-bar input {
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+
+    /* Report Box */
+    .report-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      margin-bottom: 12px;
+    }
+    .report-area {
+      width: 100%;
+      min-height: 240px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+      font-family: "Malgun Gothic", "맑은 고딕", monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      background: #f8fafc;
+      color: #0f172a;
+      white-space: pre-wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 9999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 24px 0 36px;
+    }
+
+    /* Print Styling */
+    @media print {
+      body { background: #fff; font-size: 11px; }
+      .no-print { display: none !important; }
+      .topbar { background: #123b6b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 12px 16px; }
+      .container { margin: 10px auto; padding: 0; max-width: 100%; }
+      .card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; border: 1px solid #cbd5e1; padding: 12px; margin-bottom: 12px; }
+      .kpi-grid { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+      .charts-grid { grid-template-columns: 1fr 1fr; }
+      .alerts-grid { grid-template-columns: 1fr; }
+      .report-area { background: #fff; border: 1px solid #94a3b8; font-size: 11.5px; }
+      .bar-spent, .bar-encumb, .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="btn btn-light no-print" href="../">🏠 GovWorks 홈</a>
+        <div class="topbar-title">
+          <h1>K-에듀파인 예산 집행률·불용액 분석 대시보드</h1>
+          <p>전북특별자치도교육청 학교 행정실·교육지원청 세출예산 집행현황 자동 분석 (100% 브라우저 로컬 처리)</p>
+        </div>
+      </div>
+      <div class="topbar-actions no-print">
+        <button class="btn btn-light" type="button" onclick="exportExcelReport()">📊 분석결과 엑셀(.xls)</button>
+        <button class="btn btn-light" type="button" onclick="window.print()">🖨️ 인쇄</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. 데이터 입력 패널 -->
+    <section class="card no-print">
+      <div class="card-header">
+        <div>
+          <div class="card-title">📂 세출예산 집행현황 데이터 불러오기</div>
+          <div class="card-sub">K-에듀파인에서 내려받은 엑셀(.xlsx) 또는 CSV 파일을 올리거나, 엑셀 표를 복사해 붙여넣으세요. 외부 서버로 전송되지 않습니다.</div>
+        </div>
+      </div>
+
+      <div class="input-grid">
+        <div>
+          <div id="dropzone" class="dropzone" onclick="document.getElementById('fileInput').click()">
+            <div class="dropzone-icon">📊</div>
+            <div class="dropzone-title">여기에 .xlsx 또는 .csv 파일을 드래그하거나 클릭하여 선택</div>
+            <div class="dropzone-desc">오프라인 내장 XLSX 파서 지원 · UTF-8 / EUC-KR CSV 자동 감지 · 헤더/합계행 자동 인식</div>
+            <input type="file" id="fileInput" accept=".xlsx,.csv,.txt,.tsv" style="display:none" />
+          </div>
+          <div class="quick-actions">
+            <button class="btn btn-primary" type="button" onclick="loadBuiltInSample()">⚡ 샘플 데이터 바로 불러오기</button>
+            <a class="btn btn-outline" href="./samples/샘플_세출예산_집행현황_2026.xlsx" download>📥 샘플 엑셀(.xlsx) 다운로드</a>
+            <a class="btn btn-outline" href="./samples/샘플_세출예산_집행현황_2026.csv" download>📄 샘플 CSV 다운로드</a>
+          </div>
+        </div>
+
+        <div class="paste-box">
+          <label for="pasteInput" style="font-size:12.5px; font-weight:700; color:#334155;">📋 엑셀 복사·붙여넣기 (TSV/CSV)</label>
+          <textarea id="pasteInput" placeholder="K-에듀파인 엑셀에서 헤더 포함 표 영역을 Ctrl+C 후 여기에 Ctrl+V 하세요.&#10;예) 부서명[탭]정책사업[탭]단위사업[탭]세부사업[탭]산출내역(목)[탭]예산현액[탭]원인행위액[탭]지출액[탭]잔액"></textarea>
+          <div style="display:flex; gap:8px; justify-content:flex-end;">
+            <button class="btn btn-outline btn-sm" type="button" onclick="document.getElementById('pasteInput').value=''">지우기</button>
+            <button class="btn btn-accent btn-sm" type="button" onclick="parsePastedText()">붙여넣기 분석 적용</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div id="dataStatus">
+          <span class="status-pill">대기 중</span>
+          <span style="margin-left:6px; color:#475569;">파일을 업로드하거나 <strong>⚡ 샘플 데이터 바로 불러오기</strong>를 클릭해 시작하세요.</span>
+        </div>
+        <label style="font-size:12px; color:#475569; display:flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="excludeSummaryRows" checked onchange="reprocessRawRows()" />
+          합계·소계 행 자동 제외
+        </label>
+      </div>
+    </section>
+
+    <!-- 2. 분석 기준 설정 바 -->
+    <section class="controls-bar no-print">
+      <div class="ctrl-item">
+        <label for="fiscalType">회계연도 구분</label>
+        <select id="fiscalType" onchange="renderAll()">
+          <option value="school" selected>학교회계 (3월~익년 2월)</option>
+          <option value="edu">교육비특별회계 (1월~12월)</option>
+        </select>
+        <span class="ctrl-hint" id="elapsedHint">경과월 자동 계산</span>
+      </div>
+      <div class="ctrl-item">
+        <label for="refMonth">기준 월 선택</label>
+        <select id="refMonth" onchange="renderAll()">
+          <option value="3">3월</option>
+          <option value="4">4월</option>
+          <option value="5">5월</option>
+          <option value="6">6월</option>
+          <option value="7">7월</option>
+          <option value="8">8월</option>
+          <option value="9">9월</option>
+          <option value="10">10월</option>
+          <option value="11" selected>11월</option>
+          <option value="12">12월</option>
+          <option value="1">익년 1월</option>
+          <option value="2">익년 2월</option>
+        </select>
+        <span class="ctrl-hint" id="progressBenchmarkHint">적정 진도율: 75.0%</span>
+      </div>
+      <div class="ctrl-item">
+        <label for="forecastMode">연말 예상 불용액 산출 방식</label>
+        <select id="forecastMode" onchange="renderAll()">
+          <option value="linear" selected>선형 추세 예측 (현재 속도 유지 시)</option>
+          <option value="target">목표 집행률 대비 미달 예상액</option>
+        </select>
+        <span class="ctrl-hint">지출액 기준 사업별 합산 예측</span>
+      </div>
+      <div class="ctrl-item">
+        <label for="targetRate">연말 목표 집행률 (%)</label>
+        <input type="number" id="targetRate" value="95" min="50" max="100" step="1" onchange="renderAll()" />
+        <span class="ctrl-hint">목표 대비 모드 및 보고서 기준</span>
+      </div>
+      <div class="ctrl-item">
+        <label for="lowThreshold">집행 부진 경고 기준 (% 미만)</label>
+        <input type="number" id="lowThreshold" value="50" min="5" max="90" step="5" onchange="renderAll()" />
+        <span class="ctrl-hint">지출 집행률 기준</span>
+      </div>
+      <div class="ctrl-item">
+        <label for="highThreshold">소진 임박 기준 (% 이상)</label>
+        <input type="number" id="highThreshold" value="90" min="70" max="100" step="1" onchange="renderAll()" />
+        <span class="ctrl-hint">지출률 또는 원인행위율 기준</span>
+      </div>
+    </section>
+
+    <!-- 3. KPI 요약 카드 -->
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card">
+        <div class="kpi-label"><span>총 예산현액</span><span id="kpiCount" class="badge badge-info">0건</span></div>
+        <div class="kpi-value" id="kpiBudget">0원</div>
+        <div class="kpi-sub" id="kpiBudgetSub">세부사업 전체 합계</div>
+      </div>
+      <div class="kpi-card kpi-spent">
+        <div class="kpi-label"><span>총 지출액 (집행률)</span><span id="kpiSpentRate" class="badge badge-ok">0.0%</span></div>
+        <div class="kpi-value" id="kpiSpent">0원</div>
+        <div class="kpi-sub" id="kpiSpentSub">적정 진도 대비 -</div>
+      </div>
+      <div class="kpi-card kpi-encumb">
+        <div class="kpi-label"><span>총 원인행위액</span><span id="kpiEncumbRate" class="badge badge-info">0.0%</span></div>
+        <div class="kpi-value" id="kpiEncumb">0원</div>
+        <div class="kpi-sub" id="kpiEncumbSub">미지출 원인행위액 0원</div>
+      </div>
+      <div class="kpi-card kpi-balance">
+        <div class="kpi-label"><span>예산잔액 (미집행)</span><span id="kpiBalanceRate" class="badge badge-info">0.0%</span></div>
+        <div class="kpi-value" id="kpiBalance">0원</div>
+        <div class="kpi-sub" id="kpiBalanceSub">예산현액 - 원인행위액</div>
+      </div>
+      <div class="kpi-card kpi-unused">
+        <div class="kpi-label"><span>연말 예상 불용액</span><span id="kpiUnusedRate" class="badge badge-danger">0.0%</span></div>
+        <div class="kpi-value" id="kpiUnused" style="color:#dc2626;">0원</div>
+        <div class="kpi-sub" id="kpiUnusedSub">현재 집행 추세 기준</div>
+      </div>
+    </section>
+
+    <!-- 4. 시각화 차트 -->
+    <section class="charts-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🏢 부서별 예산 집행률</div>
+            <div class="card-sub">지출 집행률(진한 색) + 원인행위율(연한 파랑) · 빨간 선: 경과월 적정 진도율</div>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <span><i class="legend-dot" style="background:#0f766e"></i>정상</span>
+          <span><i class="legend-dot" style="background:#dc2626"></i>부진</span>
+          <span><i class="legend-dot" style="background:#d97706"></i>소진임박</span>
+          <span><i class="legend-dot" style="background:#93c5fd"></i>원인행위 포함</span>
+        </div>
+        <div id="deptChart" class="bar-chart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📑 정책사업별 예산 집행률</div>
+            <div class="card-sub">정책사업 단위 예산현액 대비 지출·원인행위 진도</div>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <span><i class="legend-dot" style="background:#0f766e"></i>정상</span>
+          <span><i class="legend-dot" style="background:#dc2626"></i>부진</span>
+          <span><i class="legend-dot" style="background:#d97706"></i>소진임박</span>
+          <span><i class="legend-dot" style="background:#93c5fd"></i>원인행위 포함</span>
+        </div>
+        <div id="policyChart" class="bar-chart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🎯 집행 상태 분포</div>
+            <div class="card-sub">세부사업 건수 및 예산 비중</div>
+          </div>
+        </div>
+        <div id="statusDonut" class="donut-wrap"></div>
+      </div>
+    </section>
+
+    <!-- 5. 집행 부진 경고 & 소진 임박 목록 -->
+    <section class="alerts-grid">
+      <div class="card alert-card-danger">
+        <div class="card-header">
+          <div>
+            <div class="card-title" style="color:#b91c1c;">🚨 집행 부진 사업 경고 목록</div>
+            <div class="card-sub" id="lowAlertSub">지출 집행률 50% 미만 사업 (집행률 낮은 순)</div>
+          </div>
+          <span id="lowAlertCount" class="badge badge-danger">0건</span>
+        </div>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead>
+              <tr>
+                <th>부서</th>
+                <th>세부사업</th>
+                <th class="num">예산현액</th>
+                <th class="num">지출률</th>
+                <th class="num">예산잔액</th>
+                <th class="center">권고</th>
+              </tr>
+            </thead>
+            <tbody id="lowAlertBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card alert-card-warn">
+        <div class="card-header">
+          <div>
+            <div class="card-title" style="color:#b45309;">🔥 예산 소진 임박 사업 목록</div>
+            <div class="card-sub" id="highAlertSub">지출률 또는 원인행위율 90% 이상 사업 (추경·전용 검토)</div>
+          </div>
+          <span id="highAlertCount" class="badge badge-warn">0건</span>
+        </div>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead>
+              <tr>
+                <th>부서</th>
+                <th>세부사업</th>
+                <th class="num">예산현액</th>
+                <th class="num">원인행위율</th>
+                <th class="num">지출률</th>
+                <th class="num">잔액</th>
+              </tr>
+            </thead>
+            <tbody id="highAlertBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 전체 세부사업 상세 현황 테이블 -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">📋 전체 세부사업 집행현황 상세</div>
+          <div class="card-sub">열 제목을 클릭하면 정렬됩니다. 부서·상태·검색어로 원하는 사업을 빠르게 필터링하세요.</div>
+        </div>
+        <span id="tableCountBadge" class="badge badge-info">0건 표시</span>
+      </div>
+
+      <div class="filter-bar no-print">
+        <select id="filterDept" onchange="renderDetailTable()">
+          <option value="">전체 부서</option>
+        </select>
+        <select id="filterStatus" onchange="renderDetailTable()">
+          <option value="">전체 상태</option>
+          <option value="low">집행 부진</option>
+          <option value="normal">정상 집행</option>
+          <option value="high">소진 임박</option>
+        </select>
+        <input type="text" id="filterSearch" placeholder="사업명·산출내역·부서 검색..." oninput="renderDetailTable()" style="min-width:220px;" />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" onclick="sortTable('dept')">부서명 ⇅</th>
+              <th class="sortable" onclick="sortTable('policy')">정책사업 ⇅</th>
+              <th class="sortable" onclick="sortTable('detail')">세부사업 ⇅</th>
+              <th>산출내역(목)</th>
+              <th class="num sortable" onclick="sortTable('budget')">예산현액 ⇅</th>
+              <th class="num sortable" onclick="sortTable('encumb')">원인행위액 ⇅</th>
+              <th class="num sortable" onclick="sortTable('spent')">지출액 ⇅</th>
+              <th class="num sortable" onclick="sortTable('balance')">잔액 ⇅</th>
+              <th class="num sortable" onclick="sortTable('spentRate')">지출률 ⇅</th>
+              <th class="num sortable" onclick="sortTable('estUnused')">예상불용액 ⇅</th>
+              <th class="center">상태</th>
+            </tr>
+          </thead>
+          <tbody id="detailTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. 교직원 안내용 요약 보고서 -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">📝 교직원 안내용 요약 보고서 (공문·업무메신저·회의 배포용)</div>
+          <div class="card-sub">현재 분석 결과와 설정 기준을 바탕으로 교직원 예산 집행 독려 안내문을 자동 작성합니다.</div>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" type="button" onclick="copyReport()">📋 보고서 복사</button>
+          <button class="btn btn-accent btn-sm" type="button" onclick="exportExcelReport()">📊 분석결과 엑셀(.xls)</button>
+        </div>
+      </div>
+
+      <div class="report-controls no-print">
+        <div class="ctrl-item">
+          <label for="schoolName">기관(학교)명</label>
+          <input type="text" id="schoolName" value="전북OO초등학교" oninput="renderReport()" />
+        </div>
+        <div class="ctrl-item">
+          <label for="reportDate">기준일자</label>
+          <input type="date" id="reportDate" onchange="renderReport()" />
+        </div>
+      </div>
+
+      <textarea id="reportText" class="report-area" readonly></textarea>
+    </section>
+  </main>
+
+  <footer class="no-print">
+    GovWorks · 전북특별자치도교육청 행정실무 지원 도구 · 모든 예산 데이터는 사용자 브라우저 내부에서만 처리됩니다.
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 내장 샘플 데이터 (2026학년도 학교회계 세출예산 집행현황 21개 세부사업)
+    // =========================================================================
+    const BUILTIN_SAMPLE_HEADERS = [
+      "부서명", "정책사업", "단위사업", "세부사업", "산출내역(목)",
+      "예산현액", "원인행위액", "지출액", "잔액"
+    ];
+
+    const BUILTIN_SAMPLE_ROWS = [
+      ["교무부", "인적자원운용", "교원인건비", "기간제교원 인건비", "기간제교원 보수(110-01)", 142000000, 118500000, 111200000, 23500000],
+      ["행정실", "인적자원운용", "교육공무직원인건비", "교육공무직원 인건비", "교육공무직원 보수(110-02)", 215000000, 172000000, 161250000, 43000000],
+      ["급식실", "학생복지/교육격차해소", "학교급식운영", "학교급식 식품비", "급식재료비(210-08)", 320000000, 278400000, 262400000, 41600000],
+      ["급식실", "학생복지/교육격차해소", "학교급식운영", "급식실 기구 및 소모품 구입", "운영수당/소모품비(210-01)", 24000000, 23100000, 22320000, 900000],
+      ["교무부", "기본적교육활동", "교과활동", "교수학습활동 지원", "교수학습재료비(210-01)", 48000000, 36500000, 32640000, 11500000],
+      ["연구부", "기본적교육활동", "교과활동", "기초학력 향상 지원", "강사수당 및 교재비(210-07)", 18500000, 5200000, 4440000, 13300000],
+      ["연구부", "기본적교육활동", "창의적체험활동", "독서·인문교육 활성화", "도서구입비(430-01)", 15000000, 6300000, 5700000, 8700000],
+      ["교무부", "기본적교육활동", "창의적체험활동", "현장체험학습 운영", "학생체험활동비(210-01)", 64000000, 62800000, 61440000, 1200000],
+      ["정보부", "기본적교육활동", "디지털교육지원", "AI·디지털 선도학교 운영", "소프트웨어·교구구입(210-01)", 35000000, 11500000, 9800000, 23500000],
+      ["방과후부", "선택적교육활동", "방과후학교운영", "방과후학교 프로그램 운영", "외부강사료(210-07)", 76000000, 59200000, 54720000, 16800000],
+      ["방과후부", "선택적교육활동", "늘봄학교운영", "늘봄·돌봄교실 운영", "간식비 및 프로그램운영비(210-01)", 52000000, 46800000, 44200000, 5200000],
+      ["보건실", "학생복지/교육격차해소", "학생보건관리", "학생보건 및 안전관리", "의약품·방역물품(210-01)", 12000000, 8100000, 7440000, 3900000],
+      ["학생부", "기본적교육활동", "창의적체험활동", "학생자치활동 및 동아리 지원", "동아리활동비(210-01)", 14000000, 3800000, 3080000, 10200000],
+      ["학생부", "학생복지/교육격차해소", "교육복지지원", "교육복지우선지원사업", "취약계층 학생지원(310-01)", 26000000, 12400000, 10660000, 13600000],
+      ["학생부", "학생복지/교육격차해소", "학생생활지도", "학교폭력 예방 및 상담실 운영", "상담운영비(210-01)", 9500000, 5800000, 5225000, 3700000],
+      ["행정실", "학교시설여건개선", "시설유지관리", "학교시설 유지보수비", "시설장비유지비(210-09)", 58000000, 56200000, 54520000, 1800000],
+      ["행정실", "학교시설여건개선", "시설유지관리", "냉난방기 및 전기안전관리", "안전점검용역비(210-09)", 31000000, 28500000, 27280000, 2500000],
+      ["행정실", "학교시설여건개선", "교육환경개선", "교육환경개선 소규모 수선", "시설부대비(410-01)", 42000000, 9200000, 7560000, 32800000],
+      ["정보부", "교육활동지원", "정보화지원", "정보화기기 유지관리 및 SW", "전산운영비(210-01)", 22000000, 20800000, 20020000, 1200000],
+      ["행정실", "학교일반운영", "학교기관운영", "학교운영비(공공요금·제세)", "공공요금및제세(210-02)", 96000000, 81200000, 76800000, 14800000],
+      ["행정실", "학교일반운영", "학교기관운영", "교직원 연수 및 업무추진비", "업무추진비·여비(220-01)", 16500000, 8400000, 7425000, 8100000]
+    ];
+
+    // 전역 상태
+    let rawMatrix = [];
+    let currentSourceLabel = "";
+    let records = [];
+    let sortState = { key: "spentRate", asc: true };
+
+    // =========================================================================
+    // 2. 순수 JS 오프라인 XLSX 파서 (ZIP + DecompressionStream('deflate-raw'))
+    // =========================================================================
+    async function inflateRawBytes(compressedBytes) {
+      if (typeof DecompressionStream === "undefined") {
+        throw new Error("이 브라우저는 DecompressionStream을 지원하지 않습니다. 최신 Chrome/Edge를 사용하거나 CSV로 업로드해 주세요.");
+      }
+      const ds = new DecompressionStream("deflate-raw");
+      const stream = new Blob([compressedBytes]).stream().pipeThrough(ds);
+      const ab = await new Response(stream).arrayBuffer();
+      return new Uint8Array(ab);
+    }
+
+    async function extractZipEntries(arrayBuffer) {
+      const bytes = new Uint8Array(arrayBuffer);
+      const view = new DataView(arrayBuffer);
+
+      // Find End of Central Directory (0x06054b50)
+      let eocdOffset = -1;
+      const minOffset = Math.max(0, bytes.length - 65557);
+      for (let i = bytes.length - 22; i >= minOffset; i--) {
+        if (view.getUint32(i, true) === 0x06054b50) {
+          eocdOffset = i;
+          break;
+        }
+      }
+      if (eocdOffset < 0) {
+        throw new Error("유효한 .xlsx(ZIP) 파일이 아닙니다. (.xls 구버전 엑셀이라면 .xlsx 또는 .csv로 저장 후 올려주세요.)");
+      }
+
+      const cdEntryCount = view.getUint16(eocdOffset + 10, true);
+      const cdOffset = view.getUint32(eocdOffset + 16, true);
+
+      const entries = new Map();
+      const utf8 = new TextDecoder("utf-8");
+      let pos = cdOffset;
+
+      for (let i = 0; i < cdEntryCount; i++) {
+        if (view.getUint32(pos, true) !== 0x02014b50) break;
+        const compressionMethod = view.getUint16(pos + 10, true);
+        const compressedSize = view.getUint32(pos + 20, true);
+        const nameLen = view.getUint16(pos + 28, true);
+        const extraLen = view.getUint16(pos + 30, true);
+        const commentLen = view.getUint16(pos + 32, true);
+        const localHeaderOffset = view.getUint32(pos + 42, true);
+
+        const nameBytes = bytes.subarray(pos + 46, pos + 46 + nameLen);
+        const name = utf8.decode(nameBytes).replace(/\\/g, "/");
+
+        entries.set(name, {
+          name,
+          compressionMethod,
+          compressedSize,
+          localHeaderOffset
+        });
+
+        pos += 46 + nameLen + extraLen + commentLen;
+      }
+
+      async function readEntryText(targetPath) {
+        const entry = entries.get(targetPath);
+        if (!entry) return null;
+        const lh = entry.localHeaderOffset;
+        if (view.getUint32(lh, true) !== 0x04034b50) {
+          throw new Error("ZIP 로컬 헤더 손상: " + targetPath);
+        }
+        const lhNameLen = view.getUint16(lh + 26, true);
+        const lhExtraLen = view.getUint16(lh + 28, true);
+        const dataStart = lh + 30 + lhNameLen + lhExtraLen;
+        const rawSlice = bytes.subarray(dataStart, dataStart + entry.compressedSize);
+
+        let unpacked;
+        if (entry.compressionMethod === 0) {
+          unpacked = rawSlice;
+        } else if (entry.compressionMethod === 8) {
+          unpacked = await inflateRawBytes(rawSlice);
+        } else {
+          throw new Error("지원하지 않는 ZIP 압축 방식(" + entry.compressionMethod + "): " + targetPath);
+        }
+        return utf8.decode(unpacked);
+      }
+
+      return { entries, readEntryText };
+    }
+
+    function colLettersToIndex(colStr) {
+      let idx = 0;
+      for (let i = 0; i < colStr.length; i++) {
+        idx = idx * 26 + (colStr.charCodeAt(i) - 64);
+      }
+      return idx - 1;
+    }
+
+    async function parseXlsxBuffer(arrayBuffer) {
+      const zip = await extractZipEntries(arrayBuffer);
+      const parser = new DOMParser();
+
+      // 1) Shared Strings
+      const sharedStrings = [];
+      const ssXmlText = await zip.readEntryText("xl/sharedStrings.xml");
+      if (ssXmlText) {
+        const ssDoc = parser.parseFromString(ssXmlText, "application/xml");
+        const siNodes = ssDoc.getElementsByTagName("si");
+        for (let i = 0; i < siNodes.length; i++) {
+          const tNodes = siNodes[i].getElementsByTagName("t");
+          let combined = "";
+          for (let j = 0; j < tNodes.length; j++) {
+            combined += tNodes[j].textContent || "";
+          }
+          sharedStrings.push(combined);
+        }
+      }
+
+      // 2) 첫 번째 워크시트 경로 탐지
+      let sheetPath = "xl/worksheets/sheet1.xml";
+      const wbXmlText = await zip.readEntryText("xl/workbook.xml");
+      const relsXmlText = await zip.readEntryText("xl/_rels/workbook.xml.rels");
+      if (wbXmlText && relsXmlText) {
+        const wbDoc = parser.parseFromString(wbXmlText, "application/xml");
+        const relsDoc = parser.parseFromString(relsXmlText, "application/xml");
+        const sheets = wbDoc.getElementsByTagName("sheet");
+        if (sheets.length > 0) {
+          const firstSheet = sheets[0];
+          const rId = firstSheet.getAttribute("r:id") ||
+                      firstSheet.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
+          const rels = relsDoc.getElementsByTagName("Relationship");
+          for (let i = 0; i < rels.length; i++) {
+            if (rels[i].getAttribute("Id") === rId) {
+              let target = rels[i].getAttribute("Target") || "";
+              target = target.replace(/^\/+/, "");
+              sheetPath = target.startsWith("xl/") ? target : "xl/" + target;
+              break;
+            }
+          }
+        }
+      }
+
+      const sheetXmlText = await zip.readEntryText(sheetPath);
+      if (!sheetXmlText) {
+        throw new Error("엑셀 워크시트(" + sheetPath + ")를 찾을 수 없습니다.");
+      }
+
+      const sheetDoc = parser.parseFromString(sheetXmlText, "application/xml");
+      const rowNodes = sheetDoc.getElementsByTagName("row");
+      const matrix = [];
+
+      for (let r = 0; r < rowNodes.length; r++) {
+        const rowNode = rowNodes[r];
+        const cellNodes = rowNode.getElementsByTagName("c");
+        const rowArr = [];
+        let fallbackCol = 0;
+
+        for (let c = 0; c < cellNodes.length; c++) {
+          const cell = cellNodes[c];
+          const ref = cell.getAttribute("r") || "";
+          const match = ref.match(/^([A-Z]+)/i);
+          const colIdx = match ? colLettersToIndex(match[1].toUpperCase()) : fallbackCol;
+          fallbackCol = colIdx + 1;
+
+          const cellType = cell.getAttribute("t") || "";
+          let val = "";
+
+          if (cellType === "s") {
+            const vNode = cell.getElementsByTagName("v")[0];
+            const ssIdx = vNode ? parseInt(vNode.textContent, 10) : -1;
+            val = ssIdx >= 0 && ssIdx < sharedStrings.length ? sharedStrings[ssIdx] : "";
+          } else if (cellType === "inlineStr") {
+            const tNodes = cell.getElementsByTagName("t");
+            let txt = "";
+            for (let k = 0; k < tNodes.length; k++) txt += tNodes[k].textContent || "";
+            val = txt;
+          } else if (cellType === "b") {
+            const vNode = cell.getElementsByTagName("v")[0];
+            val = vNode && vNode.textContent === "1" ? "TRUE" : "FALSE";
+          } else {
+            const vNode = cell.getElementsByTagName("v")[0];
+            val = vNode ? (vNode.textContent || "") : "";
+          }
+
+          while (rowArr.length < colIdx) rowArr.push("");
+          rowArr[colIdx] = val;
+        }
+        if (rowArr.some(v => String(v).trim() !== "")) {
+          matrix.push(rowArr);
+        }
+      }
+
+      return matrix;
+    }
+
+    // =========================================================================
+    // 3. CSV / TSV 파서 (UTF-8 / EUC-KR 자동 감지)
+    // =========================================================================
+    function decodeTextBuffer(arrayBuffer) {
+      const bytes = new Uint8Array(arrayBuffer);
+      // UTF-8 BOM 체크
+      if (bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) {
+        return new TextDecoder("utf-8").decode(bytes.subarray(3));
+      }
+      try {
+        return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      } catch (e) {
+        return new TextDecoder("euc-kr").decode(bytes);
+      }
+    }
+
+    function parseDelimitedText(text) {
+      const cleanText = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      const sampleLines = cleanText.split("\n").filter(l => l.trim() !== "").slice(0, 5);
+      const tabCount = sampleLines.reduce((acc, l) => acc + (l.match(/\t/g) || []).length, 0);
+      const commaCount = sampleLines.reduce((acc, l) => acc + (l.match(/,/g) || []).length, 0);
+      const delimiter = tabCount >= commaCount && tabCount > 0 ? "\t" : ",";
+
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const ch = cleanText[i];
+        const next = cleanText[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"' && field === "") {
+            inQuotes = true;
+          } else if (ch === delimiter) {
+            row.push(field.trim());
+            field = "";
+          } else if (ch === "\n") {
+            row.push(field.trim());
+            if (row.some(v => v !== "")) rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += ch;
+          }
+        }
+      }
+      row.push(field.trim());
+      if (row.some(v => v !== "")) rows.push(row);
+      return rows;
+    }
+
+    // =========================================================================
+    // 4. K-에듀파인 헤더 자동 탐지 및 레코드 정규화
+    // =========================================================================
+    const HEADER_ALIASES = {
+      dept: ["부서명", "부서", "담당부서", "소관부서", "실과", "담당"],
+      policy: ["정책사업", "정책사업명", "정책"],
+      unit: ["단위사업", "단위사업명", "단위"],
+      detail: ["세부사업", "세부사업명", "사업명", "세부항목", "과목명"],
+      item: ["산출내역(목)", "산출내역", "세목", "편성목", "예산과목", "목"],
+      budget: ["예산현액", "세출예산현액", "예산액", "현액", "편성액"],
+      encumb: ["원인행위액", "지출원인행위액", "원인행위", "품의액", "계약액"],
+      spent: ["지출액", "집행액", "지출금액", "집행금액"],
+      balance: ["잔액", "예산잔액", "집행잔액", "미집행액"]
+    };
+
+    function normalizeHeaderStr(str) {
+      return String(str || "").replace(/\s+/g, "").toLowerCase();
+    }
+
+    function matchColumnMap(headerRow) {
+      const map = {};
+      headerRow.forEach((cell, idx) => {
+        const norm = normalizeHeaderStr(cell);
+        if (!norm) return;
+        for (const [key, aliases] of Object.entries(HEADER_ALIASES)) {
+          if (map[key] !== undefined) continue;
+          if (aliases.some(a => norm === normalizeHeaderStr(a) || norm.includes(normalizeHeaderStr(a)))) {
+            map[key] = idx;
+          }
+        }
+      });
+      return map;
+    }
+
+    function parseMoney(val) {
+      if (typeof val === "number") return isFinite(val) ? Math.round(val) : 0;
+      const cleaned = String(val || "").replace(/[^0-9.-]/g, "");
+      const num = Number(cleaned);
+      return isFinite(num) ? Math.round(num) : 0;
+    }
+
+    function isSummaryRow(rowTexts) {
+      const joined = rowTexts.join(" ").trim();
+      if (!joined) return true;
+      return /^(합\s*계|총\s*계|소\s*계|계)$/.test(rowTexts[0]?.trim() || "") ||
+             /^(합\s*계|총\s*계|소\s*계)$/.test(rowTexts[1]?.trim() || "") ||
+             /^(합\s*계|총\s*계|소\s*계)$/.test(rowTexts[2]?.trim() || "") ||
+             /^(합\s*계|총\s*계|소\s*계)$/.test(rowTexts[3]?.trim() || "");
+    }
+
+    function buildRecordsFromMatrix(matrix) {
+      if (!matrix || matrix.length < 2) {
+        throw new Error("분석할 데이터 행이 부족합니다. (헤더 포함 최소 2행 이상 필요)");
+      }
+
+      // 처음 15행 내에서 가장 많은 컬럼이 매칭되는 행을 헤더로 자동 탐지
+      let bestHeaderIdx = 0;
+      let bestMap = {};
+      let bestScore = -1;
+
+      const scanLimit = Math.min(matrix.length, 15);
+      for (let i = 0; i < scanLimit; i++) {
+        const candidateMap = matchColumnMap(matrix[i]);
+        const score = Object.keys(candidateMap).length;
+        if (score > bestScore) {
+          bestScore = score;
+          bestHeaderIdx = i;
+          bestMap = candidateMap;
+        }
+      }
+
+      if (bestMap.budget === undefined || (bestMap.spent === undefined && bestMap.encumb === undefined)) {
+        throw new Error("필수 열(예산현액, 지출액/원인행위액)을 찾지 못했습니다. 헤더명을 확인해 주세요.");
+      }
+
+      const excludeSummary = document.getElementById("excludeSummaryRows").checked;
+      const parsed = [];
+
+      for (let r = bestHeaderIdx + 1; r < matrix.length; r++) {
+        const row = matrix[r];
+        if (!row || row.every(v => String(v || "").trim() === "")) continue;
+
+        const dept = bestMap.dept !== undefined ? String(row[bestMap.dept] || "").trim() : "미분류";
+        const policy = bestMap.policy !== undefined ? String(row[bestMap.policy] || "").trim() : "일반사업";
+        const unit = bestMap.unit !== undefined ? String(row[bestMap.unit] || "").trim() : "-";
+        const detail = bestMap.detail !== undefined ? String(row[bestMap.detail] || "").trim() : (unit !== "-" ? unit : "세부사업 " + (parsed.length + 1));
+        const item = bestMap.item !== undefined ? String(row[bestMap.item] || "").trim() : "-";
+
+        if (excludeSummary && isSummaryRow([dept, policy, unit, detail])) continue;
+
+        const budget = parseMoney(row[bestMap.budget]);
+        const spent = bestMap.spent !== undefined ? parseMoney(row[bestMap.spent]) : 0;
+        const encumb = bestMap.encumb !== undefined ? parseMoney(row[bestMap.encumb]) : spent;
+        const balance = bestMap.balance !== undefined && String(row[bestMap.balance] || "").trim() !== ""
+          ? parseMoney(row[bestMap.balance])
+          : Math.max(0, budget - Math.max(encumb, spent));
+
+        if (budget <= 0 && spent <= 0 && encumb <= 0) continue;
+
+        parsed.push({
+          dept: dept || "미분류",
+          policy: policy || "일반사업",
+          unit: unit || "-",
+          detail: detail || "세부사업",
+          item: item || "-",
+          budget,
+          encumb: Math.max(encumb, spent),
+          spent,
+          balance
+        });
+      }
+
+      if (parsed.length === 0) {
+        throw new Error("유효한 예산 행이 없습니다. 숫자 열과 헤더를 확인해 주세요.");
+      }
+
+      return parsed;
+    }
+
+    // =========================================================================
+    // 5. 계산 로직 (경과월, 집행률, 연말 예상 불용액)
+    // =========================================================================
+    function getAnalysisConfig() {
+      const fiscalType = document.getElementById("fiscalType").value;
+      const refMonth = parseInt(document.getElementById("refMonth").value, 10) || 11;
+      const forecastMode = document.getElementById("forecastMode").value;
+      const targetRate = Math.min(100, Math.max(10, parseFloat(document.getElementById("targetRate").value) || 95));
+      const lowThreshold = Math.min(95, Math.max(1, parseFloat(document.getElementById("lowThreshold").value) || 50));
+      const highThreshold = Math.min(100, Math.max(50, parseFloat(document.getElementById("highThreshold").value) || 90));
+
+      let elapsedMonths;
+      if (fiscalType === "school") {
+        // 학교회계: 3월(1개월) ~ 12월(10개월), 익년 1월(11개월), 익년 2월(12개월)
+        elapsedMonths = refMonth >= 3 ? (refMonth - 2) : (refMonth + 10);
+      } else {
+        // 교육비특별회계: 1월(1개월) ~ 12월(12개월)
+        elapsedMonths = refMonth;
+      }
+      const benchmarkRate = (elapsedMonths / 12) * 100;
+
+      return {
+        fiscalType,
+        refMonth,
+        elapsedMonths,
+        benchmarkRate,
+        forecastMode,
+        targetRate,
+        lowThreshold,
+        highThreshold
+      };
+    }
+
+    function enrichRecords(baseRecords, cfg) {
+      return baseRecords.map(r => {
+        const spentRate = r.budget > 0 ? (r.spent / r.budget) * 100 : 0;
+        const encumbRate = r.budget > 0 ? (r.encumb / r.budget) * 100 : 0;
+
+        let estYearEndSpent;
+        if (cfg.forecastMode === "linear") {
+          // 선형 추세 예측: (현재 지출액 / 경과월 * 12)와 현재 원인행위액 중 큰 값을 하한으로 두고 예산현액 상한 적용
+          const projected = cfg.elapsedMonths > 0 ? (r.spent / cfg.elapsedMonths) * 12 : r.spent;
+          estYearEndSpent = Math.min(r.budget, Math.max(projected, r.encumb));
+        } else {
+          // 목표 집행률 대비: 현재 지출액과 목표액(예산현액 * 목표율)의 차이를 불용/미달 위험액으로 계산
+          const targetAmt = r.budget * (cfg.targetRate / 100);
+          estYearEndSpent = Math.min(r.budget, Math.max(r.spent, r.encumb));
+          // 목표 대비 모드에서는 예상 불용액 = max(0, 목표액 - 원인행위포함집행액) 대신
+          // 명확하게 '목표 집행률 달성 시 잔여 미집행액 vs 현재 미집행액'이 아니라
+          // 연말 목표 집행률 기준 잔여 불용액 = 예산현액 * (1 - 목표율) + (진도 부진분)로 보거나
+          // 실무 직관적으로: 현재 속도 그대로 가면 남는 돈 vs 목표(예: 95%) 대비 현재 미달액
+          // 여기서는 목표 대비 미달액(추가 집행 필요액) = max(0, targetAmt - r.spent) 로 산출!
+          const shortfall = Math.max(0, Math.round(targetAmt - r.spent));
+          estYearEndSpent = Math.max(0, r.budget - shortfall);
+        }
+
+        const estUnused = Math.max(0, Math.round(r.budget - estYearEndSpent));
+
+        let status = "normal";
+        if (spentRate < cfg.lowThreshold) {
+          status = "low";
+        } else if (spentRate >= cfg.highThreshold || encumbRate >= cfg.highThreshold) {
+          status = "high";
+        }
+
+        return {
+          ...r,
+          spentRate,
+          encumbRate,
+          estUnused,
+          status
+        };
+      });
+    }
+
+    // =========================================================================
+    // 6. 포맷팅 유틸리티
+    // =========================================================================
+    function fmtWon(n) {
+      return Math.round(n || 0).toLocaleString("ko-KR") + "원";
+    }
+    function fmtNum(n) {
+      return Math.round(n || 0).toLocaleString("ko-KR");
+    }
+    function fmtCompactWon(n) {
+      const v = Math.round(n || 0);
+      if (Math.abs(v) >= 100000000) {
+        return (v / 100000000).toFixed(2).replace(/\.00$/, "") + "억원";
+      }
+      if (Math.abs(v) >= 10000) {
+        return Math.round(v / 10000).toLocaleString("ko-KR") + "만원";
+      }
+      return v.toLocaleString("ko-KR") + "원";
+    }
+    function fmtPct(n) {
+      return (isFinite(n) ? n : 0).toFixed(1) + "%";
+    }
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // =========================================================================
+    // 7. 대시보드 렌더링
+    // =========================================================================
+    function renderAll() {
+      const cfg = getAnalysisConfig();
+      document.getElementById("elapsedHint").textContent =
+        (cfg.fiscalType === "school" ? "학교회계 " : "교육비특별회계 ") + cfg.elapsedMonths + "/12개월 경과";
+      document.getElementById("progressBenchmarkHint").textContent =
+        "적정 진도율: " + fmtPct(cfg.benchmarkRate);
+
+      const enriched = enrichRecords(records, cfg);
+
+      renderKPIs(enriched, cfg);
+      renderGroupBarChart("deptChart", enriched, "dept", cfg);
+      renderGroupBarChart("policyChart", enriched, "policy", cfg);
+      renderStatusDonut(enriched, cfg);
+      renderAlerts(enriched, cfg);
+      populateDeptFilter(enriched);
+      renderDetailTable(enriched);
+      renderReport(enriched, cfg);
+    }
+
+    function renderKPIs(list, cfg) {
+      const totalBudget = list.reduce((s, r) => s + r.budget, 0);
+      const totalSpent = list.reduce((s, r) => s + r.spent, 0);
+      const totalEncumb = list.reduce((s, r) => s + r.encumb, 0);
+      const totalBalance = list.reduce((s, r) => s + r.balance, 0);
+      const totalUnused = list.reduce((s, r) => s + r.estUnused, 0);
+
+      const spentRate = totalBudget > 0 ? (totalSpent / totalBudget) * 100 : 0;
+      const encumbRate = totalBudget > 0 ? (totalEncumb / totalBudget) * 100 : 0;
+      const balanceRate = totalBudget > 0 ? (totalBalance / totalBudget) * 100 : 0;
+      const unusedRate = totalBudget > 0 ? (totalUnused / totalBudget) * 100 : 0;
+      const diffBench = spentRate - cfg.benchmarkRate;
+
+      document.getElementById("kpiCount").textContent = list.length + "개 사업";
+      document.getElementById("kpiBudget").textContent = fmtWon(totalBudget);
+      document.getElementById("kpiBudgetSub").textContent = "약 " + fmtCompactWon(totalBudget);
+
+      document.getElementById("kpiSpent").textContent = fmtWon(totalSpent);
+      const spentRateEl = document.getElementById("kpiSpentRate");
+      spentRateEl.textContent = fmtPct(spentRate);
+      spentRateEl.className = "badge " + (spentRate < cfg.lowThreshold ? "badge-danger" : (diffBench < -5 ? "badge-warn" : "badge-ok"));
+      document.getElementById("kpiSpentSub").innerHTML =
+        "적정 진도(" + fmtPct(cfg.benchmarkRate) + ") 대비 <strong style='color:" +
+        (diffBench >= 0 ? "#15803d" : "#dc2626") + "'>" +
+        (diffBench >= 0 ? "+" : "") + diffBench.toFixed(1) + "%p</strong>";
+
+      document.getElementById("kpiEncumb").textContent = fmtWon(totalEncumb);
+      document.getElementById("kpiEncumbRate").textContent = fmtPct(encumbRate);
+      document.getElementById("kpiEncumbSub").textContent =
+        "미지출 원인행위액 " + fmtCompactWon(Math.max(0, totalEncumb - totalSpent));
+
+      document.getElementById("kpiBalance").textContent = fmtWon(totalBalance);
+      document.getElementById("kpiBalanceRate").textContent = fmtPct(balanceRate);
+      document.getElementById("kpiBalanceSub").textContent = "예산현액 대비 잔여 비율";
+
+      document.getElementById("kpiUnused").textContent = fmtWon(totalUnused);
+      document.getElementById("kpiUnusedRate").textContent = fmtPct(unusedRate);
+      document.getElementById("kpiUnusedSub").textContent =
+        cfg.forecastMode === "linear"
+          ? "현재 월평균 지출 속도 유지 시 예상"
+          : "목표 집행률(" + cfg.targetRate + "%) 달성까지 추가 집행 필요액";
+    }
+
+    function renderGroupBarChart(containerId, list, groupKey, cfg) {
+      const container = document.getElementById(containerId);
+      if (!list.length) {
+        container.innerHTML = '<div class="empty-state">데이터를 불러오면 차트가 표시됩니다.</div>';
+        return;
+      }
+
+      const map = new Map();
+      for (const r of list) {
+        const key = r[groupKey] || "미분류";
+        if (!map.has(key)) map.set(key, { name: key, budget: 0, encumb: 0, spent: 0, count: 0 });
+        const g = map.get(key);
+        g.budget += r.budget;
+        g.encumb += r.encumb;
+        g.spent += r.spent;
+        g.count += 1;
+      }
+
+      const groups = Array.from(map.values()).map(g => ({
+        ...g,
+        spentRate: g.budget > 0 ? (g.spent / g.budget) * 100 : 0,
+        encumbRate: g.budget > 0 ? (g.encumb / g.budget) * 100 : 0
+      })).sort((a, b) => a.spentRate - b.spentRate);
+
+      const refPos = Math.min(100, Math.max(0, cfg.benchmarkRate));
+
+      container.innerHTML = groups.map(g => {
+        const colorCls = g.spentRate < cfg.lowThreshold ? "low" : (g.spentRate >= cfg.highThreshold ? "high" : "good");
+        const wSpent = Math.min(100, Math.max(0, g.spentRate));
+        const wEncumb = Math.min(100, Math.max(wSpent, g.encumbRate));
+        return `
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name" title="${escapeHtml(g.name)}">${escapeHtml(g.name)} <span style="font-weight:400; color:#64748b;">(${g.count})</span></span>
+              <span class="bar-nums">지출 <strong>${fmtPct(g.spentRate)}</strong> · 원인 ${fmtPct(g.encumbRate)} <span style="color:#94a3b8;">(${fmtCompactWon(g.budget)})</span></span>
+            </div>
+            <div class="bar-track" title="${escapeHtml(g.name)} | 예산 ${fmtWon(g.budget)} / 원인행위 ${fmtWon(g.encumb)} / 지출 ${fmtWon(g.spent)}">
+              <div class="bar-encumb" style="width:${wEncumb.toFixed(1)}%"></div>
+              <div class="bar-spent ${colorCls}" style="width:${wSpent.toFixed(1)}%"></div>
+              <div class="bar-refline" style="left:${refPos.toFixed(1)}%" title="경과월 적정 진도율 ${fmtPct(cfg.benchmarkRate)}"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderStatusDonut(list, cfg) {
+      const container = document.getElementById("statusDonut");
+      if (!list.length) {
+        container.innerHTML = '<div class="empty-state">데이터 없음</div>';
+        return;
+      }
+
+      const low = list.filter(r => r.status === "low");
+      const normal = list.filter(r => r.status === "normal");
+      const high = list.filter(r => r.status === "high");
+
+      const total = list.length;
+      const pLow = (low.length / total) * 100;
+      const pNormal = (normal.length / total) * 100;
+      const pHigh = (high.length / total) * 100;
+
+      const r = 56;
+      const c = 2 * Math.PI * r;
+      const lenLow = (pLow / 100) * c;
+      const lenNormal = (pNormal / 100) * c;
+      const lenHigh = (pHigh / 100) * c;
+
+      const sumBudget = arr => arr.reduce((s, x) => s + x.budget, 0);
+
+      container.innerHTML = `
+        <svg width="160" height="160" viewBox="0 0 160 160" aria-label="집행 상태 분포 차트">
+          <circle cx="80" cy="80" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="22"></circle>
+          <circle cx="80" cy="80" r="${r}" fill="none" stroke="#dc2626" stroke-width="22"
+            stroke-dasharray="${lenLow.toFixed(2)} ${c.toFixed(2)}"
+            stroke-dashoffset="0" transform="rotate(-90 80 80)"></circle>
+          <circle cx="80" cy="80" r="${r}" fill="none" stroke="#0f766e" stroke-width="22"
+            stroke-dasharray="${lenNormal.toFixed(2)} ${c.toFixed(2)}"
+            stroke-dashoffset="${(-lenLow).toFixed(2)}" transform="rotate(-90 80 80)"></circle>
+          <circle cx="80" cy="80" r="${r}" fill="none" stroke="#d97706" stroke-width="22"
+            stroke-dasharray="${lenHigh.toFixed(2)} ${c.toFixed(2)}"
+            stroke-dashoffset="${(-(lenLow + lenNormal)).toFixed(2)}" transform="rotate(-90 80 80)"></circle>
+          <text x="80" y="75" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">${total}건</text>
+          <text x="80" y="94" text-anchor="middle" font-size="11" fill="#64748b">전체 세부사업</text>
+        </svg>
+        <div class="donut-legend">
+          <div class="donut-legend-row">
+            <span><i class="legend-dot" style="background:#dc2626"></i><strong>집행 부진</strong> (&lt;${cfg.lowThreshold}%)</span>
+            <span><strong>${low.length}건</strong> (${fmtCompactWon(sumBudget(low))})</span>
+          </div>
+          <div class="donut-legend-row">
+            <span><i class="legend-dot" style="background:#0f766e"></i><strong>정상 집행</strong></span>
+            <span><strong>${normal.length}건</strong> (${fmtCompactWon(sumBudget(normal))})</span>
+          </div>
+          <div class="donut-legend-row">
+            <span><i class="legend-dot" style="background:#d97706"></i><strong>소진 임박</strong> (≥${cfg.highThreshold}%)</span>
+            <span><strong>${high.length}건</strong> (${fmtCompactWon(sumBudget(high))})</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAlerts(list, cfg) {
+      document.getElementById("lowAlertSub").textContent =
+        "지출 집행률 " + cfg.lowThreshold + "% 미만 사업 (집행률 낮은 순)";
+      document.getElementById("highAlertSub").textContent =
+        "지출률 또는 원인행위율 " + cfg.highThreshold + "% 이상 사업 (추경·전용 검토)";
+
+      const lowList = list.filter(r => r.spentRate < cfg.lowThreshold).sort((a, b) => a.spentRate - b.spentRate);
+      const highList = list.filter(r => r.spentRate >= cfg.highThreshold || r.encumbRate >= cfg.highThreshold)
+        .sort((a, b) => Math.max(b.spentRate, b.encumbRate) - Math.max(a.spentRate, a.encumbRate));
+
+      document.getElementById("lowAlertCount").textContent = lowList.length + "건";
+      document.getElementById("highAlertCount").textContent = highList.length + "건";
+
+      const lowBody = document.getElementById("lowAlertBody");
+      if (!lowList.length) {
+        lowBody.innerHTML = '<tr><td colspan="6" class="center" style="padding:20px; color:#64748b;">해당하는 집행 부진 사업이 없습니다.</td></tr>';
+      } else {
+        lowBody.innerHTML = lowList.map(r => {
+          const advice = r.spentRate < 30 ? "집중독려·이월검토" : "조기집행 독려";
+          return `
+            <tr>
+              <td>${escapeHtml(r.dept)}</td>
+              <td><strong>${escapeHtml(r.detail)}</strong><div style="font-size:11px;color:#64748b;">${escapeHtml(r.item)}</div></td>
+              <td class="num">${fmtCompactWon(r.budget)}</td>
+              <td class="num" style="color:#dc2626; font-weight:800;">${fmtPct(r.spentRate)}</td>
+              <td class="num">${fmtCompactWon(r.balance)}</td>
+              <td class="center"><span class="badge badge-danger">${advice}</span></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      const highBody = document.getElementById("highAlertBody");
+      if (!highList.length) {
+        highBody.innerHTML = '<tr><td colspan="6" class="center" style="padding:20px; color:#64748b;">해당하는 예산 소진 임박 사업이 없습니다.</td></tr>';
+      } else {
+        highBody.innerHTML = highList.map(r => `
+          <tr>
+            <td>${escapeHtml(r.dept)}</td>
+            <td><strong>${escapeHtml(r.detail)}</strong><div style="font-size:11px;color:#64748b;">${escapeHtml(r.item)}</div></td>
+            <td class="num">${fmtCompactWon(r.budget)}</td>
+            <td class="num" style="color:#b45309; font-weight:700;">${fmtPct(r.encumbRate)}</td>
+            <td class="num">${fmtPct(r.spentRate)}</td>
+            <td class="num">${fmtWon(r.balance)}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function populateDeptFilter(list) {
+      const sel = document.getElementById("filterDept");
+      const prev = sel.value;
+      const depts = Array.from(new Set(list.map(r => r.dept))).sort();
+      sel.innerHTML = '<option value="">전체 부서</option>' +
+        depts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+      if (depts.includes(prev)) sel.value = prev;
+    }
+
+    function sortTable(key) {
+      if (sortState.key === key) {
+        sortState.asc = !sortState.asc;
+      } else {
+        sortState.key = key;
+        sortState.asc = key === "dept" || key === "policy" || key === "detail" || key === "spentRate";
+      }
+      renderDetailTable();
+    }
+
+    function renderDetailTable(preEnriched) {
+      const cfg = getAnalysisConfig();
+      const list = preEnriched || enrichRecords(records, cfg);
+
+      const deptVal = document.getElementById("filterDept").value;
+      const statusVal = document.getElementById("filterStatus").value;
+      const q = (document.getElementById("filterSearch").value || "").trim().toLowerCase();
+
+      const filtered = list.filter(r => {
+        if (deptVal && r.dept !== deptVal) return false;
+        if (statusVal && r.status !== statusVal) return false;
+        if (q) {
+          const hay = (r.dept + " " + r.policy + " " + r.unit + " " + r.detail + " " + r.item).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        const va = a[sortState.key];
+        const vb = b[sortState.key];
+        if (typeof va === "string") {
+          return sortState.asc ? va.localeCompare(vb, "ko") : vb.localeCompare(va, "ko");
+        }
+        return sortState.asc ? (va - vb) : (vb - va);
+      });
+
+      document.getElementById("tableCountBadge").textContent = filtered.length + "건 표시";
+      const tbody = document.getElementById("detailTableBody");
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="11" class="center" style="padding:28px; color:#64748b;">조건에 맞는 세부사업이 없습니다.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const barColor = r.status === "low" ? "#dc2626" : (r.status === "high" ? "#d97706" : "#0f766e");
+        const statusBadge = r.status === "low"
+          ? '<span class="badge badge-danger">부진</span>'
+          : (r.status === "high" ? '<span class="badge badge-warn">소진임박</span>' : '<span class="badge badge-ok">정상</span>');
+        return `
+          <tr>
+            <td>${escapeHtml(r.dept)}</td>
+            <td>${escapeHtml(r.policy)}</td>
+            <td><strong>${escapeHtml(r.detail)}</strong></td>
+            <td style="color:#475569;">${escapeHtml(r.item)}</td>
+            <td class="num">${fmtNum(r.budget)}</td>
+            <td class="num">${fmtNum(r.encumb)}</td>
+            <td class="num">${fmtNum(r.spent)}</td>
+            <td class="num">${fmtNum(r.balance)}</td>
+            <td class="num">
+              <span class="mini-bar"><span style="width:${Math.min(100, r.spentRate).toFixed(1)}%; background:${barColor};"></span></span>
+              <strong>${fmtPct(r.spentRate)}</strong>
+            </td>
+            <td class="num" style="${r.estUnused > 0 ? 'color:#b91c1c;' : ''}">${fmtNum(r.estUnused)}</td>
+            <td class="center">${statusBadge}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderReport(preEnriched, preCfg) {
+      const cfg = preCfg || getAnalysisConfig();
+      const list = preEnriched || enrichRecords(records, cfg);
+      const area = document.getElementById("reportText");
+
+      if (!list.length) {
+        area.value = "예산 데이터를 불러오면 교직원 안내용 요약 보고서가 자동으로 생성됩니다.";
+        return;
+      }
+
+      const schoolName = (document.getElementById("schoolName").value || "전북OO학교").trim();
+      const reportDate = document.getElementById("reportDate").value || new Date().toISOString().slice(0, 10);
+
+      const totalBudget = list.reduce((s, r) => s + r.budget, 0);
+      const totalSpent = list.reduce((s, r) => s + r.spent, 0);
+      const totalEncumb = list.reduce((s, r) => s + r.encumb, 0);
+      const totalBalance = list.reduce((s, r) => s + r.balance, 0);
+      const totalUnused = list.reduce((s, r) => s + r.estUnused, 0);
+
+      const spentRate = totalBudget > 0 ? (totalSpent / totalBudget) * 100 : 0;
+      const encumbRate = totalBudget > 0 ? (totalEncumb / totalBudget) * 100 : 0;
+      const unusedRate = totalBudget > 0 ? (totalUnused / totalBudget) * 100 : 0;
+
+      const lowList = list.filter(r => r.spentRate < cfg.lowThreshold).sort((a, b) => a.spentRate - b.spentRate);
+      const highList = list.filter(r => r.spentRate >= cfg.highThreshold || r.encumbRate >= cfg.highThreshold)
+        .sort((a, b) => Math.max(b.spentRate, b.encumbRate) - Math.max(a.spentRate, a.encumbRate));
+
+      const lines = [];
+      lines.push(`[${schoolName}] 세출예산 집행현황 및 조기집행 안내`);
+      lines.push(`(기준일: ${reportDate} / ${cfg.fiscalType === "school" ? "학교회계" : "교육비특별회계"} ${cfg.elapsedMonths}개월 경과, 적정 진도율 ${fmtPct(cfg.benchmarkRate)})`);
+      lines.push("");
+      lines.push("1. 전체 예산 집행 현황");
+      lines.push(` - 총 예산현액: ${fmtWon(totalBudget)} (${list.length}개 세부사업)`);
+      lines.push(` - 총 지출액: ${fmtWon(totalSpent)} (지출 집행률 ${fmtPct(spentRate)})`);
+      lines.push(` - 총 원인행위액: ${fmtWon(totalEncumb)} (원인행위율 ${fmtPct(encumbRate)})`);
+      lines.push(` - 예산잔액: ${fmtWon(totalBalance)}`);
+      lines.push(` - 연말 예상 불용액: ${fmtWon(totalUnused)} (${fmtPct(unusedRate)}, ${cfg.forecastMode === "linear" ? "현재 집행 속도 유지 기준" : "목표 집행률 " + cfg.targetRate + "% 대비"})`);
+      lines.push("");
+
+      lines.push(`2. 집행 부진 사업 안내 (지출률 ${cfg.lowThreshold}% 미만: ${lowList.length}건)`);
+      if (lowList.length === 0) {
+        lines.push(" - 해당 사항 없음 (전 부서 정상 집행 중)");
+      } else {
+        lowList.forEach((r, i) => {
+          lines.push(` ${i + 1}) [${r.dept}] ${r.detail}: 지출률 ${fmtPct(r.spentRate)} (예산 ${fmtCompactWon(r.budget)} / 잔액 ${fmtCompactWon(r.balance)})`);
+        });
+        lines.push(" ※ 담당 부서에서는 사업 추진 일정을 점검하시어 연말 불용액이 최소화되도록 적기 품의·집행을 협조 부탁드립니다.");
+      }
+      lines.push("");
+
+      lines.push(`3. 예산 소진 임박 사업 안내 (집행/원인행위율 ${cfg.highThreshold}% 이상: ${highList.length}건)`);
+      if (highList.length === 0) {
+        lines.push(" - 해당 사항 없음");
+      } else {
+        highList.forEach((r, i) => {
+          lines.push(` ${i + 1}) [${r.dept}] ${r.detail}: 원인행위율 ${fmtPct(r.encumbRate)}, 지출률 ${fmtPct(r.spentRate)} (잔액 ${fmtWon(r.balance)})`);
+        });
+        lines.push(" ※ 추가 소요가 예상되는 사업은 행정실과 사전 협의하여 추경 편성 또는 예산 전용을 검토해 주시기 바랍니다.");
+      }
+
+      area.value = lines.join("\n");
+    }
+
+    // =========================================================================
+    // 8. 사용자 액션 (파일 업로드, 붙여넣기, 샘플 로드, 복사, 엑셀 내보내기)
+    // =========================================================================
+    function updateStatus(type, badgeText, detailText) {
+      const cls = type === "ok" ? "status-pill ok" : (type === "err" ? "status-pill err" : "status-pill");
+      document.getElementById("dataStatus").innerHTML =
+        `<span class="${cls}">${escapeHtml(badgeText)}</span><span style="margin-left:6px; color:#334155;">${escapeHtml(detailText)}</span>`;
+    }
+
+    function applyMatrix(matrix, sourceLabel) {
+      rawMatrix = matrix;
+      currentSourceLabel = sourceLabel;
+      reprocessRawRows();
+    }
+
+    function reprocessRawRows() {
+      if (!rawMatrix.length) return;
+      try {
+        records = buildRecordsFromMatrix(rawMatrix);
+        updateStatus("ok", "분석 완료", `${currentSourceLabel} · 총 ${records.length}개 세부사업 로드됨`);
+        renderAll();
+      } catch (err) {
+        updateStatus("err", "파싱 오류", err.message);
+        showToast("오류: " + err.message);
+      }
+    }
+
+    function loadBuiltInSample() {
+      const matrix = [BUILTIN_SAMPLE_HEADERS, ...BUILTIN_SAMPLE_ROWS];
+      applyMatrix(matrix, "2026학년도 학교회계 세출예산 샘플");
+      showToast("샘플 데이터(21개 세부사업)를 불러왔습니다.");
+    }
+
+    async function handleFileUpload(file) {
+      if (!file) return;
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      try {
+        const buffer = await file.arrayBuffer();
+        let matrix;
+        if (ext === "xlsx") {
+          matrix = await parseXlsxBuffer(buffer);
+        } else {
+          const text = decodeTextBuffer(buffer);
+          matrix = parseDelimitedText(text);
+        }
+        applyMatrix(matrix, file.name);
+        showToast(file.name + " 분석이 완료되었습니다.");
+      } catch (err) {
+        updateStatus("err", "파일 읽기 실패", err.message);
+        showToast("파일 읽기 실패: " + err.message);
+      }
+    }
+
+    function parsePastedText() {
+      const text = document.getElementById("pasteInput").value.trim();
+      if (!text) {
+        showToast("붙여넣은 데이터가 없습니다.");
+        return;
+      }
+      try {
+        const matrix = parseDelimitedText(text);
+        applyMatrix(matrix, "직접 붙여넣기 데이터");
+        showToast("붙여넣기 데이터를 분석했습니다.");
+      } catch (err) {
+        updateStatus("err", "붙여넣기 오류", err.message);
+        showToast("오류: " + err.message);
+      }
+    }
+
+    async function copyReport() {
+      const text = document.getElementById("reportText").value;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("교직원 안내용 요약 보고서가 클립보드에 복사되었습니다.");
+      } catch (e) {
+        const ta = document.getElementById("reportText");
+        ta.select();
+        document.execCommand("copy");
+        showToast("보고서가 복사되었습니다.");
+      }
+    }
+
+    function exportExcelReport() {
+      if (!records.length) {
+        showToast("먼저 예산 데이터를 불러와 주세요.");
+        return;
+      }
+      const cfg = getAnalysisConfig();
+      const list = enrichRecords(records, cfg);
+      const schoolName = (document.getElementById("schoolName").value || "학교").trim();
+      const reportDate = document.getElementById("reportDate").value || new Date().toISOString().slice(0, 10);
+
+      const totalBudget = list.reduce((s, r) => s + r.budget, 0);
+      const totalEncumb = list.reduce((s, r) => s + r.encumb, 0);
+      const totalSpent = list.reduce((s, r) => s + r.spent, 0);
+      const totalBalance = list.reduce((s, r) => s + r.balance, 0);
+      const totalUnused = list.reduce((s, r) => s + r.estUnused, 0);
+
+      const rowsHtml = list.map(r => {
+        const stLabel = r.status === "low" ? "집행부진" : (r.status === "high" ? "소진임박" : "정상");
+        return `
+          <tr>
+            <td>${escapeHtml(r.dept)}</td>
+            <td>${escapeHtml(r.policy)}</td>
+            <td>${escapeHtml(r.unit)}</td>
+            <td>${escapeHtml(r.detail)}</td>
+            <td>${escapeHtml(r.item)}</td>
+            <td style="mso-number-format:'#,##0'">${r.budget}</td>
+            <td style="mso-number-format:'#,##0'">${r.encumb}</td>
+            <td style="mso-number-format:'#,##0'">${r.spent}</td>
+            <td style="mso-number-format:'#,##0'">${r.balance}</td>
+            <td style="mso-number-format:'0.0'">${r.encumbRate.toFixed(1)}</td>
+            <td style="mso-number-format:'0.0'">${r.spentRate.toFixed(1)}</td>
+            <td style="mso-number-format:'#,##0'">${r.estUnused}</td>
+            <td>${stLabel}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8" /></head>
+        <body>
+          <h3>${escapeHtml(schoolName)} K-에듀파인 세출예산 집행률·불용액 분석 결과 (${escapeHtml(reportDate)})</h3>
+          <table border="1" cellspacing="0" cellpadding="4">
+            <tr style="background:#123b6b; color:#ffffff; font-weight:bold;">
+              <th>부서명</th><th>정책사업</th><th>단위사업</th><th>세부사업</th><th>산출내역(목)</th>
+              <th>예산현액</th><th>원인행위액</th><th>지출액</th><th>잔액</th>
+              <th>원인행위율(%)</th><th>지출률(%)</th><th>연말예상불용액</th><th>상태</th>
+            </tr>
+            ${rowsHtml}
+            <tr style="background:#eef5fc; font-weight:bold;">
+              <td colspan="5">합계 (${list.length}개 세부사업)</td>
+              <td style="mso-number-format:'#,##0'">${totalBudget}</td>
+              <td style="mso-number-format:'#,##0'">${totalEncumb}</td>
+              <td style="mso-number-format:'#,##0'">${totalSpent}</td>
+              <td style="mso-number-format:'#,##0'">${totalBalance}</td>
+              <td style="mso-number-format:'0.0'">${totalBudget > 0 ? ((totalEncumb / totalBudget) * 100).toFixed(1) : "0.0"}</td>
+              <td style="mso-number-format:'0.0'">${totalBudget > 0 ? ((totalSpent / totalBudget) * 100).toFixed(1) : "0.0"}</td>
+              <td style="mso-number-format:'#,##0'">${totalUnused}</td>
+              <td>-</td>
+            </tr>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(["\uFEFF" + html], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `예산집행분석_${schoolName}_${reportDate}.xls`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("분석 결과 엑셀(.xls) 다운로드를 시작했습니다.");
+    }
+
+    // =========================================================================
+    // 9. 이벤트 바인딩 및 초기화
+    // =========================================================================
+    (function init() {
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById("reportDate").value = today;
+
+      const fileInput = document.getElementById("fileInput");
+      fileInput.addEventListener("change", e => {
+        if (e.target.files && e.target.files[0]) {
+          handleFileUpload(e.target.files[0]);
+          e.target.value = "";
+        }
+      });
+
+      const dropzone = document.getElementById("dropzone");
+      dropzone.addEventListener("dragover", e => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+      dropzone.addEventListener("drop", e => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFileUpload(e.dataTransfer.files[0]);
+        }
+      });
+
+      // 초기 화면이 바로 풍성하게 보이도록 내장 샘플 데이터 자동 로드
+      loadBuiltInSample();
+    })();
+  </script>
+</body>
+</html>
